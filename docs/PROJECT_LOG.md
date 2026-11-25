@@ -12,11 +12,11 @@ Kronolojik kayıt. Her girdi: tarih · aşama · yapılan · bulgu/hata · çöz
 
 **P0 — Ortam.** Bkz. ENVIRONMENT.md. Bulgu: konsol kod sayfası 857, `locale` cp1254 → Türkçe karakter riski; BAT'larda `chcp 65001` + `PYTHONUTF8=1` kararı.
 
-**P0 — Veri kaynağı.** Tableau Public resmi bağlantısından `sample_-_superstore.xls` indirildi (3.422.208 bayt, SHA-256 `5045ed4f…bbd`). İlk profil: Orders sayfası 10.194 satır × 21 sütun; Office Supplies 6.128 satır / 1.083 benzersiz Product ID; 15 Product ID birden fazla ada, 17 ad birden fazla ID'ye sahip; kaynakta `R�sum�` gibi bozuk karakterler mevcut; yapıştırıcı alt kategorisi yok.
+**P0 — Veri kaynağı.** Tableau Public resmi bağlantısından `sample_-_superstore.xls` indirildi (3.422.208 bayt, SHA-256 `5045ed4f…bbd`). İlk profil: Orders sayfası 10.194 satır × 21 sütun; Office Supplies 6.128 satır / 1.083 benzersiz Product ID; 15 Product ID birden fazla ada, 17 ad birden fazla ID'ye sahip; kaynakta `R?sum?` (konsolda U+FFFD olarak görünen) gibi bozuk karakterler mevcut; yapıştırıcı alt kategorisi yok.
 
 **P1 — Planlama.** CLAUDE.md, REQUIREMENTS, ARCHITECTURE, PLAN, TASKS, DECISIONS (ADR-001…017), OPEN_ISSUES oluşturuldu. `pytest-playwright` eklentisi kaldırıldı (ADR-017).
 
-**P0 düzeltme.** Kaynak adlarındaki `R�sum�` görüntüsü kaynak hatası değil, Windows konsol kod sayfası (857) kaynaklı görüntüleme sorunuydu: dosyada doğru `Résumé` (U+00E9) var. Önceki not düzeltildi.
+**P0 düzeltme.** Kaynak adlarındaki `R?sum?` (konsolda U+FFFD olarak görünen) görüntüsü kaynak hatası değil, Windows konsol kod sayfası (857) kaynaklı görüntüleme sorunuydu: dosyada doğru `Résumé` (U+00E9) var. Önceki not düzeltildi.
 
 **P2 — Veri.** `scripts/prepare_seed_data.py` yazıldı. Bulgu: seçilen 5 Product ID kaynakta iki farklı ürün adına bağlı (ör. `OFF-PA-10002377` hem "Xerox 1916" hem "Adams Telephone Message Book"). İlk sürüm ID başına en sık adı seçtiği için yanlış ürünü eşliyordu → seçim (ID, ad) çiftine çevrildi (`kaynak_ad_ipucu`). Aynı girdiyle iki çalıştırma MD5-eşit çıktı verdi.
 
@@ -36,3 +36,13 @@ Kronolojik kayıt. Her girdi: tarih · aşama · yapılan · bulgu/hata · çöz
 - Waitress şablonları önbelleğe aldığı için değişiklikler görünmedi → geliştirmede sunucu yeniden başlatılmalı (KNOWN_LIMITATIONS değil, bilinçli: debug kapalı).
 
 **P5 — Arama.** "kagit" araması "Kâğıdı" kelimesini bulmuyordu (Türkçe ünsüz yumuşaması t→d). `search._soft_stem()` eklendi; ürün alan ağırlıkları yeniden dengelendi (ad 3 > kategori 1,5) ki ad eşleşmesi kategori eşleşmesinin önüne geçsin.
+
+**P6 — Testler.** Playwright E2E (eklentisiz, canlı sunucu thread'i + geçici DB), axe-core 4.14.1, mojibake denetimi (`scripts/check_encoding.py`). Gerçek bulgular:
+- axe `scrollable-region-focusable` (serious): kaydırılabilir tablo alanı klavyeyle odaklanamıyordu → `.table-wrap` için `role="region"`, `aria-label`, `tabindex="0"`.
+- axe `color-contrast`: ihlaller giriş animasyonu (opacity) sürerken ölçülmüştü; `reduced_motion` ile yeniden ölçüldüğünde ihlal kalmadı. Token kontrastları ayrıca hesaplandı (DESIGN_SYSTEM).
+- Test varsayımı hatası: "zarf" araması 4 değil 9 sonuç döndürdü — kategori ("Etiket ve Zarflar") eşleşmesi doğru davranış; test, ad eşleşmelerinin önce sıralandığını doğrulayacak şekilde düzeltildi.
+- Araç kaynaklı: dosya yazma katmanı `\u` kaçış dizilerini gerçek karaktere çevirdi; kaynakta U+FFFD oluştu ve yeni denetim betiği bunu yakaladı → `chr(0xFFFD)` kullanıldı.
+- Tek seferlik E2E teardown hatası: sayfa değişirken iptal edilen istek (`net::ERR_ABORTED`) hata sayılıyordu → iptaller hariç tutuldu; tam paket iki kez daha temiz geçti.
+- Coverage: `app/` %95 (dal kapsamı dahil).
+
+**P7 — Görsel denetim.** 5 viewport × 6 sayfa ekran görüntüsü (`docs/screenshots/`). Düzeltilenler: mobilde grafik okunamayacak kadar küçülüyordu (sabit viewBox) → genişlik kapsayıcıdan ölçülüyor, ResizeObserver ile yeniden çiziliyor; 768–1100 px'de tablolar kaydırma gerektiriyordu → ikincil sütunlar (`col-opt`) gizlendi; 1366 px'de panel tablosu 22 px taşıyordu → düzeltildi ve responsive teste "tablo yatay kaydırma yok" kontrolü eklendi; tam sayfa görüntüde `background-attachment: fixed` alt kısmı siyah bırakıyordu → kaldırıldı.

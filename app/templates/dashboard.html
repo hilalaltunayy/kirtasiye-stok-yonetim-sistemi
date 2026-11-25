@@ -97,7 +97,7 @@
       <h2 id="son-baslik">Son stok hareketleri</h2>
       <a class="btn btn--sm" href="{{ url_for('hareketler.index') }}">Tüm hareketler</a>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap" role="region" aria-label="Son stok hareketleri tablosu" tabindex="0">
       <table class="table table--stack">
         <thead><tr><th scope="col">Tarih</th><th scope="col">Ürün</th><th scope="col">Hareket</th><th scope="col" class="is-num">Miktar</th><th scope="col" class="is-num">Sonraki stok</th></tr></thead>
         <tbody data-recent-body>

@@ -1,5 +1,5 @@
 {% import "_macros.html" as ui %}
-<div class="table-wrap" aria-live="polite" data-total="{{ kategoriler | length }}">
+<div class="table-wrap" role="region" aria-label="Kategori tablosu" tabindex="0" aria-live="polite" data-total="{{ kategoriler | length }}">
   {% if kategoriler %}
   <table class="table table--stack">
     <caption class="visually-hidden">Kategori listesi</caption>

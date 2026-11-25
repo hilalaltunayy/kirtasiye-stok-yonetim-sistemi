@@ -15,7 +15,7 @@ def test_pages_render_in_turkish_utf8(client, seeded, url):
     html = response.get_data(as_text=True)
     assert '<html lang="tr">' in html and '<meta charset="utf-8">' in html
     assert "Gösterge Paneli" in html and "Stok Hareketleri" in html
-    assert "�" not in html
+    assert chr(0xFFFD) not in html
 
 
 def test_security_headers(client):

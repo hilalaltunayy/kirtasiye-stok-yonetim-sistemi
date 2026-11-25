@@ -1,6 +1,6 @@
 {% import "_macros.html" as ui %}
 {# Ürün tablosu: tam sayfada ve debounce'lu aramada (X-Partial) aynı şablon kullanılır #}
-<div class="table-wrap" aria-live="polite" data-total="{{ sayfa.total }}">
+<div class="table-wrap" role="region" aria-label="Ürün tablosu" tabindex="0" aria-live="polite" data-total="{{ sayfa.total }}">
   {% if sayfa.items %}
   <table class="table table--stack">
     <caption class="visually-hidden">Ürün listesi{{ ", “" ~ filtre.q ~ "” araması" if filtre.q }}</caption>
@@ -10,8 +10,8 @@
         {{ ui.sort_header("Ürün", "ad", "urunler.index", filtre) }}
         {{ ui.sort_header("Birim fiyat", "fiyat", "urunler.index", filtre, numeric=true) }}
         {{ ui.sort_header("Stok", "stok", "urunler.index", filtre, numeric=true) }}
-        {{ ui.sort_header("Eşik", "esik", "urunler.index", filtre, numeric=true) }}
-        {{ ui.sort_header("Stok değeri", "deger", "urunler.index", filtre, numeric=true) }}
+        {{ ui.sort_header("Eşik", "esik", "urunler.index", filtre, numeric=true, cls="col-opt") }}
+        {{ ui.sort_header("Stok değeri", "deger", "urunler.index", filtre, numeric=true, cls="col-opt") }}
         {{ ui.sort_header("Durum", "durum", "urunler.index", filtre) }}
         <th scope="col" class="is-actions"><span class="visually-hidden">İşlemler</span></th>
       </tr>
@@ -23,8 +23,8 @@
         <td data-label="Ürün" class="cell-primary"><a class="cell-title" href="{{ url_for('urunler.edit', product_id=p.id) }}">{{ p.ad }}</a><span class="cell-sub">{{ p.kategori_adi }}</span></td>
         <td data-label="Birim fiyat" class="is-num">{{ p.birim_fiyat_kurus | para }}</td>
         <td data-label="Stok" class="is-num">{{ ui.stockbar(p) }}</td>
-        <td data-label="Eşik" class="is-num muted">{{ p.kritik_esik | sayi }}</td>
-        <td data-label="Stok değeri" class="is-num">{{ p.stok_degeri_kurus | para }}</td>
+        <td data-label="Eşik" class="is-num muted col-opt">{{ p.kritik_esik | sayi }}</td>
+        <td data-label="Stok değeri" class="is-num col-opt">{{ p.stok_degeri_kurus | para }}</td>
         <td data-label="Durum">{% if p.aktif %}{{ ui.status_badge(p.stok_durumu) }}{% else %}<span class="badge badge--neutral">Arşivde</span>{% endif %}</td>
         <td class="is-actions">
           <div class="row-actions">

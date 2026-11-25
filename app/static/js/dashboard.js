@@ -23,7 +23,11 @@ const shortDate = (iso) => {
 };
 
 export function renderFlowChart(container, series) {
-  const W = 720, H = 240, PAD = { top: 12, right: 8, bottom: 26, left: 34 };
+  // Genişlik kapsayıcıdan alınır: mobilde yazılar küçülmez, yalnızca daha az etiket gösterilir
+  const W = Math.max(300, Math.round(container.clientWidth || 720));
+  const H = W < 520 ? 200 : 240;
+  const labelEvery = W < 520 ? 10 : 5;
+  const PAD = { top: 12, right: 8, bottom: 26, left: 34 };
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
   const max = niceMax(Math.max(1, ...series.flatMap((d) => [d.giris, d.cikis])));
@@ -64,7 +68,7 @@ export function renderFlowChart(container, series) {
     });
     hit.addEventListener("mouseleave", () => { tip.hidden = true; });
     group.append(hit);
-    if (i % 5 === 0 || i === series.length - 1) {
+    if (i % labelEvery === 0 || i === series.length - 1) {
       const label = svgEl("text", { x: cx, y: H - 6, "text-anchor": "middle" });
       label.textContent = shortDate(d.tarih);
       group.append(label);
@@ -123,7 +127,14 @@ function renderMetrics(panel) {
 
 const chart = document.querySelector("[data-flow-chart]");
 const initial = JSON.parse(document.getElementById("panel-verisi")?.textContent || "{}");
-if (chart && initial.gunluk_akis) renderFlowChart(chart, initial.gunluk_akis);
+let currentSeries = initial.gunluk_akis;
+if (chart && currentSeries) {
+  renderFlowChart(chart, currentSeries);
+  let lastWidth = chart.clientWidth;
+  new ResizeObserver(() => {
+    if (Math.abs(chart.clientWidth - lastWidth) > 24) { lastWidth = chart.clientWidth; renderFlowChart(chart, currentSeries); }
+  }).observe(chart);
+}
 
 // Kenar çubuğu her kritik stok sorgusunda olay yayar → liste de güncellenir
 document.addEventListener("stok:kritik", (e) => renderCriticalList(e.detail));
@@ -133,6 +144,7 @@ document.addEventListener("stok:hareket", async () => {
   try {
     const panel = await fetchJSON("/api/panel");
     renderMetrics(panel);
-    renderFlowChart(chart, panel.gunluk_akis);
+    currentSeries = panel.gunluk_akis;
+    renderFlowChart(chart, currentSeries);
   } catch { /* panel bir sonraki yenilemede güncellenir */ }
 });

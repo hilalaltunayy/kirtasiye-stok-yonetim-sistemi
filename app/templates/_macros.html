@@ -23,10 +23,10 @@
 </span>
 {%- endmacro %}
 
-{% macro sort_header(label, key, endpoint, filtre, numeric=false) -%}
+{% macro sort_header(label, key, endpoint, filtre, numeric=false, cls="") -%}
 {% set active = filtre.sirala == key %}
 {% set next_dir = "artan" if active and filtre.yon == "azalan" else ("azalan" if active or numeric else "artan") %}
-<th scope="col" class="{{ 'is-num' if numeric }}"{% if active %} aria-sort="{{ 'descending' if filtre.yon == 'azalan' else 'ascending' }}"{% endif %}>
+<th scope="col" class="{{ 'is-num' if numeric }} {{ cls }}"{% if active %} aria-sort="{{ 'descending' if filtre.yon == 'azalan' else 'ascending' }}"{% endif %}>
   <a class="sort-link" href="{{ list_url(endpoint, filtre, sirala=key, yon=next_dir, sayfa=None) }}" data-list-link>
     {{ label }}{{ icon("chevron-up" if active and filtre.yon == "artan" else "chevron-down") }}
   </a>

@@ -13,7 +13,7 @@ Kaynak belgeleri her oturumda baştan okuma; doğrulanmış gereksinimler `REQUI
 `Dosyalar/` içindeki bir belge değişirse (tarih/boyut) orijinali yeniden incele ve kayıtları güncelle.
 
 ## 2. Kaynak belgeler ve öncelik sırası
-- Birincil: `Dosyalar/<öneri klasörü>/Web_Proje_Onerisi.pdf` (teslim edilmiş Web önerisi — taahhütler bağlayıcıdır).
+- Birincil: `Dosyalar/<öneri klasörü>/Web_Proje_Onerisi.pdf` (teslim edilmiş Web önerisi — taahhütler bağlayıcıdır). Klasör adı kişi adı içerdiğinden belgelerde `<öneri klasörü>` olarak yazılır.
 - Python dersi belgeleri (`python *.docx`, `python 5.pdf`, `proje_teslim_formu.pdf`, `Python_Proje_Onerisi.*`) **ayrı bir projeye** aittir; şartları Web projesine otomatik uygulanmaz.
 - Web dersine ait bağımsız yönerge **bulunmamaktadır** (bkz. `docs/OPEN_ISSUES.md`).
 

@@ -6,7 +6,7 @@
 
 /* 1. Temel ---------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; background: var(--c-bg); }
 body {
   margin: 0;
   min-height: 100vh;
@@ -19,7 +19,7 @@ body {
     radial-gradient(1200px 600px at 85% -10%, rgba(111, 155, 255, 0.10), transparent 60%),
     radial-gradient(900px 500px at -10% 110%, rgba(245, 200, 76, 0.05), transparent 60%),
     linear-gradient(180deg, var(--c-bg-glow), var(--c-bg) 420px);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
   font-feature-settings: "ss01", "cv11";
 }
 h1, h2, h3 { margin: 0; line-height: var(--lh-tight); font-weight: var(--fw-bold); letter-spacing: -0.01em; }
@@ -226,6 +226,7 @@ kbd { font-family: var(--font-mono); font-size: var(--fs-xs); padding: 1px 6px; 
 .table .cell-title { font-weight: var(--fw-semibold); color: var(--c-text-1); }
 .table td.mono, .table .cell-sub .mono { white-space: nowrap; }
 .table td.cell-primary { min-width: 220px; }
+.dash .table td.cell-primary { min-width: 0; }
 .table .cell-sub { display: block; font-size: var(--fs-xs); color: var(--c-text-3); }
 .row-actions { display: inline-flex; gap: var(--sp-1); }
 .sort-link { display: inline-flex; align-items: center; gap: 4px; color: inherit; }
@@ -416,6 +417,15 @@ dialog.modal::backdrop { background: var(--c-overlay); backdrop-filter: blur(3px
   .topbar { padding: 0 var(--sp-4); gap: var(--sp-3); }
   .topbar__menu.btn { display: inline-flex; }
   .content { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
+}
+/* Tablet: ikincil sütunlar gizlenir, tablo yatay kaydırma gerektirmez */
+@media (max-width: 1100px) and (min-width: 721px) {
+  .table .col-opt { display: none; }
+  .table th, .table td { padding-left: var(--sp-3); padding-right: var(--sp-3); }
+  .table td.cell-primary { min-width: 170px; }
+  .stockbar { min-width: 0; }
+  .stockbar__track { max-width: 48px; }
+  .row-actions .btn--icon { width: 30px; min-height: 30px; }
 }
 @media (max-width: 860px) {
   .dash__critical, .dash__cats { grid-column: span 12; }

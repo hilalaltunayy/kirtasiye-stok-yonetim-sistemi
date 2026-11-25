@@ -1,5 +1,5 @@
 {% import "_macros.html" as ui %}
-<div class="table-wrap" aria-live="polite" data-total="{{ sayfa.total }}">
+<div class="table-wrap" role="region" aria-label="Hareket tablosu" tabindex="0" aria-live="polite" data-total="{{ sayfa.total }}">
   {% if sayfa.items %}
   <table class="table table--stack">
     <caption class="visually-hidden">Stok hareketleri</caption>
@@ -10,7 +10,7 @@
         {{ ui.sort_header("Hareket", "tip", "hareketler.index", filtre) }}
         {{ ui.sort_header("Miktar", "miktar", "hareketler.index", filtre, numeric=true) }}
         <th scope="col" class="is-num">Önceki → Sonraki</th>
-        <th scope="col">Açıklama</th>
+        <th scope="col" class="col-opt">Açıklama</th>
       </tr>
     </thead>
     <tbody>
@@ -24,7 +24,7 @@
         <td data-label="Hareket">{{ ui.movement_type(h.hareket_tipi) }}</td>
         <td data-label="Miktar" class="is-num"><strong>{{ "−" if h.hareket_tipi == "CIKIS" else "+" }}{{ h.miktar | sayi }}</strong></td>
         <td data-label="Önceki → Sonraki" class="is-num muted">{{ h.onceki_stok | sayi }} → {{ h.sonraki_stok | sayi }}</td>
-        <td data-label="Açıklama" class="muted">{{ h.aciklama or "—" }}</td>
+        <td data-label="Açıklama" class="muted col-opt">{{ h.aciklama or "—" }}</td>
       </tr>
       {% endfor %}
     </tbody>
