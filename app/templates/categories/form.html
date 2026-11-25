@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set yeni = kategori is none %}
+{% block title %}{{ "Yeni kategori" if yeni else kategori.ad }}{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/forms.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head__title">
+    <span class="eyebrow"><a href="{{ url_for('kategoriler.index') }}">Kategoriler</a> / {{ "Yeni" if yeni else "Düzenle" }}</span>
+    <h1>{{ "Yeni kategori" if yeni else kategori.ad }}</h1>
+  </div>
+</div>
+
+<form class="card form-card" method="post" novalidate data-validate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card__body">
+    {% if errors %}
+    <div class="form-alert" role="alert" tabindex="-1" data-form-alert>
+      {{ ui.icon("triangle-alert") }}
+      <div><strong>Kayıt yapılamadı.</strong> {{ errors.get("_genel", "İşaretli alanları düzeltin.") }}</div>
+    </div>
+    {% endif %}
+    <div class="form-grid">
+      <div class="field span-2">
+        <label class="field__label" for="ad">Kategori adı <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="ad" name="ad" value="{{ form.get('ad', '') }}" required minlength="2" maxlength="60"
+               placeholder="ör. Yapıştırıcılar" data-label="Kategori adı" {{ ui.invalid(errors, "ad") }}>
+        {{ ui.field_error(errors, "ad") }}
+      </div>
+      <div class="field span-2">
+        <label class="field__label" for="aciklama">Açıklama</label>
+        <textarea class="textarea" id="aciklama" name="aciklama" maxlength="200" data-label="Açıklama" {{ ui.invalid(errors, "aciklama") }}>{{ form.get('aciklama', '') }}</textarea>
+        {{ ui.field_error(errors, "aciklama") }}
+      </div>
+    </div>
+  </div>
+  <div class="form-actions">
+    {% if not yeni %}<span class="form-actions__left muted">{{ kategori.aktif_urun_sayisi }} aktif ürün · {{ kategori.stok_degeri_kurus | para }}</span>{% endif %}
+    <a class="btn btn--ghost" href="{{ url_for('kategoriler.index') }}">Vazgeç</a>
+    <button class="btn btn--primary" type="submit">{{ ui.icon("check") }}{{ "Kategoriyi ekle" if yeni else "Değişiklikleri kaydet" }}</button>
+  </div>
+</form>
+{% endblock %}

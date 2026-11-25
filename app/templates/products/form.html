@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% set yeni = urun is none %}
+{% block title %}{{ "Yeni ürün" if yeni else urun.ad }}{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/forms.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head__title">
+    <span class="eyebrow"><a href="{{ url_for('urunler.index') }}">Ürünler</a> / {{ "Yeni" if yeni else "Düzenle" }}</span>
+    <h1>{{ "Yeni ürün" if yeni else urun.ad }}</h1>
+  </div>
+  {% if not yeni %}
+  <div class="page-head__actions">
+    <a class="btn" href="{{ url_for('hareketler.index', urun=urun.id) }}">{{ ui.icon("arrow-left-right") }}Hareket geçmişi ({{ urun.hareket_sayisi }})</a>
+    {% if urun.aktif %}<a class="btn btn--primary" href="{{ url_for('hareketler.create', urun=urun.id) }}">{{ ui.icon("plus") }}Stok hareketi</a>{% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<form class="card form-card" method="post" novalidate data-validate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card__body">
+    {% if errors %}
+    <div class="form-alert" role="alert" tabindex="-1" data-form-alert>
+      {{ ui.icon("triangle-alert") }}
+      <div><strong>Kayıt yapılamadı.</strong> {{ errors.get("_genel", "İşaretli alanları düzeltin.") }}</div>
+    </div>
+    {% endif %}
+    <div class="form-grid">
+      <div class="field">
+        <label class="field__label" for="urun_kodu">Ürün kodu <span class="req" aria-hidden="true">*</span></label>
+        <input class="input mono" id="urun_kodu" name="urun_kodu" value="{{ form.get('urun_kodu', '') }}" required
+               minlength="3" maxlength="20" pattern="[A-Za-z0-9]+(-[A-Za-z0-9]+)*" autocapitalize="characters"
+               placeholder="ör. KLM-001" data-label="Ürün kodu" {{ ui.invalid(errors, "urun_kodu", hint=true) }}>
+        <p class="field__hint" id="urun_kodu-hint">Harf, rakam ve tire. Büyük harfe çevrilir; benzersiz olmalıdır.</p>
+        {{ ui.field_error(errors, "urun_kodu") }}
+      </div>
+      <div class="field">
+        <label class="field__label" for="kategori_id">Kategori <span class="req" aria-hidden="true">*</span></label>
+        <select class="select" id="kategori_id" name="kategori_id" required data-label="Kategori" {{ ui.invalid(errors, "kategori_id") }}>
+          <option value="">Kategori seçin</option>
+          {% for k in kategoriler %}
+          <option value="{{ k.id }}"{% if form.get('kategori_id') | string == k.id | string %} selected{% endif %}>{{ k.ad }}</option>
+          {% endfor %}
+        </select>
+        {{ ui.field_error(errors, "kategori_id") }}
+      </div>
+      <div class="field span-2">
+        <label class="field__label" for="ad">Ürün adı <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" id="ad" name="ad" value="{{ form.get('ad', '') }}" required minlength="2" maxlength="120"
+               placeholder="ör. Kurşun Kalem HB" data-label="Ürün adı" {{ ui.invalid(errors, "ad") }}>
+        {{ ui.field_error(errors, "ad") }}
+      </div>
+      <div class="field">
+        <label class="field__label" for="birim_fiyat">Birim fiyat <span class="req" aria-hidden="true">*</span></label>
+        <div class="input-affix">
+          <input class="input num" id="birim_fiyat" name="birim_fiyat" value="{{ form.get('birim_fiyat', '') }}" required
+                 inputmode="decimal" placeholder="0,00" data-label="Birim fiyat" data-kind="price" {{ ui.invalid(errors, "birim_fiyat") }}>
+          <span class="input-affix__suffix" aria-hidden="true">₺</span>
+        </div>
+        {{ ui.field_error(errors, "birim_fiyat") }}
+      </div>
+      <div class="field">
+        <label class="field__label" for="kritik_esik">Kritik stok eşiği <span class="req" aria-hidden="true">*</span></label>
+        <input class="input num" id="kritik_esik" name="kritik_esik" type="number" min="0" max="100000" step="1" required
+               value="{{ form.get('kritik_esik', '') }}" inputmode="numeric" data-label="Kritik eşik" {{ ui.invalid(errors, "kritik_esik", hint=true) }}>
+        <p class="field__hint" id="kritik_esik-hint">Stok bu değere eşit veya altındaysa uyarı verilir.</p>
+        {{ ui.field_error(errors, "kritik_esik") }}
+      </div>
+      {% if yeni %}
+      <div class="field">
+        <label class="field__label" for="acilis_stogu">Açılış stoğu</label>
+        <input class="input num" id="acilis_stogu" name="acilis_stogu" type="number" min="0" max="1000000" step="1"
+               value="{{ form.get('acilis_stogu', '0') }}" inputmode="numeric" data-label="Açılış stoğu" {{ ui.invalid(errors, "acilis_stogu", hint=true) }}>
+        <p class="field__hint" id="acilis_stogu-hint">Açılış hareketi olarak geçmişe kaydedilir.</p>
+        {{ ui.field_error(errors, "acilis_stogu") }}
+      </div>
+      {% else %}
+      <div class="field">
+        <span class="field__label">Mevcut stok</span>
+        <p class="row"><strong class="num">{{ urun.stok_miktari | sayi }} adet</strong>{{ ui.status_badge(urun.stok_durumu) }}</p>
+        <p class="field__hint">Stok yalnızca stok hareketleriyle değişir.</p>
+      </div>
+      {% endif %}
+      <div class="field span-2">
+        <label class="field__label" for="aciklama">Açıklama</label>
+        <textarea class="textarea" id="aciklama" name="aciklama" maxlength="500" data-label="Açıklama" {{ ui.invalid(errors, "aciklama") }}>{{ form.get('aciklama', '') }}</textarea>
+        {{ ui.field_error(errors, "aciklama") }}
+      </div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn--ghost" href="{{ url_for('urunler.index') }}">Vazgeç</a>
+    <button class="btn btn--primary" type="submit">{{ ui.icon("check") }}{{ "Ürünü ekle" if yeni else "Değişiklikleri kaydet" }}</button>
+  </div>
+</form>
+{% endblock %}

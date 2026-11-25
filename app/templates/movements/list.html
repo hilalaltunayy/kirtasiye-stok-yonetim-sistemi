@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Stok Hareketleri{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/list.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head__title">
+    <span class="eyebrow">Stok Hareketleri</span>
+    <h1>{{ secili_urun.ad if secili_urun else "Hareket geçmişi" }}</h1>
+  </div>
+  <div class="page-head__actions">
+    <a class="btn" href="{{ url_for('hareketler.create', tip='CIKIS', urun=filtre.urun) }}">{{ ui.icon("arrow-up-from-line") }}Stok çıkışı</a>
+    <a class="btn btn--primary" href="{{ url_for('hareketler.create', tip='GIRIS', urun=filtre.urun) }}">{{ ui.icon("arrow-down-to-line") }}Stok girişi</a>
+  </div>
+</div>
+
+<section class="card" data-list data-endpoint="{{ url_for('hareketler.index') }}">
+  <form class="toolbar" method="get" action="{{ url_for('hareketler.index') }}" data-list-form>
+    <div class="toolbar__search">
+      <label class="visually-hidden" for="hareket-ara">Hareketlerde ara</label>
+      {{ ui.icon("search") }}
+      <input class="input input--search" id="hareket-ara" type="search" name="q" value="{{ filtre.q }}" maxlength="100"
+             placeholder="Ürün, kod, tarih (26.11.2026), giriş/çıkış…" autocomplete="off" data-list-search>
+    </div>
+    {% for key in ("urun", "sirala", "yon") %}{% if filtre[key] %}<input type="hidden" name="{{ key }}" value="{{ filtre[key] }}">{% endif %}{% endfor %}
+    <nav class="segmented" aria-label="Hareket tipi filtresi">
+      {% for value, label in (("", "Tümü"), ("giris", "Giriş"), ("cikis", "Çıkış"), ("acilis", "Açılış")) %}
+      <a href="{{ list_url('hareketler.index', filtre, tip=value, sayfa=None) }}" data-list-link{% if filtre.tip == value %} aria-current="true"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <noscript><button class="btn btn--sm" type="submit">Ara</button></noscript>
+  </form>
+  {% if secili_urun %}
+  <div class="toolbar">
+    <span class="chip">Ürün: <span class="mono">{{ secili_urun.urun_kodu }}</span> · stok {{ secili_urun.stok_miktari | sayi }}<a href="{{ list_url('hareketler.index', filtre, urun=None, sayfa=None) }}" aria-label="Ürün filtresini kaldır">{{ ui.icon("x", "icon--sm") }}</a></span>
+  </div>
+  {% endif %}
+  <div data-list-results>
+    {% include "movements/_results.html" %}
+  </div>
+</section>
+{% endblock %}

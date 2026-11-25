@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Stok hareketi{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/forms.js') }}"></script>{% endblock %}
+{% block content %}
+{% set tip = form.get("hareket_tipi", "GIRIS") %}
+<div class="page-head">
+  <div class="page-head__title">
+    <span class="eyebrow"><a href="{{ url_for('hareketler.index') }}">Stok Hareketleri</a> / Yeni</span>
+    <h1>Stok hareketi kaydet</h1>
+  </div>
+</div>
+
+<form class="card form-card" method="post" novalidate data-validate data-movement-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="card__body stack">
+    {% if errors %}
+    <div class="form-alert" role="alert" tabindex="-1" data-form-alert>
+      {{ ui.icon("triangle-alert") }}
+      {% set yetersiz = errors.get("miktar", "").startswith("Yetersiz") %}
+      <div><strong>Hareket kaydedilmedi.</strong> {{ errors.get("_genel") or (errors.miktar if yetersiz else "İşaretli alanları düzeltin.") }}</div>
+    </div>
+    {% endif %}
+
+    <fieldset class="type-toggle">
+      <legend class="visually-hidden">Hareket tipi</legend>
+      <input type="radio" id="tip-giris" name="hareket_tipi" value="GIRIS"{% if tip == "GIRIS" %} checked{% endif %}>
+      <label for="tip-giris">{{ ui.icon("arrow-down-to-line", "icon--lg") }}<span>Stok girişi<small>Tedarik, iade alımı</small></span></label>
+      <input type="radio" id="tip-cikis" name="hareket_tipi" value="CIKIS"{% if tip == "CIKIS" %} checked{% endif %}>
+      <label for="tip-cikis">{{ ui.icon("arrow-up-from-line", "icon--lg") }}<span>Stok çıkışı<small>Satış, kullanım, fire</small></span></label>
+    </fieldset>
+    {{ ui.field_error(errors, "hareket_tipi") }}
+
+    <div class="form-grid">
+      <div class="field span-2">
+        <label class="field__label" for="urun_id">Ürün <span class="req" aria-hidden="true">*</span></label>
+        <select class="select" id="urun_id" name="urun_id" required data-label="Ürün" {{ ui.invalid(errors, "urun_id") }}>
+          <option value="">Ürün seçin</option>
+          {% for u in urunler %}
+          <option value="{{ u.id }}" data-stock="{{ u.stok_miktari }}" data-threshold="{{ u.kritik_esik }}"{% if form.get('urun_id') | string == u.id | string %} selected{% endif %}>{{ u.urun_kodu }} — {{ u.ad }}</option>
+          {% endfor %}
+        </select>
+        {{ ui.field_error(errors, "urun_id") }}
+      </div>
+
+      <div class="stock-preview span-2" data-stock-preview hidden aria-live="polite">
+        <div class="stock-preview__item"><span class="eyebrow">Mevcut stok</span><span class="stock-preview__value" data-preview-current>–</span></div>
+        <div class="stock-preview__item"><span class="eyebrow">Kritik eşik</span><span class="stock-preview__value" data-preview-threshold>–</span></div>
+        <div class="stock-preview__item"><span class="eyebrow">İşlem sonrası</span><span class="stock-preview__value" data-preview-after>–</span></div>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="miktar">Miktar (adet) <span class="req" aria-hidden="true">*</span></label>
+        <input class="input num" id="miktar" name="miktar" type="number" min="1" max="1000000" step="1" required inputmode="numeric"
+               value="{{ form.get('miktar', '') }}" data-label="Miktar" {{ ui.invalid(errors, "miktar") }}>
+        {{ ui.field_error(errors, "miktar") }}
+      </div>
+      <div class="field">
+        <label class="field__label" for="islem_tarihi">İşlem tarihi</label>
+        <input class="input" id="islem_tarihi" name="islem_tarihi" type="date" max="{{ bugun }}" min="2000-01-01"
+               value="{{ form.get('islem_tarihi') or bugun }}" data-label="İşlem tarihi" {{ ui.invalid(errors, "islem_tarihi") }}>
+        {{ ui.field_error(errors, "islem_tarihi") }}
+      </div>
+      <p class="inline-warning span-2" data-stock-warning hidden>{{ ui.icon("triangle-alert", "icon--sm") }}<span></span></p>
+      <div class="field span-2">
+        <label class="field__label" for="aciklama">Açıklama</label>
+        <input class="input" id="aciklama" name="aciklama" maxlength="200" value="{{ form.get('aciklama', '') }}"
+               placeholder="ör. Tedarikçi teslimatı, perakende satış" data-label="Açıklama" {{ ui.invalid(errors, "aciklama") }}>
+        {{ ui.field_error(errors, "aciklama") }}
+      </div>
+    </div>
+  </div>
+  <div class="form-actions">
+    <a class="btn btn--ghost form-actions__left" href="{{ url_for('hareketler.index') }}">Vazgeç</a>
+    <button class="btn" type="submit" name="devam" value="1">Kaydet ve yeni ekle</button>
+    <button class="btn btn--primary" type="submit">{{ ui.icon("check") }}Hareketi kaydet</button>
+  </div>
+</form>
+{% endblock %}

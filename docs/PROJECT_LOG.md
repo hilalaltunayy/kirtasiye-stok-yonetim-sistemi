@@ -23,3 +23,16 @@ Kronolojik kayıt. Her girdi: tarih · aşama · yapılan · bulgu/hata · çöz
 **P2 — Gerçek hata.** İlk `manage.py seed` denemesi `InsufficientStockError` ile durdu: hareketler `(gün, ürün, tip)` ile sıralandığından aynı gün `CIKIS`, `GIRIS`'ten önce geldi. İş kuralı hatayı doğru yakaladı. Çözüm: güne göre kararlı sıralama + yükleyiciye bellek içi ön doğrulama (`validate_seed`) — hatalı seed artık yarım veri bırakmıyor. Sonuç: 6 kategori, 48 ürün, 964 hareket, 8 kritik/1 tükenmiş; `manage.py check` başarılı; `seed` ikinci kez çalıştırıldığında veri korundu.
 
 **P2 — Şema.** `app/schema.sql` (3 tablo, görünüm, 2 değişmezlik trigger'ı, kısmi UNIQUE indeks). `tests/integration/test_schema.py`: 25 test geçti.
+
+**P3 — Backend.** `database.py` (FK + WAL + BEGIN IMMEDIATE), `validators/forms.py`, servisler (kategori, ürün, stok, panel, arama), route'lar ve JSON API. Testler: unit 97, integration (şema 25 + servis 24 + route 38 + API 12). Eş zamanlılık testi: 20 thread × 1 adet çıkış, stok 10 → tam 10 başarı, 10 red, mutabakat tutarlı.
+- Hata: test istemcisinde `response.charset` yok (Werkzeug 3) → `Content-Type` başlığı ile doğrulandı.
+
+**P4 — Arayüz.** Tasarım token'ları (`tokens.css`), bileşen stilleri, Jinja şablonları, ES modülleri (core, app, list, dashboard, forms). Manrope/JetBrains Mono (OFL) ve Lucide (ISC) yerel. Tarayıcı incelemesinde bulunan ve düzeltilen gerçek hatalar:
+- Masaüstünde menü düğmesi görünüyordu: `.btn { display: inline-flex }` daha sonra tanımlandığı için `.topbar__menu { display: none }` eziliyordu → seçici özgüllüğü artırıldı.
+- Global arama ikonu metnin üstüne biniyordu (aynı özgüllük sorunu, `.input` padding'i) → `.gsearch .gsearch__input`.
+- Stok çubukları boş görünüyordu: `<span>` satır içi öğe olduğu için `width` uygulanmıyordu → `display: block`.
+- 1440 px'de ürün tablosu yatay kaydırma gerektiriyordu → kategori sütunu ürün adının altına alındı; kodlar `nowrap`.
+- Fieldset varsayılan kenarlığı görünüyordu → sıfırlandı.
+- Waitress şablonları önbelleğe aldığı için değişiklikler görünmedi → geliştirmede sunucu yeniden başlatılmalı (KNOWN_LIMITATIONS değil, bilinçli: debug kapalı).
+
+**P5 — Arama.** "kagit" araması "Kâğıdı" kelimesini bulmuyordu (Türkçe ünsüz yumuşaması t→d). `search._soft_stem()` eklendi; ürün alan ağırlıkları yeniden dengelendi (ad 3 > kategori 1,5) ki ad eşleşmesi kategori eşleşmesinin önüne geçsin.

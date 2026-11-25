@@ -1,0 +1,80 @@
+{# Ortak arayüz parçaları. Her şablon: {% import "_macros.html" as ui %} #}
+
+{% macro icon(name, cls="") -%}
+<svg class="icon {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro status_badge(durum) -%}
+<span class="badge badge--{{ durum }}">{{ durum | durum }}</span>
+{%- endmacro %}
+
+{% macro movement_type(tip) -%}
+<span class="mv mv--{{ tip }}">
+  {%- if tip == "GIRIS" %}{{ icon("arrow-down-to-line", "icon--sm") }}{% elif tip == "CIKIS" %}{{ icon("arrow-up-from-line", "icon--sm") }}{% else %}{{ icon("package-open", "icon--sm") }}{% endif %}
+  {{ tip | hareket }}</span>
+{%- endmacro %}
+
+{% macro stockbar(urun) -%}
+{# Doluluk: stok / (eşik × 3). Genişlik JS ile data-fill'den uygulanır (CSP satır içi stile izin vermez). #}
+{% set ref = [urun.kritik_esik * 3, 1] | max %}
+<span class="stockbar stockbar--{{ urun.stok_durumu }}">
+  <span class="num">{{ urun.stok_miktari | sayi }}</span>
+  <span class="stockbar__track" aria-hidden="true"><span class="stockbar__fill" data-fill="{{ [urun.stok_miktari / ref * 100, 100] | min | round(1) }}"></span></span>
+</span>
+{%- endmacro %}
+
+{% macro sort_header(label, key, endpoint, filtre, numeric=false) -%}
+{% set active = filtre.sirala == key %}
+{% set next_dir = "artan" if active and filtre.yon == "azalan" else ("azalan" if active or numeric else "artan") %}
+<th scope="col" class="{{ 'is-num' if numeric }}"{% if active %} aria-sort="{{ 'descending' if filtre.yon == 'azalan' else 'ascending' }}"{% endif %}>
+  <a class="sort-link" href="{{ list_url(endpoint, filtre, sirala=key, yon=next_dir, sayfa=None) }}" data-list-link>
+    {{ label }}{{ icon("chevron-up" if active and filtre.yon == "artan" else "chevron-down") }}
+  </a>
+</th>
+{%- endmacro %}
+
+{% macro pagination(sayfa, endpoint, filtre, noun="kayıt") -%}
+{% if sayfa.total %}
+<nav class="pagination" aria-label="Sayfalama">
+  <span>{{ sayfa.first_index }}–{{ sayfa.last_index }} / {{ sayfa.total | sayi }} {{ noun }}</span>
+  {% if sayfa.pages > 1 %}
+  <div class="pagination__pages">
+    {% if sayfa.page > 1 %}<a href="{{ list_url(endpoint, filtre, sayfa=sayfa.page - 1) }}" data-list-link aria-label="Önceki sayfa">{{ icon("chevron-left", "icon--sm") }}</a>{% endif %}
+    {% for n in range(1, sayfa.pages + 1) %}
+      {% if n == 1 or n == sayfa.pages or (n - sayfa.page) | abs <= 1 %}
+        {% if n == sayfa.page %}<span aria-current="page">{{ n }}</span>
+        {% else %}<a href="{{ list_url(endpoint, filtre, sayfa=n) }}" data-list-link>{{ n }}</a>{% endif %}
+      {% elif (n - sayfa.page) | abs == 2 %}<span aria-hidden="true">…</span>{% endif %}
+    {% endfor %}
+    {% if sayfa.page < sayfa.pages %}<a href="{{ list_url(endpoint, filtre, sayfa=sayfa.page + 1) }}" data-list-link aria-label="Sonraki sayfa">{{ icon("chevron-right", "icon--sm") }}</a>{% endif %}
+  </div>
+  {% endif %}
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{% macro confirm_form(action, label, title, message, confirm_label, variant="danger", icon_name="trash-2", button_class="btn btn--ghost btn--icon") -%}
+<form method="post" action="{{ action }}" class="inline-form" data-confirm
+      data-confirm-title="{{ title }}" data-confirm-message="{{ message }}"
+      data-confirm-label="{{ confirm_label }}" data-confirm-variant="{{ variant }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="{{ button_class }}" aria-label="{{ label }}" title="{{ label }}">{{ icon(icon_name) }}</button>
+</form>
+{%- endmacro %}
+
+{% macro field_error(errors, name) -%}
+<p class="field__error" id="{{ name }}-error" role="alert">{% if errors.get(name) %}{{ icon("triangle-alert", "icon--sm") }}{{ errors[name] }}{% endif %}</p>
+{%- endmacro %}
+
+{% macro invalid(errors, name) -%}
+{% if errors.get(name) %} aria-invalid="true"{% endif %} aria-describedby="{{ name }}-error{{ ' ' ~ name ~ '-hint' if kwargs.get('hint') }}"
+{%- endmacro %}
+
+{% macro empty_state(title, text, icon_name="search") -%}
+<div class="empty">
+  {{ icon(icon_name) }}
+  <h2>{{ title }}</h2>
+  <p>{{ text }}</p>
+  {{ caller() if caller }}
+</div>
+{%- endmacro %}

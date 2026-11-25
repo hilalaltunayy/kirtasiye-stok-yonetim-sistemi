@@ -1,0 +1,133 @@
+{% import "_macros.html" as ui %}
+{% set nav = [
+  ("panel", "panel.index", "Gösterge Paneli", "layout-dashboard"),
+  ("urunler", "urunler.index", "Ürünler", "package"),
+  ("kategoriler", "kategoriler.index", "Kategoriler", "tags"),
+  ("hareketler", "hareketler.index", "Stok Hareketleri", "arrow-left-right"),
+] %}
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>{% block title %}{% endblock %} · {{ APP_NAME }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='icons/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/manrope-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/tokens.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body data-csrf="{{ csrf_token() }}">
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  {% include "_icons.svg" %}
+
+  <div class="app">
+    <aside class="sidebar" id="kenar-cubugu" aria-label="Ana menü">
+      <a class="brand" href="{{ url_for('panel.index') }}">
+        <span class="brand__mark">{{ ui.icon("boxes", "icon--lg") }}</span>
+        <span class="brand__text"><span class="brand__name">{{ APP_NAME }}</span><span class="brand__sub">Stok Yönetim Sistemi</span></span>
+      </a>
+      <nav class="nav" aria-label="Sayfalar">
+        {% for key, endpoint, label, icon_name in nav %}
+        <a class="nav__link" href="{{ url_for(endpoint) }}"{% if request.blueprint == key %} aria-current="page"{% endif %}>
+          {{ ui.icon(icon_name) }}<span>{{ label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+      <div class="sidebar__foot">
+        <a class="alert-chip{{ ' alert-chip--ok' if not kritik_sayisi_global }}" href="{{ url_for('urunler.index', durum='kritik') }}"
+           data-critical-chip aria-live="polite">
+          {{ ui.icon("triangle-alert" if kritik_sayisi_global else "circle-check") }}
+          <span><strong data-critical-count>{{ kritik_sayisi_global }}</strong> <span data-critical-text>{{ "ürün kritik stokta" if kritik_sayisi_global else "kritik ürün yok" }}</span></span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn--ghost btn--icon topbar__menu" type="button" aria-controls="kenar-cubugu" aria-expanded="false" data-menu-toggle>
+          {{ ui.icon("menu") }}<span class="visually-hidden">Menüyü aç</span>
+        </button>
+        <form class="gsearch" role="search" action="{{ url_for('urunler.index') }}" method="get" data-global-search>
+          <label class="visually-hidden" for="genel-arama">Ürün, kategori veya hareket ara</label>
+          <div class="gsearch__field">
+            {{ ui.icon("search") }}
+            <input class="input gsearch__input" id="genel-arama" name="q" type="search" autocomplete="off"
+                   placeholder="Ürün, kod, kategori veya hareket ara…" maxlength="100"
+                   role="combobox" aria-expanded="false" aria-controls="genel-arama-sonuc" aria-autocomplete="list">
+            <kbd class="gsearch__kbd" aria-hidden="true">Ctrl K</kbd>
+          </div>
+          <div class="gsearch__panel" id="genel-arama-sonuc" role="listbox" aria-label="Arama sonuçları" hidden></div>
+        </form>
+        <div class="topbar__actions">
+          <a class="btn btn--primary" href="{{ url_for('hareketler.create') }}">{{ ui.icon("arrow-left-right") }}<span class="btn__label">Stok hareketi</span></a>
+        </div>
+      </header>
+
+      <main class="content" id="icerik" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toasts" role="status" aria-live="polite" data-toasts>
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="toast toast--{{ category }}" data-toast>
+      {{ ui.icon("circle-check" if category == "success" else ("triangle-alert" if category == "error" else "info")) }}
+      <p class="toast__text">{{ message }}</p>
+      <button type="button" data-toast-close aria-label="Bildirimi kapat">{{ ui.icon("x", "icon--sm") }}</button>
+    </div>
+    {% endfor %}
+  </div>
+
+  {# Onay diyaloğu — silme/arşivleme gibi kritik işlemler için (JS ile açılır) #}
+  <dialog class="modal" id="onay-diyalogu" aria-labelledby="onay-baslik" aria-describedby="onay-mesaj">
+    <div class="modal__head">
+      <span class="modal__icon" data-confirm-icon>{{ ui.icon("triangle-alert") }}</span>
+      <h2 id="onay-baslik" data-confirm-title>İşlemi onaylayın</h2>
+    </div>
+    <div class="modal__body"><p id="onay-mesaj" data-confirm-message></p></div>
+    <div class="modal__foot">
+      <button type="button" class="btn btn--ghost" value="cancel" data-confirm-cancel>Vazgeç</button>
+      <button type="button" class="btn btn--danger" value="confirm" data-confirm-ok>Onayla</button>
+    </div>
+  </dialog>
+
+  {# Hızlı stok hareketi — JSON API ile kaydeder, sayfayı yenilemeden günceller #}
+  <dialog class="modal" id="hizli-hareket" aria-labelledby="hizli-baslik">
+    <form method="dialog" novalidate data-quick-form>
+      <div class="modal__head">
+        <span class="modal__icon modal__icon--accent">{{ ui.icon("arrow-left-right") }}</span>
+        <div>
+          <h2 id="hizli-baslik">Hızlı stok hareketi</h2>
+          <p class="muted" data-quick-product></p>
+        </div>
+      </div>
+      <div class="modal__body">
+        <input type="hidden" name="urun_id">
+        <fieldset class="type-toggle" aria-label="Hareket tipi">
+          <input type="radio" id="hizli-giris" name="hareket_tipi" value="GIRIS" checked>
+          <label for="hizli-giris">{{ ui.icon("arrow-down-to-line") }}Giriş</label>
+          <input type="radio" id="hizli-cikis" name="hareket_tipi" value="CIKIS">
+          <label for="hizli-cikis">{{ ui.icon("arrow-up-from-line") }}Çıkış</label>
+        </fieldset>
+        <div class="field">
+          <label class="field__label" for="hizli-miktar">Miktar <span class="req" aria-hidden="true">*</span></label>
+          <input class="input num" id="hizli-miktar" name="miktar" type="number" inputmode="numeric" min="1" max="1000000" step="1" required aria-describedby="hizli-miktar-error">
+          <p class="field__error" id="hizli-miktar-error" role="alert"></p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="hizli-aciklama">Açıklama</label>
+          <input class="input" id="hizli-aciklama" name="aciklama" maxlength="200" placeholder="ör. Tedarikçi teslimatı">
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-quick-cancel>Vazgeç</button>
+        <button type="submit" class="btn btn--primary" data-quick-submit>Kaydet</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

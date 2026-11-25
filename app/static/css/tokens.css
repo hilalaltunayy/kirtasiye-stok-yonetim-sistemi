@@ -1,0 +1,148 @@
+/* =========================================================================
+   Tasarım token'ları — tüm renk, boşluk, tipografi, yarıçap, gölge ve
+   hareket değerleri burada tanımlanır. Bileşenler yalnızca bu değişkenleri
+   kullanır. Kararlar ve kontrast ölçümleri: docs/DESIGN_SYSTEM.md
+   ========================================================================= */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+1E00-1E9F, U+20A0-20C0, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+2000-206F;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("../fonts/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url("../fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+2000-206F;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* --- Renk: zemin ve yüzey katmanları (koyu lacivert → gece mavisi) --- */
+  --c-bg: #08101f;
+  --c-bg-glow: #0c1a36;
+  --c-surface-1: #0e1930;          /* kartlar */
+  --c-surface-2: #13223f;          /* girdiler, tablo başlığı */
+  --c-surface-3: #1a2c50;          /* hover */
+  --c-glass: rgba(16, 29, 56, 0.72);
+  --c-overlay: rgba(4, 8, 18, 0.66);
+  --c-border: rgba(150, 180, 235, 0.10);
+  --c-border-strong: rgba(150, 180, 235, 0.20);
+
+  /* --- Renk: metin --- */
+  --c-text-1: #e9eef8;             /* 15.0:1 surface-1 üzerinde */
+  --c-text-2: #a8b5cc;             /* 8.5:1 */
+  --c-text-3: #8794ad;             /* 5.7:1 — yalnızca ikincil etiketler */
+
+  /* --- Renk: vurgu ve anlam --- */
+  --c-accent: #f5c84c;             /* kontrollü sarı: aktif gezinme, birincil eylem */
+  --c-accent-strong: #ffd666;
+  --c-accent-ink: #1a1405;         /* sarı zemin üstü metin, 11.6:1 */
+  --c-accent-soft: rgba(245, 200, 76, 0.12);
+  --c-blue: #6f9bff;
+  --c-blue-soft: rgba(111, 155, 255, 0.14);
+  --c-success: #3fd08f;
+  --c-success-soft: rgba(63, 208, 143, 0.13);
+  --c-warning: #f5a524;            /* kritik stok (amber) */
+  --c-warning-soft: rgba(245, 165, 36, 0.14);
+  --c-danger: #ff7a7a;
+  --c-danger-soft: rgba(255, 122, 122, 0.13);
+  --c-in: #4cc3ff;                 /* grafik: stok girişi */
+  --c-out: #f5c84c;                /* grafik: stok çıkışı */
+
+  /* --- Tipografi --- */
+  --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --fs-xs: 0.75rem;      /* 12 */
+  --fs-sm: 0.8125rem;    /* 13 */
+  --fs-md: 0.9375rem;    /* 15 — gövde */
+  --fs-lg: 1.0625rem;    /* 17 */
+  --fs-xl: 1.375rem;     /* 22 */
+  --fs-2xl: 1.75rem;     /* 28 */
+  --fs-display: clamp(2.1rem, 1.6rem + 2vw, 3.1rem);
+  --fw-regular: 450;
+  --fw-medium: 560;
+  --fw-semibold: 650;
+  --fw-bold: 760;
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-body: 1.55;
+  --tracking-caps: 0.08em;
+
+  /* --- Boşluk (4 px tabanlı) --- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+
+  /* --- Yarıçap --- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* --- Yükselti (elevation) --- */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 24px 60px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--c-border-strong);
+  --ring: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-accent);
+
+  /* --- Hareket --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 420ms;
+
+  /* --- Yerleşim --- */
+  --sidebar-w: 248px;
+  --content-max: 1440px;
+  --topbar-h: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

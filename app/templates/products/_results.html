@@ -1,0 +1,54 @@
+{% import "_macros.html" as ui %}
+{# Ürün tablosu: tam sayfada ve debounce'lu aramada (X-Partial) aynı şablon kullanılır #}
+<div class="table-wrap" aria-live="polite" data-total="{{ sayfa.total }}">
+  {% if sayfa.items %}
+  <table class="table table--stack">
+    <caption class="visually-hidden">Ürün listesi{{ ", “" ~ filtre.q ~ "” araması" if filtre.q }}</caption>
+    <thead>
+      <tr>
+        {{ ui.sort_header("Kod", "kod", "urunler.index", filtre) }}
+        {{ ui.sort_header("Ürün", "ad", "urunler.index", filtre) }}
+        {{ ui.sort_header("Birim fiyat", "fiyat", "urunler.index", filtre, numeric=true) }}
+        {{ ui.sort_header("Stok", "stok", "urunler.index", filtre, numeric=true) }}
+        {{ ui.sort_header("Eşik", "esik", "urunler.index", filtre, numeric=true) }}
+        {{ ui.sort_header("Stok değeri", "deger", "urunler.index", filtre, numeric=true) }}
+        {{ ui.sort_header("Durum", "durum", "urunler.index", filtre) }}
+        <th scope="col" class="is-actions"><span class="visually-hidden">İşlemler</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in sayfa.items %}
+      <tr data-product-row="{{ p.id }}">
+        <td data-label="Kod" class="mono">{{ p.urun_kodu }}</td>
+        <td data-label="Ürün" class="cell-primary"><a class="cell-title" href="{{ url_for('urunler.edit', product_id=p.id) }}">{{ p.ad }}</a><span class="cell-sub">{{ p.kategori_adi }}</span></td>
+        <td data-label="Birim fiyat" class="is-num">{{ p.birim_fiyat_kurus | para }}</td>
+        <td data-label="Stok" class="is-num">{{ ui.stockbar(p) }}</td>
+        <td data-label="Eşik" class="is-num muted">{{ p.kritik_esik | sayi }}</td>
+        <td data-label="Stok değeri" class="is-num">{{ p.stok_degeri_kurus | para }}</td>
+        <td data-label="Durum">{% if p.aktif %}{{ ui.status_badge(p.stok_durumu) }}{% else %}<span class="badge badge--neutral">Arşivde</span>{% endif %}</td>
+        <td class="is-actions">
+          <div class="row-actions">
+            {% if p.aktif %}
+            <button type="button" class="btn btn--ghost btn--icon" data-quick-move data-id="{{ p.id }}" data-name="{{ p.ad }}" data-stock="{{ p.stok_miktari }}" data-type="GIRIS" aria-label="{{ p.ad }} için hızlı stok hareketi" title="Hızlı stok hareketi">{{ ui.icon("arrow-left-right") }}</button>
+            <a class="btn btn--ghost btn--icon" href="{{ url_for('urunler.edit', product_id=p.id) }}" aria-label="{{ p.ad }} düzenle" title="Düzenle">{{ ui.icon("pencil") }}</a>
+            {{ ui.confirm_form(url_for('urunler.delete', product_id=p.id), p.ad ~ " sil veya arşivle",
+                 "Ürünü kaldır", "“" ~ p.ad ~ "” kaldırılacak. Hareket geçmişi varsa ürün silinmez, arşive taşınır ve daha sonra geri alınabilir.",
+                 "Kaldır") }}
+            {% else %}
+            {{ ui.confirm_form(url_for('urunler.restore', product_id=p.id), p.ad ~ " arşivden çıkar",
+                 "Arşivden geri al", "“" ~ p.ad ~ "” yeniden aktif ürünler listesine alınacak.", "Geri al",
+                 variant="primary", icon_name="archive-restore") }}
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% elif filtre.q %}
+    {% call ui.empty_state("Sonuç bulunamadı", "“" ~ filtre.q ~ "” için eşleşen ürün yok. Farklı bir kelime, ürün kodu veya kategori adı deneyin.") %}{% endcall %}
+  {% else %}
+    {% call ui.empty_state("Ürün yok", "Bu görünümde listelenecek ürün bulunmuyor.", "package") %}{% endcall %}
+  {% endif %}
+</div>
+{{ ui.pagination(sayfa, "urunler.index", filtre, "ürün") }}

@@ -1,0 +1,48 @@
+{% import "_macros.html" as ui %}
+<div class="table-wrap" aria-live="polite" data-total="{{ kategoriler | length }}">
+  {% if kategoriler %}
+  <table class="table table--stack">
+    <caption class="visually-hidden">Kategori listesi</caption>
+    <thead>
+      <tr>
+        <th scope="col">Kategori</th>
+        <th scope="col" class="is-num">Aktif ürün</th>
+        <th scope="col" class="is-num">Toplam stok</th>
+        <th scope="col" class="is-num">Stok değeri</th>
+        <th scope="col">Kritik</th>
+        <th scope="col" class="is-actions"><span class="visually-hidden">İşlemler</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for k in kategoriler %}
+      <tr>
+        <td data-label="Kategori" class="cell-primary">
+          <a class="cell-title" href="{{ url_for('urunler.index', kategori=k.id) }}">{{ k.ad }}</a>
+          {% if k.aciklama %}<span class="cell-sub">{{ k.aciklama }}</span>{% endif %}
+        </td>
+        <td data-label="Aktif ürün" class="is-num">{{ k.aktif_urun_sayisi | sayi }}{% if k.urun_sayisi > k.aktif_urun_sayisi %}<span class="cell-sub">+{{ k.urun_sayisi - k.aktif_urun_sayisi }} arşivde</span>{% endif %}</td>
+        <td data-label="Toplam stok" class="is-num">{{ k.toplam_stok | sayi }}</td>
+        <td data-label="Stok değeri" class="is-num">{{ k.stok_degeri_kurus | para }}</td>
+        <td data-label="Kritik">{% if k.kritik_urun_sayisi %}<span class="badge badge--KRITIK">{{ k.kritik_urun_sayisi }} ürün</span>{% else %}<span class="subtle">—</span>{% endif %}</td>
+        <td class="is-actions">
+          <div class="row-actions">
+            <a class="btn btn--ghost btn--icon" href="{{ url_for('kategoriler.edit', category_id=k.id) }}" aria-label="{{ k.ad }} düzenle" title="Düzenle">{{ ui.icon("pencil") }}</a>
+            {% if k.urun_sayisi %}
+            <button type="button" class="btn btn--ghost btn--icon" aria-disabled="true" disabled
+                    title="Bu kategoride {{ k.urun_sayisi }} ürün var; silinemez" aria-label="{{ k.ad }} silinemez: {{ k.urun_sayisi }} ürün bağlı">{{ ui.icon("trash-2") }}</button>
+            {% else %}
+            {{ ui.confirm_form(url_for('kategoriler.delete', category_id=k.id), k.ad ~ " sil",
+                 "Kategoriyi sil", "“" ~ k.ad ~ "” kategorisi kalıcı olarak silinecek.", "Sil") }}
+            {% endif %}
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% elif filtre.q %}
+    {% call ui.empty_state("Sonuç bulunamadı", "“" ~ filtre.q ~ "” ile eşleşen kategori yok.") %}{% endcall %}
+  {% else %}
+    {% call ui.empty_state("Kategori yok", "Ürün eklemeden önce en az bir kategori oluşturun.", "tags") %}{% endcall %}
+  {% endif %}
+</div>

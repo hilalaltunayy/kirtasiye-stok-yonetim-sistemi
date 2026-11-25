@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Ürünler{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/list.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div class="page-head__title">
+    <span class="eyebrow">Ürün Yönetimi</span>
+    <h1>{{ "Arşivdeki ürünler" if filtre.arsiv else "Ürünler" }}</h1>
+  </div>
+  <div class="page-head__actions">
+    <a class="btn btn--primary" href="{{ url_for('urunler.create', kategori=filtre.kategori) }}">{{ ui.icon("plus") }}Yeni ürün</a>
+  </div>
+</div>
+
+<section class="card" data-list data-endpoint="{{ url_for('urunler.index') }}">
+  <form class="toolbar" method="get" action="{{ url_for('urunler.index') }}" data-list-form>
+    <div class="toolbar__search">
+      <label class="visually-hidden" for="urun-ara">Ürünlerde ara</label>
+      {{ ui.icon("search") }}
+      <input class="input input--search" id="urun-ara" type="search" name="q" value="{{ filtre.q }}" maxlength="100"
+             placeholder="Ad, kod, kategori, durum veya fiyat…" autocomplete="off" data-list-search>
+    </div>
+    {% for key in ("kategori", "sirala", "yon", "arsiv") %}{% if filtre[key] %}<input type="hidden" name="{{ key }}" value="{{ filtre[key] }}">{% endif %}{% endfor %}
+    <nav class="segmented" aria-label="Stok durumu filtresi">
+      {% for value, label in (("", "Tümü"), ("kritik", "Kritik"), ("tukendi", "Tükenen"), ("yeterli", "Yeterli")) %}
+      <a href="{{ list_url('urunler.index', filtre, durum=value, sayfa=None) }}" data-list-link{% if filtre.durum == value %} aria-current="true"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <a class="btn btn--ghost btn--sm" href="{{ list_url('urunler.index', filtre, arsiv='' if filtre.arsiv else '1', durum=None, sayfa=None) }}">
+      {{ ui.icon("archive-restore" if filtre.arsiv else "archive", "icon--sm") }}{{ "Aktif ürünler" if filtre.arsiv else "Arşiv" }}
+    </a>
+    <noscript><button class="btn btn--sm" type="submit">Ara</button></noscript>
+  </form>
+  {% if filtre.kategori %}
+    {% for k in kategoriler if k.id == filtre.kategori %}
+    <div class="toolbar"><span class="chip">Kategori: {{ k.ad }}<a href="{{ list_url('urunler.index', filtre, kategori=None, sayfa=None) }}" aria-label="Kategori filtresini kaldır">{{ ui.icon("x", "icon--sm") }}</a></span></div>
+    {% endfor %}
+  {% endif %}
+  <div data-list-results>
+    {% include "products/_results.html" %}
+  </div>
+</section>
+{% endblock %}

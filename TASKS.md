@@ -10,10 +10,10 @@ Durum: ✅ tamamlandı (doğrulandı) · 🔄 sürüyor · ⏳ bekliyor · ⛔ e
 | T04 | Git init, .gitignore, ilk commit | P1 | ✅ | `git log` |
 | T05 | Superstore indir/analiz, seed CSV üret | P2 | ✅ | data/seed/*.csv, DATA_*.md |
 | T06 | Şema + ERD + DB belgeleri | P2 | ✅ | schema.sql, şema testleri geçer |
-| T07 | database/validators/services | P3 | 🔄 | unit + integration geçer |
-| T08 | Routes + JSON API | P3 | ⏳ | integration geçer, API.md |
-| T09 | Tasarım sistemi + şablonlar | P4 | ⏳ | DESIGN_SYSTEM.md, ekranlar |
-| T10 | Arama (tablo + global) | P5 | ⏳ | search testleri geçer |
+| T07 | database/validators/services | P3 | ✅ | unit + integration geçer |
+| T08 | Routes + JSON API | P3 | ✅ | integration geçer, API.md |
+| T09 | Tasarım sistemi + şablonlar | P4 | 🔄 | DESIGN_SYSTEM.md, ekranlar |
+| T10 | Arama (tablo + global) | P5 | ✅ | search testleri geçer |
 | T11 | E2E + axe + coverage | P6 | ⏳ | pytest çıktısı TEST_REPORT.md |
 | T12 | 5 viewport görsel denetim | P7 | ⏳ | docs/screenshots |
 | T13 | BAT dosyaları + temiz klasör kurulum testi | P8 | ⏳ | TEST_REPORT.md kurulum bölümü |

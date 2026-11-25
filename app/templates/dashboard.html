@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Gösterge Paneli{% endblock %}
+{% block scripts %}<script type="module" src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}
+{% block content %}
+{% set m = ozet.metrikler %}
+<div class="page-head">
+  <div class="page-head__title">
+    <span class="eyebrow">Gösterge Paneli</span>
+    <h1>Stok durumu</h1>
+  </div>
+  {% set hatalar = ozet.mutabakat_hatalari | length %}
+  <p class="integrity{{ ' integrity--bad' if hatalar }}" title="Ürün stokları, hareket geçmişinden yeniden hesaplanarak karşılaştırılır">
+    {{ ui.icon("circle-check" if not hatalar else "triangle-alert", "icon--sm") }}
+    {% if hatalar %}{{ hatalar }} üründe stok ile hareket geçmişi uyuşmuyor{% else %}Stoklar hareket geçmişiyle tutarlı{% endif %}
+  </p>
+</div>
+
+<div class="dash">
+  <section class="card hero dash__hero" aria-labelledby="deger-baslik">
+    <span class="eyebrow" id="deger-baslik">Toplam stok değeri</span>
+    {% set lira = (m.stok_degeri_kurus // 100) | sayi %}
+    <p class="hero__value" data-metric="stok_degeri">{{ lira }}<small>,{{ "%02d" % (m.stok_degeri_kurus % 100) }} ₺</small></p>
+    <dl class="hero__stats">
+      <div class="stat"><dt class="stat__label">Ürün çeşidi</dt><dd class="stat__value" data-metric="urun_cesidi">{{ m.urun_cesidi | sayi }}</dd></div>
+      <div class="stat"><dt class="stat__label">Toplam stok (adet)</dt><dd class="stat__value" data-metric="toplam_stok">{{ m.toplam_stok | sayi }}</dd></div>
+      <div class="stat"><dt class="stat__label">Kritik stok</dt><dd class="stat__value stat__value--warning" data-metric="kritik_sayisi">{{ m.kritik_sayisi | sayi }}</dd></div>
+      <div class="stat"><dt class="stat__label">Tükenen</dt><dd class="stat__value stat__value--danger" data-metric="tukenen_sayisi">{{ m.tukenen_sayisi | sayi }}</dd></div>
+    </dl>
+  </section>
+
+  <section class="card critical dash__critical" aria-labelledby="kritik-baslik">
+    <div class="card__head">
+      <div>
+        <h2 id="kritik-baslik">Kritik stok uyarıları</h2>
+        <p class="critical__count"><strong data-critical-total>{{ ozet.kritik_urunler | length }}</strong><span class="muted">ürün eşik değerinde veya altında</span></p>
+      </div>
+      <a class="btn btn--sm" href="{{ url_for('urunler.index', durum='kritik') }}">Tümü</a>
+    </div>
+    {# Liste sunucuda çizilir; JS /api/kritik-stok ile periyodik olarak ve her hızlı hareketten sonra yeniden çizer #}
+    <ul class="critical__list" data-critical-list aria-live="polite">
+      {% for p in ozet.kritik_urunler %}
+      <li class="critical__item">
+        <div>
+          <a class="critical__name" href="{{ url_for('urunler.edit', product_id=p.id) }}">{{ p.ad }}</a>
+          <span class="critical__meta"><span class="mono">{{ p.urun_kodu }}</span>{{ ui.status_badge(p.stok_durumu) }}<span class="critical__level">{{ p.stok_miktari }} / eşik {{ p.kritik_esik }}</span></span>
+        </div>
+        <button type="button" class="btn btn--sm" data-quick-move data-id="{{ p.id }}" data-name="{{ p.ad }}" data-type="GIRIS">{{ ui.icon("plus", "icon--sm") }}Stok gir</button>
+      </li>
+      {% else %}
+      <li class="empty">{{ ui.icon("circle-check") }}<p>Kritik seviyede ürün yok.</p></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="card dash__flow" aria-labelledby="akis-baslik">
+    <div class="card__head">
+      <div>
+        <h2 id="akis-baslik">Giriş ve çıkış — son 30 gün</h2>
+        <p class="muted num" data-flow-totals>{{ ozet.akis_toplam.giris | sayi }} adet giriş · {{ ozet.akis_toplam.cikis | sayi }} adet çıkış</p>
+      </div>
+      <div class="legend" aria-hidden="true"><span><i class="in"></i>Giriş</span><span><i class="out"></i>Çıkış</span></div>
+    </div>
+    <div class="card__body">
+      <div data-flow-chart role="img" aria-label="Son 30 günün günlük stok giriş ve çıkış adetleri"></div>
+      {# Grafik verisi: tarayıcı script çalıştırmazsa tablo erişilebilir alternatif olarak kalır #}
+      <table class="visually-hidden">
+        <caption>Günlük stok giriş ve çıkışları</caption>
+        <thead><tr><th>Tarih</th><th>Giriş</th><th>Çıkış</th></tr></thead>
+        <tbody>{% for d in ozet.gunluk_akis %}<tr><td>{{ d.tarih | tarih }}</td><td>{{ d.giris }}</td><td>{{ d.cikis }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card dash__cats" aria-labelledby="kategori-baslik">
+    <div class="card__head"><h2 id="kategori-baslik">Kategori bazında stok değeri</h2></div>
+    <div class="card__body">
+      {% set max_deger = (ozet.kategori_dagilimi | map(attribute="stok_degeri_kurus") | max) if ozet.kategori_dagilimi else 1 %}
+      <ul class="catbars" data-cat-bars>
+        {% for c in ozet.kategori_dagilimi %}
+        <li>
+          <div class="catbar__row">
+            <a class="catbar__name" href="{{ url_for('urunler.index', kategori=c.id) }}">{{ c.ad }}</a>
+            <span class="num">{{ c.stok_degeri_kurus | para }}</span>
+          </div>
+          <div class="catbar__track" aria-hidden="true"><div class="catbar__fill" data-fill="{{ (c.stok_degeri_kurus / ([max_deger, 1] | max) * 100) | round(1) }}"></div></div>
+          <div class="catbar__meta"><span>{{ c.aktif_urun_sayisi }} ürün</span><span>{{ c.toplam_stok | sayi }} adet</span>{% if c.kritik_urun_sayisi %}<span class="badge badge--KRITIK">{{ c.kritik_urun_sayisi }} kritik</span>{% endif %}</div>
+        </li>
+        {% else %}
+        <li class="muted">Henüz ürün yok.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="card dash__recent" aria-labelledby="son-baslik">
+    <div class="card__head">
+      <h2 id="son-baslik">Son stok hareketleri</h2>
+      <a class="btn btn--sm" href="{{ url_for('hareketler.index') }}">Tüm hareketler</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table table--stack">
+        <thead><tr><th scope="col">Tarih</th><th scope="col">Ürün</th><th scope="col">Hareket</th><th scope="col" class="is-num">Miktar</th><th scope="col" class="is-num">Sonraki stok</th></tr></thead>
+        <tbody data-recent-body>
+          {% for h in ozet.son_hareketler %}
+          <tr>
+            <td data-label="Tarih" class="num">{{ h.islem_tarihi | tarih }}</td>
+            <td data-label="Ürün" class="cell-primary"><span class="cell-title">{{ h.urun_adi }}</span><span class="cell-sub mono">{{ h.urun_kodu }}</span></td>
+            <td data-label="Hareket">{{ ui.movement_type(h.hareket_tipi) }}</td>
+            <td data-label="Miktar" class="is-num">{{ h.miktar | sayi }}</td>
+            <td data-label="Sonraki stok" class="is-num">{{ h.sonraki_stok | sayi }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="muted">Henüz stok hareketi yok.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+<script type="application/json" id="panel-verisi">{{ {"gunluk_akis": ozet.gunluk_akis} | tojson }}</script>
+{% endblock %}

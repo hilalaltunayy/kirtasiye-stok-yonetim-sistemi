@@ -1,0 +1,38 @@
+{% import "_macros.html" as ui %}
+<div class="table-wrap" aria-live="polite" data-total="{{ sayfa.total }}">
+  {% if sayfa.items %}
+  <table class="table table--stack">
+    <caption class="visually-hidden">Stok hareketleri</caption>
+    <thead>
+      <tr>
+        {{ ui.sort_header("Tarih", "tarih", "hareketler.index", filtre) }}
+        {{ ui.sort_header("Ürün", "urun", "hareketler.index", filtre) }}
+        {{ ui.sort_header("Hareket", "tip", "hareketler.index", filtre) }}
+        {{ ui.sort_header("Miktar", "miktar", "hareketler.index", filtre, numeric=true) }}
+        <th scope="col" class="is-num">Önceki → Sonraki</th>
+        <th scope="col">Açıklama</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for h in sayfa.items %}
+      <tr>
+        <td data-label="Tarih" class="num">{{ h.islem_tarihi | tarih }}</td>
+        <td data-label="Ürün" class="cell-primary">
+          <a class="cell-title" href="{{ list_url('hareketler.index', {}, urun=h.urun_id) }}">{{ h.urun_adi }}</a>
+          <span class="cell-sub"><span class="mono">{{ h.urun_kodu }}</span> · {{ h.kategori_adi }}{{ " · arşivde" if not h.urun_aktif }}</span>
+        </td>
+        <td data-label="Hareket">{{ ui.movement_type(h.hareket_tipi) }}</td>
+        <td data-label="Miktar" class="is-num"><strong>{{ "−" if h.hareket_tipi == "CIKIS" else "+" }}{{ h.miktar | sayi }}</strong></td>
+        <td data-label="Önceki → Sonraki" class="is-num muted">{{ h.onceki_stok | sayi }} → {{ h.sonraki_stok | sayi }}</td>
+        <td data-label="Açıklama" class="muted">{{ h.aciklama or "—" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% elif filtre.q %}
+    {% call ui.empty_state("Sonuç bulunamadı", "“" ~ filtre.q ~ "” için eşleşen hareket yok. Ürün adı, kod, tarih (GG.AA.YYYY) veya hareket tipi deneyin.") %}{% endcall %}
+  {% else %}
+    {% call ui.empty_state("Hareket yok", "Henüz kaydedilmiş stok hareketi bulunmuyor.", "arrow-left-right") %}{% endcall %}
+  {% endif %}
+</div>
+{{ ui.pagination(sayfa, "hareketler.index", filtre, "hareket") }}
