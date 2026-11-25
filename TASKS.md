@@ -18,4 +18,4 @@ Durum: ✅ tamamlandı (doğrulandı) · 🔄 sürüyor · ⏳ bekliyor · ⛔ e
 | T12 | 5 viewport görsel denetim | P7 | ✅ | docs/screenshots |
 | T13 | BAT dosyaları + temiz klasör kurulum testi | P8 | ✅ | TEST_REPORT.md kurulum bölümü |
 | T14 | Kullanıcı/öğrenme/AI belgeleri | P8 | ✅ | docs/*.md |
-| T15 | GitHub private repo + CI | P9 | 🔄 | Actions yeşil |
+| T15 | GitHub private repo + CI | P9 | ✅ | Actions yeşil |

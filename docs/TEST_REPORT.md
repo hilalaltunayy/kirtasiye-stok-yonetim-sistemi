@@ -22,6 +22,9 @@ Komut: `.venv\Scripts\python -m pytest --cov` → `225 passed in 67.95s`; ikinci
 Kod kapsamı (`app/`, dal dahil): **%95** (934 ifade, 42 kapsanmayan). İş mantığı modülleri: `search.py` %100, `category_service.py` %100, `database.py` %100, `security.py` %100, `validators/forms.py` %99, `stock_service.py` %95, `product_service.py` %91.
 HTML rapor: `htmlcov/index.html` (git dışı, `TEST_ET.bat` ile yeniden üretilir).
 
+## Sürekli entegrasyon (GitHub Actions)
+Çalışma 45720451545 (`.github/workflows/tests.yml`, ubuntu-latest): Unit + Integration Python 3.11 ✅, Python 3.13 ✅, E2E Playwright Chromium ✅. Uygulama Windows dışında (Linux) da testleri geçti.
+
 ## Temiz klasörde kurulum doğrulaması
 Depo, adı boşluk ve Türkçe karakter içeren yeni bir klasöre (`…\Kurulum Testi Ğüşİ\stok yonetim`) klonlandı:
 | Adım | Beklenen | Gerçekleşen |
