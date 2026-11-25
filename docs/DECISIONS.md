@@ -1,0 +1,54 @@
+# Teknik Kararlar (ADR)
+
+Biçim: Bağlam → Karar → Gerekçe → Sonuç.
+
+### ADR-001 — Teknoloji yığını Web önerisine sabitlendi
+Öneri HTML5, CSS, JS, Flask, Jinja2, SQLite taahhüt ediyor (WÖ §1). React/ORM/CSS framework eklenmedi. Tasarım, öğrencinin anlatabileceği vanilla CSS/JS ile yapılır.
+
+### ADR-002 — Python 3.13 ile geliştirme, ≥3.10 destek
+Sistemde 3.14 varsayılan; 3.13 hem kararlı hem tüm bağımlılıklarla uyumlu. Kod 3.10 sözdizimini (`X | None`) aşmaz. CI 3.11 ve 3.13 ile test eder.
+
+### ADR-003 — ORM yerine `sqlite3` + parametreli SQL
+Öneri "Parametreli SQL ile CRUD" diyor (WÖ §6.3). ORM, öğrencinin SQL'i göstermesini engeller.
+
+### ADR-004 — Para tam sayı kuruş
+`REAL` ondalık hataları üretir (0.1+0.2). `birim_fiyat_kurus INTEGER`; arayüzde `1.234,50 ₺` biçimine çevrilir.
+
+### ADR-005 — Stok miktarı yalnızca hareketlerle değişir; hareketler değiştirilemez
+`urunler.stok_miktari` ürün formunda düzenlenemez. Her hareket `onceki_stok`/`sonraki_stok` saklar; CHECK ile aritmetik tutarlılık zorunlu. `BEFORE UPDATE/DELETE` trigger'ları hareket defterini değiştirilemez kılar. Düzeltme ters hareketle yapılır (muhasebe defteri mantığı).
+
+### ADR-006 — Eş zamanlılık: `BEGIN IMMEDIATE` + koşullu UPDATE
+Okuma-kontrol-yazma yarışını önlemek için yazma kilidi işlem başında alınır ve çıkış `... AND stok_miktari >= ?` koşuluyla yapılır. Son savunma: `CHECK (stok_miktari >= 0)`.
+
+### ADR-007 — Kullanıcı girişi yok
+Öneride kimlik doğrulama yok; tek kullanıcılı yerel uygulama. Sunucu yalnızca `127.0.0.1` dinler. Gelecek çalışma olarak KNOWN_LIMITATIONS'ta.
+
+### ADR-008 — Ürün silme politikası
+Hareket geçmişi olmayan ürün kalıcı silinir. Geçmişi olan ürün **arşivlenir** (`aktif = 0`): listelerde gizlenir, yeni hareket alamaz, geri alınabilir. FK `ON DELETE RESTRICT` yanlışlıkla silmeyi DB düzeyinde de engeller.
+
+### ADR-009 — Kategori silme politikası
+Ürünü (arşivli dahil) olan kategori silinemez (`ON DELETE RESTRICT`); arayüz bağlı ürün sayısını gösterir.
+
+### ADR-010 — Örnek veri: Superstore'dan türetilmiş katalog + sentetik stok
+Ürün kimliği/adı/alt kategori kaynaktan; Türkçe ad elle çevrildi; fiyat (₺), stok, eşik ve hareketler sabit seed'li (`20261126`) sentetik üretim. Superstore satış tutarı fiyat olarak kullanılmadı. Kaynakta yapıştırıcı alt kategorisi olmadığı için "Yapıştırıcılar" eklenmedi. Ayrıntı: `docs/DATA_TRANSFORMATION.md`.
+
+### ADR-011 — Hareket tarihleri göreli saklanır
+Seed hareketleri "bugünden kaç gün önce" olarak tutulur; yükleme anında gerçek tarihe çevrilir. Böylece panel grafikleri her kurulumda güncel aralığı gösterir; sonuç yine deterministiktir.
+
+### ADR-012 — Arama Python tarafında
+SQLite `LOWER()` Türkçe `İ/ı` ve aksanları doğru katlamaz. Veri küçük (yüzlerce satır) olduğundan kayıtlar çekilip `search.py` ile normalize edilerek puanlanır. Binlerce ürün için FTS5 + normalize sütun önerilir (KNOWN_LIMITATIONS).
+
+### ADR-013 — Liste aramaları: JSON yerine HTML parçası; kritik stok/hızlı hareket/global arama: JSON API
+Tablo satırlarını hem Jinja hem JS'te render etmek kod tekrarı olurdu. Tablo araması aynı route'tan `X-Partial` başlığıyla HTML parçası alır. Öneride taahhüt edilen JSON API (kritik stok) ve global arama, hızlı stok hareketi gerçek JSON uç noktalarıdır.
+
+### ADR-014 — Teslim sunucusu Waitress
+Flask geliştirme sunucusu üretim için değildir ve uyarı basar. Waitress saf Python'dur, Windows'ta derleme gerektirmez.
+
+### ADR-015 — Grafikler kütüphanesiz SVG
+Chart.js gibi bir kütüphane yerine iki basit grafik (yatay çubuk, gruplu sütun) vanilla JS ile SVG olarak çizilir: bağımlılık yok, CSP uyumlu, öğrencinin açıklayabileceği ~150 satır.
+
+### ADR-016 — Fontlar ve ikonlar yerel
+Manrope (OFL-1.1) ve JetBrains Mono (OFL-1.1) woff2 dosyaları `app/static/fonts`; Lucide ikonları (ISC) tek SVG sprite. Lisanslar ilgili klasörde.
+
+### ADR-017 — E2E testleri pytest + Playwright senkron API, eklentisiz
+`pytest-playwright` eklentisi yerine kendi fixture'larımız: canlı sunucu ayrı thread'de, geçici DB ile. Daha az bağımlılık, açık akış.
