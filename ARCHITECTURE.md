@@ -14,8 +14,7 @@ Tarayıcı ──HTTP──► routes/ (Blueprint) ──► services/ (iş kura
 ## 2. Dizin yapısı
 ```
 app/
-  __init__.py          create_app(): config, blueprint kaydı, CSRF, güvenlik başlıkları, hata sayfaları
-  config.py            Varsayılan ayarlar (DB yolu, sayfa boyutu)
+  __init__.py          create_app(): ayarlar (DB yolu, sayfa boyutu), blueprint kaydı, CSRF, hata sayfaları
   database.py          Bağlantı (FK açık), transaction yardımcıları, şema kurulumu
   schema.sql           DDL: tablolar, kısıtlar, indeksler, trigger'lar
   security.py          CSRF token üretimi/doğrulaması
@@ -24,10 +23,10 @@ app/
   services/            category_service, product_service, stock_service, dashboard_service, search
   validators/          forms.py — fiyat/miktar/kod/metin/tarih doğrulama, ValidationError
   templates/           base.html + sayfa şablonları + _macros.html + partials
-  static/              css/ (tokens.css, app.css), js/, fonts/, icons/
+  static/              css/ (tokens.css, app.css), js/ (core, app, list, dashboard, forms), fonts/, icons/
 data/seed/             Örnek veri CSV'leri (türetilmiş + sentetik), seçim/çeviri eşleştirmesi
 data/raw/              Ham Superstore dosyası (git dışı)
-scripts/               prepare_seed_data.py (ham → seed CSV), check_encoding.py
+scripts/               prepare_seed_data.py (ham → seed CSV), check_encoding.py (UTF-8/mojibake denetimi)
 manage.py              CLI: init-db, seed, check, reset --onay
 run.py                 Teslim sunucusu (Waitress), boş port seçimi, tarayıcı açma
 tests/                 unit/, integration/, e2e/

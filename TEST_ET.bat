@@ -23,22 +23,30 @@ echo  [1/4] Test bağımlılıkları kontrol ediliyor...
 "%VPY%" -m pip install --disable-pip-version-check --quiet -r requirements-dev.txt
 if errorlevel 1 goto :hata
 
-if /i "%~1"=="--hizli" (
-    set "PYTEST_ARGS=-m "not e2e""
-    echo  [2/4] Tarayıcı testleri atlanıyor (--hizli).
-) else (
-    set "PYTEST_ARGS="
-    echo  [2/4] Playwright Chromium kontrol ediliyor...
-    "%VPY%" -m playwright install chromium
-    if errorlevel 1 goto :hata
-)
+rem Not: parantezli bloklar içinde "(...)" içeren echo satırları bloğu erken kapatır;
+rem bu yüzden dallanma etiketlerle yapılır.
+set "HIZLI="
+if /i "%~1"=="--hizli" set "HIZLI=1"
+if defined HIZLI goto :tarayici_atla
+echo  [2/4] Playwright Chromium kontrol ediliyor...
+"%VPY%" -m playwright install chromium
+if errorlevel 1 goto :hata
+goto :kodlama
+:tarayici_atla
+echo  [2/4] Tarayıcı testleri atlanıyor: --hizli
+
+:kodlama
 
 echo  [3/4] Karakter kodlaması denetimi...
 "%VPY%" scripts\check_encoding.py
 if errorlevel 1 goto :hata
 
 echo  [4/4] Testler çalışıyor...
-"%VPY%" -m pytest %PYTEST_ARGS% --cov --cov-report=term
+if defined HIZLI (
+    "%VPY%" -m pytest -m "not e2e" --cov --cov-report=term
+) else (
+    "%VPY%" -m pytest --cov --cov-report=term
+)
 if errorlevel 1 (
     echo.
     echo  BAŞARISIZ test var. Ayrıntılar yukarıda.

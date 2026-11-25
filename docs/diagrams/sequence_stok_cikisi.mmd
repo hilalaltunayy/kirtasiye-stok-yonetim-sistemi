@@ -1,0 +1,36 @@
+%% Sequence diyagramı: stok çıkışı (form ile). Hızlı hareket aynı servisi /api/stok-hareketleri üzerinden çağırır.
+sequenceDiagram
+    actor K as Kullanıcı
+    participant T as Tarayıcı (forms.js)
+    participant R as routes/movements.py
+    participant V as validators/forms.py
+    participant S as stock_service
+    participant DB as SQLite
+
+    K->>T: Ürün seç, "Çıkış", miktar gir
+    T->>T: Önizleme: mevcut − miktar (yetersizse uyarı, gönderme)
+    K->>T: "Hareketi kaydet"
+    T->>R: POST /stok-hareketleri/yeni (+csrf_token)
+    R->>R: CSRF doğrula (security.py)
+    R->>V: validate_movement_form(form)
+    alt Alan hatası
+        V-->>R: ValidationError{alan: mesaj}
+        R-->>T: 422 + form (alan yanında hata)
+    else Geçerli
+        V-->>R: {urun_id, CIKIS, miktar, tarih, açıklama}
+        R->>S: record_movement(data)
+        S->>DB: BEGIN IMMEDIATE (yazma kilidi)
+        S->>DB: SELECT ürün (aktif mi, mevcut stok)
+        S->>DB: UPDATE urunler SET stok = stok − ? WHERE id = ? AND stok >= ?
+        alt Etkilenen satır = 0
+            S->>DB: ROLLBACK
+            S-->>R: InsufficientStockError
+            R-->>T: 422 "Yetersiz stok: mevcut N adet"
+        else Etkilenen satır = 1
+            S->>DB: INSERT stok_hareketleri (önceki, sonraki stok) — CHECK aritmetiği
+            S->>DB: COMMIT
+            S-->>R: hareket
+            R-->>T: 302 /stok-hareketleri + flash "… çıkış kaydedildi. Yeni stok …"
+            T->>R: GET /api/kritik-stok (kenar çubuğu, 60 sn'de bir)
+        end
+    end

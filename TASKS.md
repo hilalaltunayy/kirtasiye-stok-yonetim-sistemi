@@ -16,6 +16,6 @@ Durum: ✅ tamamlandı (doğrulandı) · 🔄 sürüyor · ⏳ bekliyor · ⛔ e
 | T10 | Arama (tablo + global) | P5 | ✅ | search testleri geçer |
 | T11 | E2E + axe + coverage | P6 | ✅ | pytest çıktısı TEST_REPORT.md |
 | T12 | 5 viewport görsel denetim | P7 | ✅ | docs/screenshots |
-| T13 | BAT dosyaları + temiz klasör kurulum testi | P8 | ⏳ | TEST_REPORT.md kurulum bölümü |
-| T14 | Kullanıcı/öğrenme/AI belgeleri | P8 | ⏳ | docs/*.md |
-| T15 | GitHub private repo + CI | P9 | ⏳ | Actions yeşil |
+| T13 | BAT dosyaları + temiz klasör kurulum testi | P8 | ✅ | TEST_REPORT.md kurulum bölümü |
+| T14 | Kullanıcı/öğrenme/AI belgeleri | P8 | ✅ | docs/*.md |
+| T15 | GitHub private repo + CI | P9 | 🔄 | Actions yeşil |
