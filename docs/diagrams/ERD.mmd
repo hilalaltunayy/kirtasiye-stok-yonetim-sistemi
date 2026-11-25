@@ -1,0 +1,38 @@
+%% Varlık-İlişki Diyagramı (Mermaid erDiagram)
+%% Kardinalite: ||--o{  = bir (zorunlu) — sıfır veya çok
+erDiagram
+    KATEGORILER ||--o{ URUNLER : "içerir"
+    URUNLER ||--o{ STOK_HAREKETLERI : "kaydı tutulur"
+
+    KATEGORILER {
+        INTEGER id PK
+        TEXT ad UK "NOT NULL, 2-60, NOCASE"
+        TEXT aciklama "<=200"
+        TEXT olusturma_zamani
+    }
+
+    URUNLER {
+        INTEGER id PK
+        TEXT urun_kodu UK "A-Z 0-9 -, 3-20"
+        TEXT ad "NOT NULL, 2-120"
+        INTEGER kategori_id FK "RESTRICT"
+        INTEGER birim_fiyat_kurus "CHECK >= 0"
+        INTEGER stok_miktari "CHECK >= 0"
+        INTEGER kritik_esik "CHECK >= 0"
+        TEXT aciklama
+        INTEGER aktif "0/1"
+        TEXT olusturma_zamani
+        TEXT guncelleme_zamani
+    }
+
+    STOK_HAREKETLERI {
+        INTEGER id PK
+        INTEGER urun_id FK "RESTRICT"
+        TEXT hareket_tipi "ACILIS|GIRIS|CIKIS"
+        INTEGER miktar "CHECK > 0"
+        INTEGER onceki_stok "CHECK >= 0"
+        INTEGER sonraki_stok "= onceki +/- miktar"
+        TEXT islem_tarihi "YYYY-MM-DD"
+        TEXT aciklama
+        TEXT kayit_zamani
+    }

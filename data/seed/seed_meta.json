@@ -1,0 +1,19 @@
+{
+  "kaynak_dosya": "Sample - Superstore.xls",
+  "kaynak_sha256": "5045ed4fec49cae2cc0dfc5ab0d204ba09efa767fe00c996822499e8cc42fbbd",
+  "kaynak_satir_sayisi": 10194,
+  "office_supplies_satir": 6128,
+  "office_supplies_benzersiz_urun": 1083,
+  "secilen_urun": 48,
+  "uretilen_hareket": 916,
+  "birden_fazla_ada_bagli_urun_id": 15,
+  "parametreler": {
+    "rng_seed": 20261126,
+    "history_days": 60,
+    "demand_scale": 30,
+    "sale_day_prob": 0.3,
+    "late_window": 12
+  },
+  "beklenen_kritik_urun": 8,
+  "beklenen_tukenen_urun": 1
+}
