@@ -121,3 +121,44 @@ def test_global_search_panel_is_opaque_enough(page):
         return m.length === 4 ? m[3] : 1;
     }""")
     assert alpha >= 0.95, alpha
+
+
+def test_presentation_demo_flow_as_documented(page):
+    """Sunum_Anlatim_ve_Demo_Rehberi §3'teki adımlar, aynı girdilerle (RC2)."""
+    page.goto("/")
+    page.fill("#genel-arama", "kagit")
+    expect(page.locator("#genel-arama-sonuc [role=option]").first).to_contain_text("Kâğıd")
+    page.goto("/kategoriler/yeni")
+    page.fill("#ad", "Sunum Ürünleri")
+    page.get_by_role("button", name="Kategoriyi ekle").click()
+    expect(page.locator(".toast--success")).to_contain_text("eklendi")
+    page.goto("/urunler/yeni")
+    page.fill("#urun_kodu", "SNM-001")
+    page.fill("#ad", "Sunum Defteri")
+    page.select_option("#kategori_id", label="Sunum Ürünleri")
+    page.fill("#birim_fiyat", "45,00")
+    page.fill("#kritik_esik", "5")
+    page.fill("#acilis_stogu", "20")
+    page.get_by_role("button", name="Ürünü ekle").click()
+    expect(page.locator(".toast--success")).to_contain_text("eklendi")
+    move(page, "SNM-001", "CIKIS", 25)
+    expect(page.locator("#miktar-error")).to_contain_text("Yetersiz stok")
+    chip = page.locator("[data-critical-chip] [data-critical-count]")
+    before = int(chip.inner_text())
+    move(page, "SNM-001", "CIKIS", 16)
+    assert status_of(page, "SNM-001") == "Kritik"
+    expect(chip).to_have_text(str(before + 1))
+    page.goto("/")
+    item = page.locator(".critical__item", has_text="Sunum Defteri")
+    item.get_by_role("button", name="Stok gir").click()
+    page.fill("#hizli-miktar", "10")
+    page.locator("#hizli-hareket").get_by_role("button", name="Kaydet").click()
+    expect(page.locator(".critical__name", has_text="Sunum Defteri")).to_have_count(0)
+    expect(chip).to_have_text(str(before))
+    page.goto("/urunler?durum=kritik")
+    expect(page.locator("tbody tr", has_text="SNM-001")).to_have_count(0)
+    page.goto("/stok-hareketleri?q=SNM-001")
+    rows = page.locator("tbody tr")
+    expect(rows).to_have_count(3)
+    body = page.locator("tbody").inner_text()
+    assert all(chain in body for chain in ("0 → 20", "20 → 4", "4 → 14"))   # açılış, çıkış, giriş

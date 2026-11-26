@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sunum Anlatım ve Demo Rehberi — Kırtasiye Stok Yönetim Sistemi</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 17mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.45; color: #1b2233; }
+  h1 { font-size: 19pt; margin: 0 0 1mm; color: #0e1930; }
+  h2 { font-size: 13pt; margin: 6mm 0 2mm; color: #0e1930; border-bottom: 2px solid #f5c84c; padding-bottom: 1mm; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 3mm 0 1mm; color: #0e1930; page-break-after: avoid; }
+  .lead { color: #475066; margin: 0 0 3mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.4pt; margin: 1mm 0 3mm; }
+  th, td { border: 1px solid #d5dae4; padding: 1.3mm 2.2mm; text-align: left; vertical-align: top; }
+  th { background: #eef1f6; }
+  tr { page-break-inside: avoid; }
+  code { font-family: Consolas, monospace; font-size: 9pt; background: #eef1f6; padding: 0 1.2mm; border-radius: 3px; }
+  .box { border: 1px solid #d5dae4; border-left: 4px solid #f5a524; border-radius: 6px; padding: 2mm 3.5mm; margin: 2.5mm 0; background: #fff8ea; page-break-inside: avoid; }
+  .fill { background: #fff3b0; padding: 0 1mm; }
+  ol, ul { margin: 1mm 0 2mm; padding-left: 6mm; }
+  li { margin: 0.6mm 0; }
+</style>
+</head>
+<body>
+<h1>Sunum Anlatım ve Demo Rehberi</h1>
+<p class="lead">Küçük İşletmeler İçin Stok Yönetim Sistemi · Web Programlama dönem projesi. Sunum dosyası: <code>Raporlar/Web_Proje_Sunumu.pptx</code> (konuşmacı notları her slaytın altında). Süreler tasarım hedefidir; öğretim elemanının kesin sunum süresi bilinmemektedir.</p>
+<div class="box"><b>Dürüstlük notu:</b> Bu projenin kodu, testleri ve belgeleri yapay zekâ (Anthropic Claude) desteğiyle hazırlanmıştır (<code>docs/AI_ASSISTANCE.md</code>). Sunumda kendi yaptığın işleri “ben yaptım”, araç desteğiyle hazırlananları “yapay zekâ desteğiyle hazırlandı” diye ayırarak anlat. Kendi katkını §6'daki görevlerle oluşturabilirsin.</div>
+
+<h2>1. Slayt sırası ve anlatım (yaklaşık 10 dakika)</h2>
+<table>
+<tr><th>#</th><th>Slayt</th><th>Ana mesaj</th><th>Süre</th></tr>
+<tr><td>1</td><td>Kapak</td><td>Proje adı, ders, öğrenci bilgileri (köşeli parantezleri doldur)</td><td>0:20</td></tr>
+<tr><td>2</td><td>Problem</td><td>Defterle stok takibi: belirsiz miktar, geç fark edilen kritik stok, karar için veri yok</td><td>0:45</td></tr>
+<tr><td>3</td><td>Amaç ve kapsam</td><td>Dört sayfa; öneri §4 hedefleri; kapsam dışı olanlar</td><td>0:40</td></tr>
+<tr><td>4</td><td>Senaryo ve veri kaynağı</td><td>Ürün adları Superstore'dan türetildi; fiyat/stok/hareketler sentetik</td><td>1:00</td></tr>
+<tr><td>5</td><td>Veri hazırlama</td><td>Tekrar üretilebilir boru hattı; 4 CSV; Excel çalışma kitabı</td><td>0:50</td></tr>
+<tr><td>6</td><td>Teknolojiler ve mimari</td><td>Tarayıcı → Flask katmanları → SQLite</td><td>1:00</td></tr>
+<tr><td>7</td><td>İlişkisel veritabanı</td><td>3 tablo, PK/FK, 1—N, RESTRICT, değiştirilemez hareket defteri</td><td>1:15</td></tr>
+<tr><td>8</td><td>Gösterge paneli</td><td>Canlı sorgulardan metrikler; JSON API ile kritik liste</td><td>1:00</td></tr>
+<tr><td>9</td><td>Ürün ve kategori yönetimi</td><td>CRUD, Türkçe arama, sunucu doğrulaması, arşivleme</td><td>1:10</td></tr>
+<tr><td>10</td><td>Stok hareketleri</td><td>Tek transaction; yetersiz stok kontrolü</td><td>1:15</td></tr>
+<tr><td>11</td><td>Kritik stok algoritması</td><td>İki karşılaştırma, tek tanım</td><td>1:00</td></tr>
+<tr><td>12</td><td>Testler</td><td>Unit, integration, E2E sayıları ve kapsam; senaryo örnekleri</td><td>1:00</td></tr>
+<tr><td>13</td><td>Katkılar</td><td>Veri bütünlüğü, dijitalleşme, karar desteği, denetim izi</td><td>0:50</td></tr>
+<tr><td>14</td><td>Sonuç</td><td>Gerçekleşenler, sınırlılıklar, geliştirme önerileri</td><td>0:50</td></tr>
+<tr><td>15</td><td>Kaynakça ve beyan</td><td>Kaynaklar, yapay zekâ beyanı, kendi katkın</td><td>0:30</td></tr>
+</table>
+
+<h2>2. Temel kavramlar (kısa açıklamalar)</h2>
+<table>
+<tr><th>Kavram</th><th>Bu projede</th></tr>
+<tr><td>HTML5 / CSS3</td><td><code>app/templates/*.html</code> sayfa iskeleti; <code>app/static/css/</code> koyu tema, Grid/Flexbox, media query (mobilde tablolar karta dönüşür).</td></tr>
+<tr><td>JavaScript</td><td>Sayfa yenilenmeden çalışanlar: yazarken arama (debounce), form hataları, silme onayı, hızlı stok hareketi, grafik (<code>app/static/js/</code>).</td></tr>
+<tr><td>Flask</td><td>URL'leri Python fonksiyonlarına bağlar (route). GET sayfa gösterir, POST veriyi kaydeder (<code>app/routes/</code>).</td></tr>
+<tr><td>Jinja2</td><td>HTML şablon dili; <code>base.html</code> ortak iskelet, diğer sayfalar <code>{% extends %}</code> ile miras alır; çıktıyı otomatik kaçışlar (XSS koruması).</td></tr>
+<tr><td>SQLite</td><td>Kurulum gerektirmeyen tek dosyalık ilişkisel veritabanı (<code>instance/stok.db</code>).</td></tr>
+<tr><td>Primary / Foreign Key</td><td>PK satırı benzersiz tanımlar (<code>urunler.id</code>); FK başka tablonun PK'sına bağlanır (<code>urunler.kategori_id → kategoriler.id</code>).</td></tr>
+<tr><td>CRUD</td><td>Create/Read/Update/Delete; <code>app/services/*_service.py</code> içindeki parametreli SQL sorguları.</td></tr>
+<tr><td>JSON API</td><td><code>/api/kritik-stok</code> gibi uç noktalar veri döndürür; JavaScript <code>fetch</code> ile alıp sayfayı günceller.</td></tr>
+<tr><td>Transaction</td><td>Stok güncellemesi ve hareket kaydı birlikte yapılır; biri başarısızsa ikisi de geri alınır (ROLLBACK).</td></tr>
+<tr><td>Kritik stok</td><td>Aktif ürün ve stok ≤ kritik eşik; stok 0 ise “Tükendi” (o da kritik sayılır).</td></tr>
+</table>
+
+<h2>3. Canlı demo akışı (yaklaşık 4 dakika)</h2>
+<p>Önce <b>BASLAT.bat</b> ile uygulamayı aç (örnek veriyle). Demo verilerin kalıcı olarak kaydedilir; sunumdan önce denemek istersen klasörün bir kopyasında çalış.</p>
+<table>
+<tr><th>#</th><th>Adım</th><th>Girilecek değer</th><th>Gösterilecek sonuç</th></tr>
+<tr><td>1</td><td>Gösterge panelini aç</td><td>—</td><td>Toplam stok değeri, kritik stok sayısı, grafik</td></tr>
+<tr><td>2</td><td>Bir ürün ara (üst arama veya Ctrl+K)</td><td><code>kagit</code></td><td>Türkçe karakter yazmadan “Kâğıt” ürünleri bulunur</td></tr>
+<tr><td>3</td><td>Kategoriler → Yeni kategori</td><td><code>Sunum Ürünleri</code></td><td>Başarı bildirimi, listede yeni kategori</td></tr>
+<tr><td>4</td><td>Ürünler → Yeni ürün</td><td>Kod <code>SNM-001</code>, ad <code>Sunum Defteri</code>, kategori Sunum Ürünleri, fiyat <code>45,00</code>, kritik eşik <code>5</code>, açılış stoğu <code>20</code></td><td>Ürün eklendi, stok 20, durum Yeterli</td></tr>
+<tr><td>5</td><td>Açılış stoğunu göster</td><td>Stok Hareketleri, ara: <code>SNM-001</code></td><td>“Açılış” hareketi 0 → 20</td></tr>
+<tr><td>6</td><td>Stok çıkışı (önce hatalı)</td><td>Ürün SNM-001, Çıkış, miktar <code>25</code></td><td>“Yetersiz stok: mevcut 20 adet” — kayıt yapılmaz</td></tr>
+<tr><td>7</td><td>Kritik stok oluştur</td><td>Aynı ürün, Çıkış, miktar <code>16</code></td><td>Stok 4 → durum “Kritik”; sol alttaki sayaç 1 artar</td></tr>
+<tr><td>8</td><td>Stok girişi</td><td>Gösterge panelindeki kritik listede “Stok gir”, miktar <code>10</code></td><td>Sayfa yenilenmeden liste ve sayaç güncellenir (JSON API)</td></tr>
+<tr><td>9</td><td>Kritik uyarının kalktığını göster</td><td>Ürünler, “Kritik” filtresi</td><td>SNM-001 listede yok (stok 14 &gt; eşik 5)</td></tr>
+<tr><td>10</td><td>Hareket geçmişini incele</td><td>Stok Hareketleri, ara: <code>SNM-001</code></td><td>Açılış 20, çıkış 16, giriş 10; önceki → sonraki stok zinciri</td></tr>
+</table>
+<div class="box">Ek gösterim seçenekleri: aynı ürün kodunu ikinci kez eklemeyi dene (hata); ürünü olan kategoriyi silmeyi dene (izin verilmez); hareketi olan ürünü sil → arşivlenir, Arşiv'den geri alınır.</div>
+
+<h2>4. Muhtemel öğretim elemanı soruları</h2>
+<table>
+<tr><th>Soru</th><th>Kısa yanıt</th><th>Gösterilecek yer</th></tr>
+<tr><td>Negatif stok nasıl engelleniyor?</td><td>Çıkış koşullu UPDATE ile yapılır; stok yetmezse satır değişmez. Ayrıca şemada CHECK (stok ≥ 0).</td><td><code>app/services/stock_service.py</code> → <code>insert_movement</code>; <code>app/schema.sql</code></td></tr>
+<tr><td>Fiyat neden kuruş olarak tutuluyor?</td><td>Ondalık sayılarda yuvarlama hatası olmasın; 12,50 ₺ = 1250.</td><td><code>app/validators/forms.py</code> → <code>parse_price</code></td></tr>
+<tr><td>Kategori adı neden ürün tablosunda yok?</td><td>Normalizasyon: ad tek yerde; ürün FK ile bağlanır.</td><td>ERD, <code>app/schema.sql</code></td></tr>
+<tr><td>Form doğrulaması nerede?</td><td>Hem tarayıcıda (kullanıcı deneyimi) hem sunucuda (asıl güvence).</td><td><code>app/static/js/forms.js</code>, <code>app/validators/forms.py</code></td></tr>
+<tr><td>Ürün neden silinmiyor da arşivleniyor?</td><td>Hareket geçmişi kaybolmasın ve FK bütünlüğü bozulmasın.</td><td><code>product_service.delete_or_archive</code></td></tr>
+<tr><td>Aynı formu iki kez gönderirsem?</td><td>Tek kullanımlık form token; ikinci gönderim kaydedilmez.</td><td><code>app/security.py</code> → <code>consume_form_token</code></td></tr>
+<tr><td>“kagit” nasıl “Kâğıt”ı buluyor?</td><td>Türkçe küçük harf + aksan katlama, sonra kelime eşleşmesi.</td><td><code>app/services/search.py</code> → <code>normalize</code></td></tr>
+<tr><td>JSON API ne işe yarıyor?</td><td>Sayfa yenilenmeden kritik listeyi günceller.</td><td>Tarayıcıda <code>/api/kritik-stok</code>; <code>app/static/js/app.js</code></td></tr>
+<tr><td>Testleri nasıl çalıştırdınız?</td><td><code>TEST_ET.bat</code>; testler geçici veritabanı kullanır.</td><td><code>tests/</code>, <code>docs/TEST_REPORT.md</code></td></tr>
+<tr><td>Veri gerçek mi?</td><td>Ürün adları gerçek örnek veri setinden türetildi; fiyat, stok ve hareketler sentetik.</td><td><code>docs/DATA_SOURCE.md</code>, Excel çalışma kitabı</td></tr>
+</table>
+
+<h2>5. Kod ve veritabanı üzerinden incelenebilecek örnekler</h2>
+<ul>
+<li><b>Tablolar ve kısıtlar:</b> <code>app/schema.sql</code> — CHECK, UNIQUE, FOREIGN KEY, trigger'lar.</li>
+<li><b>Transaction:</b> <code>app/database.py</code> → <code>transaction()</code> (BEGIN IMMEDIATE / COMMIT / ROLLBACK).</li>
+<li><b>Kritik stok görünümü:</b> <code>app/schema.sql</code> → <code>v_urun_durum</code> (CASE ile Tükendi/Kritik/Yeterli).</li>
+<li><b>Route örneği:</b> <code>app/routes/products.py</code> → <code>create()</code> (GET form, POST kayıt, hata 422).</li>
+<li><b>Şablon kalıtımı:</b> <code>app/templates/base.html</code> ve <code>products/list.html</code>.</li>
+<li><b>Veritabanını incelemek:</b> uygulama kapalıyken <code>.venv\Scripts\python manage.py check</code> bütünlük denetimi yapar.</li>
+</ul>
+
+<h2>6. Kendi katkın için uygulamalı görevler</h2>
+<ol>
+<li>Excel çalışma kitabındaki (<code>Raporlar/Veri_Setleri/Ornek_Isletme_Verileri.xlsx</code>) Türkçe ürün adlarını gözden geçir; düzeltmeleri <code>data/seed/urun_secimi.csv</code>'ye işle.</li>
+<li>Ürünler sayfasına “Fazla stok” (stok &gt; eşik × 5) filtresi ekle ve bir test yaz.</li>
+<li>Ürün düzenleme sayfasına son 5 hareketi gösteren küçük bir tablo ekle.</li>
+<li>Kritik eşiği 0 olan ürünün stok 0'a düştüğünde panelde “Tükendi” göründüğünü doğrulayan test yaz.</li>
+</ol>
+<p>Yaptığın her işi <code>docs/PROJECT_LOG.md</code>'ye tarih ve kısa açıklamayla ekle. Raporlardaki <span class="fill">sarı alanları</span> ve sunumdaki köşeli parantezli alanları yalnızca gerçekten yaptığın işlerle doldur.</p>
+</body>
+</html>

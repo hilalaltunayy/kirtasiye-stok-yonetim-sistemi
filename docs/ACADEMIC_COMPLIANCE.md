@@ -52,7 +52,7 @@ Tarih: 26.11.2026 (final denetim). Durumlar: **PASS** (kod + otomatik test ile d
 | AK-18 | §6.1 | Panel → ekran → veri girişi → Flask doğrulama → SQLite güncelleme → güncel sonuç | Tüm akış | E2E akışları | PASS |
 | AK-19 | §7 | Kaynakça: MDN, Flask, Jinja, sqlite3 dokümantasyonu | Rapor taslakları kaynakçası | Rapor içeriği | PASS (taslakta) |
 | AK-20 | §6.1 | Sayfa akışı ve veri alanları kırtasiye senaryosu üzerinden | `data/seed` | `test_seed_is_consistent_and_idempotent` | PASS |
-| AK-21 | §8 | Çalışma planı: 05–11.12 testler, rapor, ekran görüntüleri, sunum materyalleri | Raporlar, ekran görüntüleri | — | PARTIAL — sunum materyali hazırlanmadı |
+| AK-21 | §8 | Çalışma planı: 05–11.12 testler, rapor, ekran görüntüleri, sunum materyalleri | Raporlar, ekran görüntüleri, `Raporlar/Web_Proje_Sunumu.pptx` (15 slayt, konuşmacı notlu), demo rehberi | `test_presentation_demo_flow_as_documented` (demo adımları) | PASS (materyaller hazır) — canlı sunum performansı ve öğretim elemanı onayı NOT VERIFIED |
 
 ## 4. Silme ile arşivleme ilişkisi (AK-03c)
 Öneri "gerektiğinde **uygun** kayıtları silebilecek" der; kayıtsız şartsız silme vaat etmez.
@@ -77,8 +77,12 @@ Kullanıcı girişi, e-ticaret, ödeme gibi öneriyle çelişen modül **yoktur*
 | Web nihai rapor formatı / şablonu | NOT VERIFIED | Belge yok. Rapor taslakları öneri belgesinin kurumsal kapak düzeniyle **geçici** olarak hazırlandı |
 | Sayfa sınırı | NOT VERIFIED | "Kapak hariç 2 sayfa" Python belgesinden; Web için kullanıcı tercihi olarak uygulandı |
 | Teslim biçimi (ZIP, PDF, kaynak kod) | NOT VERIFIED | Python belgesindeki liste Web'e uygulanmadı; ZIP kullanıcı talebiyle hazırlandı |
-| Sunum koşulları | NOT VERIFIED | Belge yok |
+| Sunum koşulları (süre, format) | NOT VERIFIED | Belge yok; sunum 15 slayt / ~10 dk hedefiyle hazırlandı (OI-12) |
 | Grup çalışması / katkı oranı | NOT VERIFIED | Önerinin kapağında proje türü işaretlenmemiş |
 | Değerlendirme rubriği | NOT VERIFIED | Yalnızca Python rubriği var |
 | Şartlı kabul koşulları | NOT VERIFIED | İçerik bilinmiyor (OI-03) |
 | Python şartları (pandas, Matplotlib, CLI menü vb.) | NOT APPLICABLE | Başka ders |
+
+## 7. RC2 notları (26.11.2026)
+- Kısa rapor: kapak + 2 sayfa korunmuştur. Ayrıntılı rapor sayfa sınırı olmadan okunabilirlik önceliğiyle düzenlenmiştir; resmî Web rapor şablonu ve sınırı hâlâ doğrulanmamıştır (OI-09).
+- Kesin teslim tarihi (OI-13), sunum koşulları (OI-12), grup bilgileri (OI-10) ve veri seti lisansı (OI-05) açık kalmıştır.

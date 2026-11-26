@@ -73,6 +73,9 @@ Context sıkıştırmadan önce `TASKS.md` ve `docs/PROJECT_LOG.md` güncellenir
 - Test kanıtı dosyaları `PYTHONIOENCODING=utf-8` ile yazılır ve `scripts/sanitize_logs.py` ile yerel yollardan arındırılır.
 - Teslim klasörüne giden metin dosyalarında BOM kullanılmaz (paketteki `check_encoding.py` reddeder).
 - Araç notu: araç girdilerinde ters eğik çizgi-u kaçışları gerçek karaktere dönüşebilir; kodda `chr(0xFFFD)` gibi biçimler kullanılır.
+- `data/seed/*.csv` dosyaları değiştirilmez (BOM/ayırıcı eklenmez); Excel için `scripts/build_dataset_workbook.py` kullanılır.
+- Diyagramlar yalnızca `docs/diagrams/*.mmd` kaynaklarından `scripts/render_diagrams.py` ile çizilir (htmlLabels kapalı, PNG ≥2400 px). Diyagram kenarları gerçek koddan türetilir; var olmayan sınıf/bileşen çizilmez.
+- Sunum `scripts/build_presentation.py` ile üretilir; görsel denetim PowerPoint slayt görüntüleri üzerinden yapılır.
 
 ## 12. Tamamlanma kriterleri
 Bir görev: kod + ilgili testler geçti + belge güncel + commit atıldı. Ön sürüm DoD: `PLAN.md` §4.

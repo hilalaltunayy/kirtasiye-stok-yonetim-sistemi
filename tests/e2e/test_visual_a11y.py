@@ -119,3 +119,14 @@ def test_offline_assets_only(page, live_server):
     assert hosts == {live_server["url"].split("//")[1]}
     fonts = page.evaluate("[...document.fonts].filter(f => f.status === 'loaded').map(f => f.family)")
     assert "Manrope" in fonts
+
+
+def test_diagram_svgs_render_in_browser(make_page):
+    """SVG dosyaları bağımsız açıldığında tarayıcıda çizilir (RC2 SVG uyumluluğu)."""
+    page = make_page()
+    rendered = ROOT / "docs" / "diagrams" / "rendered"
+    for svg in sorted(rendered.glob("*.svg")):
+        page.goto(svg.as_uri())
+        box = page.locator("svg").first.bounding_box()
+        assert box and box["width"] > 100 and box["height"] > 50, svg.name
+        assert page.locator("text").count() > 3, svg.name          # etiketler gerçek SVG metni

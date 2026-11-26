@@ -17,3 +17,5 @@
 | 13 | Venv oluşturulurken Windows kısa yol (8.3) uyarısı görülebilir | `%TEMP%` gibi kısa adlı yollarda Python bilgi mesajı basar; işlevi etkilemez | — |
 | 14 | Yedekleme otomatik değil | Yalnızca `reset` öncesi yedek alınır | Zamanlanmış yedek / dışa aktarma |
 | 15 | Çift gönderim koruması sunucu belleğindedir | Sunucu yeniden başlatılırsa eski bir sekmedeki form tekrar gönderilebilir (ADR-019) | Veritabanında istek kimliği |
+| 16 | Word'ün PDF dışa aktarımı rapor içindeki görselleri ~200 dpi'ye indirir | DOCX'te görseller tam çözünürlüktedir; A4 baskıda okunur. Tam ölçekli vektörel diyagramlar `Teknik_Diyagramlar.pdf`'tedir | — |
+| 17 | Superstore türetilmiş ürün adlarının yeniden dağıtım izni doğrulanamadı | Resmî sayfalarda lisans yok (OI-05) | Bağımsız sentetik katalog (DATA_SOURCE.md) |

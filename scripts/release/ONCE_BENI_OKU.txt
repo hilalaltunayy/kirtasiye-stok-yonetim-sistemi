@@ -1,28 +1,40 @@
 KIRTASİYE STOK YÖNETİM SİSTEMİ — Küçük İşletmeler İçin Stok Yönetim Sistemi
 Web Programlama dönem projesi · Sürüm {VERSION} (teslim adayı)
 
-HIZLI BAŞLANGIÇ (Windows)
- 1. Bu klasörü ZIP'ten çıkarın (ZIP içinden çalıştırmayın).
- 2. Python 3.10 veya daha yeni bir sürüm kurulu olmalı (önerilen 3.12 / 3.13).
-    https://www.python.org/downloads/  — kurulumda "Add python.exe to PATH" işaretleyin.
- 3. KURULUM.bat dosyasına çift tıklayın (ilk seferde internet gerekir, 1–3 dk).
- 4. BASLAT.bat dosyasına çift tıklayın. Tarayıcı http://127.0.0.1:5050 adresinde açılır.
- 5. Kapatmak için siyah pencerede Ctrl+C.
+HIZLI BAŞLANGIÇ (Windows) — resimli anlatım: BASLANGIC_REHBERI.pdf
+ 1. ZIP dosyasına sağ tıklayın > Tümünü ayıkla. ZIP içinden çalıştırmayın.
+ 2. Ayıklanan Kirtasiye_Stok_Yonetim_Sistemi klasörüne girin.
+ 3. Python kurulu değilse python.org'dan Python 3.13 (veya 3.10–3.12) kurun;
+    kurulumun ilk ekranında "Add python.exe to PATH" kutusunu işaretleyin.
+ 4. İlk kurulum sırasında internet bağlantısı açık olsun.
+ 5. KURULUM.bat dosyasına çift tıklayın (1–3 dk). "Kurulum tamamlandı" yazısını bekleyin.
+ 6. BASLAT.bat dosyasına çift tıklayın. Tarayıcı http://127.0.0.1:5050 adresinde açılır.
+ 7. Kapatmak için siyah pencerede Ctrl+C. Sonraki kullanımlarda yalnızca BASLAT.bat yeterlidir.
 
-Ayrıntılı ve resimli anlatım: BASLANGIC_REHBERI.pdf
+TESLİM BELGELERİ (Raporlar klasörü)
+ Web_Proje_Nihai_Rapor_Kisa.docx / .pdf        Kısa nihai rapor TASLAĞI (kapak + 2 sayfa)
+ Web_Proje_Detayli_Teknik_Rapor.docx / .pdf    Ayrıntılı teknik rapor TASLAĞI
+ Web_Proje_Sunumu.pptx / .pdf                  Sunum (15 slayt, her slaytta konuşmacı notu)
+ Sunum_Anlatim_ve_Demo_Rehberi.pdf             Anlatım sırası, canlı demo adımları, olası sorular
+ Veri_Setleri/Ornek_Isletme_Verileri.xlsx      Örnek veriler (Excel'de doğru Türkçe ve sütunlar)
+ Diyagramlar/Teknik_Diyagramlar.pdf            Tüm diyagramlar (vektörel); PNG, SVG ve Mermaid kaynakları
+ Test_Sonuclari/, Ekran_Goruntuleri/           Gerçek test çıktıları ve uygulama ekran görüntüleri
 
-KLASÖRLER
- Raporlar/                Kısa nihai rapor ve ayrıntılı teknik rapor TASLAKLARI (DOCX + PDF),
-                          test sonuçları, diyagramlar, ekran görüntüleri
- app/                     Uygulama kaynak kodu (Flask, Jinja2 şablonları, CSS, JavaScript)
- data/seed/               Örnek veri (Superstore'dan türetilmiş ürün adları + sentetik stok verisi)
- docs/                    Teknik belgeler (gereksinimler, veritabanı, API, testler, tasarım)
- tests/                   Otomatik testler (TEST_ET.bat ile çalışır)
+ÖĞRENCİNİN DOLDURMASI GEREKEN ALANLAR (sarı / köşeli parantezli)
+ - Kısa rapor: kapaktaki öğrenci ve ders bilgileri; "9- KAYNAKÇA" sonundaki öğrenci katkısı
+ - Ayrıntılı rapor: kapak; "16. Yapay Zekâ ve Teknik Destek Beyanı" bölümünde öğrenci katkısı,
+   varsa grup üyeleri, gerçekleştirdikleri görevler ve katkı oranları tablosu
+ - Sunum: slayt 1 (öğrenci, öğrenci no, danışman, tarih) ve slayt 15 (öğrenci katkısı)
+ Yalnızca gerçekten yapılan çalışmalar yazılmalı; yapay zekâ beyanları silinmemelidir.
+ Düzenleme sonrası PDF'leri Word/PowerPoint'ten "Farklı Kaydet > PDF" ile yeniden oluşturun.
 
 ÖNEMLİ NOTLAR
  - Verileriniz instance\stok.db dosyasında saklanır. KURULUM.bat ve BASLAT.bat veriyi SİLMEZ.
- - Fiyatlar, stok miktarları ve stok hareketleri örnek (sentetik) verilerdir.
- - Raporlar TASLAKTIR: öğrenci bilgileri, kendi katkınız ve grup bilgileri sarı işaretli
-   alanlarda doldurulmalıdır. Web Programlama dersine ait resmî rapor şablonu ve sayfa
-   sınırı proje belgelerinde bulunmadığından öğretim elemanıyla doğrulanmalıdır.
+ - Fiyatlar, stok miktarları ve stok hareketleri örnek (sentetik) verilerdir. Ürün adları Tableau
+   "Sample - Superstore" veri setinden türetilmiştir; veri setinin yeniden dağıtım lisansı doğrulanamamıştır
+   (docs/DATA_SOURCE.md). Paketi herkese açık paylaşmayın.
+ - data/seed/*.csv dosyaları UTF-8'dir; Excel'de çift tıklayınca bozuk görünebilir. İnceleme için
+   Ornek_Isletme_Verileri.xlsx'i kullanın ya da Excel > Veri > Metinden/CSV'den > UTF-8 > Virgül.
+ - Web Programlama dersine ait resmî rapor şablonu, sayfa sınırı ve teslim koşulları proje belgelerinde
+   bulunmadığından öğretim elemanıyla doğrulanmalıdır.
  - Yapay zekâ kullanım beyanı: docs/AI_ASSISTANCE.md

@@ -44,7 +44,7 @@ Python 3.13 · Flask 3.1 · Jinja2 · SQLite (`sqlite3`) · Waitress · HTML5 ·
 | API | [docs/API.md](docs/API.md) |
 | Tasarım sistemi | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) |
 | Testler ve denetim | [docs/TEST_REPORT.md](docs/TEST_REPORT.md), [docs/audit/AUDIT_REPORT.md](docs/audit/AUDIT_REPORT.md), [docs/ACADEMIC_COMPLIANCE.md](docs/ACADEMIC_COMPLIANCE.md) |
-| Kullanım / öğrenme / sunum | [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/LEARNING_AND_PRESENTATION_GUIDE.md](docs/LEARNING_AND_PRESENTATION_GUIDE.md), [docs/guide/baslangic_rehberi.html](docs/guide/baslangic_rehberi.html) |
+| Kullanım / öğrenme / sunum | [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/LEARNING_AND_PRESENTATION_GUIDE.md](docs/LEARNING_AND_PRESENTATION_GUIDE.md), [başlangıç rehberi](docs/guide/baslangic_rehberi.html), [sunum ve demo rehberi](docs/guide/sunum_anlatim_ve_demo_rehberi.html) |
 | Sınırlılıklar / açık konular | [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) |
 | Yapay zekâ katkısı | [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md) |
 
@@ -61,3 +61,6 @@ python scripts/render_diagrams.py <mermaid.min.js>   # diyagramlar (docs/diagram
 python scripts/build_release.py                      # dist/Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC.zip
 ```
 `build_release.py` rapor taslaklarını (DOCX; Word ile PDF) ve başlangıç rehberini üretir, paketi kişisel bilgi ve yasak dosya açısından denetler. Raporlar **taslaktır**: öğrenci bilgileri ve katkısı doldurulmalı, Web dersi şablonu öğretim elemanıyla doğrulanmalıdır.
+
+### Veri dosyalarını Excel'de açmak
+`data/seed/*.csv` dosyaları UTF-8 ve virgülle ayrılmıştır; Excel'de çift tıklanınca Türkçe karakterler bozuk ve veriler tek sütunda görünebilir. İnceleme için teslim paketindeki `Raporlar/Veri_Setleri/Ornek_Isletme_Verileri.xlsx` dosyasını (üretim: `python scripts/build_dataset_workbook.py`) kullanın ya da Excel'de **Veri > Metinden/CSV'den > 65001: Unicode (UTF-8) > Virgül** ile içe aktarın.

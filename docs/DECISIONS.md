@@ -61,3 +61,12 @@ Manrope (OFL-1.1) ve JetBrains Mono (OFL-1.1) woff2 dosyaları `app/static/fonts
 
 ### ADR-020 — Tek "kritik stok" tanımı
 Kritik = aktif ürün ve `stok_miktari <= kritik_esik` (tükenenler dahil). Panel, kenar çubuğu, kategori sayımı, durum filtresi, JSON API ve **arama** aynı tanımı kullanır. Denetimde arama ("kritik") tükenenleri dışarıda bırakıyordu; düzeltildi ve tüm göstergelerin eşitliği testle güvenceye alındı. Arşivdeki ürünler hiçbir metriğe girmez.
+
+### ADR-021 — CSV dosyaları değiştirilmez; inceleme için ayrı Excel çalışma kitabı
+Excel (Türkçe bölge ayarı) BOM'suz UTF-8 CSV'yi cp1254 ve noktalı virgül ayırıcıyla yorumladığı için Türkçe karakterler bozuluyor ve veriler tek sütunda görünüyordu. Uygulama CSV biçimine bağlı olduğundan dosyalara BOM eklenmedi ve ayırıcı değiştirilmedi (SHA-256 ile kanıtlandı). Bunun yerine `scripts/build_dataset_workbook.py` CSV'lerden tipli hücreli, sabit başlıklı, filtreli `Ornek_Isletme_Verileri.xlsx` üretir; eşdeğerlik testlerle doğrulanır.
+
+### ADR-022 — Diyagramlar: SVG metin etiketleri, ≥2600 px PNG, vektörel kitapçık
+Mermaid `htmlLabels` kapatıldı (etiketler `<foreignObject>` yerine SVG `<text>`): Word/PowerPoint/Inkscape uyumu. PNG'ler en az 2600 px genişlikte. Word'ün PDF dışa aktarımı görselleri ~200 dpi'ye indirdiği (DOCX'te tam çözünürlük korunur) ölçüldüğü için `Teknik_Diyagramlar.pdf` Chromium ile vektörel üretilir. Karmaşık sıralama diyagramı istek ve transaction olarak ikiye ayrıldı; modül diyagramı gerçek import satırlarından türetildi; sınıf diyagramı yalnızca koddaki sınıfları içerir.
+
+### ADR-023 — Sunum python-pptx ile, yerel şekillerle
+Sunum tekrar üretilebilir olsun ve sayılar test çıktılarından gelsin diye `scripts/build_presentation.py` ile üretilir. ERD, mimari ve kritik stok akışı düzenlenebilir PowerPoint şekilleridir; yalnızca uygulama ekran görüntüleri resimdir. Yazı tipi Windows'ta yerleşik Segoe UI (Türkçe tam). PDF ve slayt görüntüleri PowerPoint COM ile salt-okunur açılarak üretilir.

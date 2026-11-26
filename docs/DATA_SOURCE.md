@@ -14,10 +14,24 @@
 | İçerik | Kurgusal bir ABD perakendecisinin sipariş satırları (gerçek şirket verisi değildir) |
 | Konum (yerel) | `data/raw/Sample - Superstore.xls` — **git dışı** |
 
-## Lisans durumu
-Tableau'nun örnek veri sayfası veri setlerinin indirilip Tableau ile kullanılmasını sunmaktadır; ancak bu dosya için **açık bir yeniden dağıtım lisansı bulunamadı** (bkz. `docs/OPEN_ISSUES.md` OI-05). Bu nedenle:
-- Ham dosya repoya eklenmez; kurulum için gerekli değildir.
-- Repoda yalnızca seçilen 48 ürünün kaynak kimliği, kaynak adı (izlenebilirlik için) ve bizim ürettiğimiz Türkçe adlar ile sentetik alanlar bulunur.
+## Lisans durumu (RC2'de resmî sayfalar yeniden incelendi — 26.11.2026)
+| Kaynak | Bulgu |
+|---|---|
+| Tableau Public örnek veri sayfası (`public.tableau.com/app/learn/sample-data`) | Superstore'u "kurgusal bir şirket" verisi olarak sunar; veri setlerinin indirilip Tableau ile kullanılmasını önerir. **Lisans, kullanım şartı veya atıf koşulu belirtilmemiştir.** |
+| Sayfanın bağlandığı Salesforce web sitesi kullanım şartları (`salesforce.com/company/legal/sfdc-website-terms-of-service/`), bölüm G | Siteye erişimin içerik üzerinde fikrî mülkiyet hakkı vermediği; sitedeki içeriğin, Salesforce'tan veya içerik sahibinden izin alınmadan ya da yasanın izin verdiği durumlar dışında kullanılamayacağı belirtilir. |
+| Açık lisans (CC0, CC-BY, MIT, ODbL vb.) | **Bulunamadı.** Üçüncü taraf kopyalar (ör. Kaggle) lisansı "Unknown" olarak gösterir. |
+
+Sonuç: **NOT VERIFIED** — yeniden dağıtım izni doğrulanamadı.
+| Kullanım | Değerlendirme |
+|---|---|
+| Ham veri dosyası (`.xls`) | Pakete ve repoya **konulmadı**; kullanıcı resmî sayfadan kendisi indirir (`scripts/prepare_seed_data.py`). |
+| Seçilen 48 kaydın kaynak kimliği ve İngilizce kaynak adı (`urunler.csv`, `urun_secimi.csv` izlenebilirlik sütunları) | Kaynaktan alınmış küçük bir alıntı; izin durumu NOT VERIFIED. |
+| Türkçeleştirilmiş ürün adları ve türetilmiş ürün kodları | Kaynaktan türetilmiş; izin durumu NOT VERIFIED. |
+| Sentetik TL fiyatlar, stoklar, eşikler, hareketler | Bu projede üretildi; kaynağa ait değildir. |
+| Akademik kullanım ve müşteriye özel (private) ZIP teslimi | Sınırlı, ticari olmayan paylaşım; yine de şartlarda açık izin yoktur — risk düşük ama doğrulanmamıştır. |
+| Public GitHub dağıtımı | **Yapılmamalı**: önce Salesforce'tan izin alınmalı ya da aşağıdaki bağımsız sentetik katalog alternatifi uygulanmalıdır. |
+
+**Bağımsız sentetik veri alternatifi (gerekirse):** `data/seed/urun_secimi.csv` dosyasında Superstore kimliği ve kaynak adı yerine elle yazılmış genel kırtasiye ürünleri (ör. "Kurşun Kalem HB, 12'li") ve sabit tohumlu talep ağırlıkları kullanılır; `kaynak_*` sütunları kaldırılır. Uygulama yalnızca `data/seed/*.csv` sütun yapısına bağlı olduğundan kod değişikliği gerekmez (`docs/DATA_TRANSFORMATION.md` §6). Bu alternatif şu an **uygulanmamıştır**; karar kullanıcıya aittir.
 
 ## Yapı (programatik profil — `scripts/prepare_seed_data.py`)
 | Sayfa | Satır | Sütun |

@@ -25,3 +25,9 @@ Durum: ✅ tamamlandı (doğrulandı) · 🔄 sürüyor · ⏳ bekliyor · ⛔ e
 | T19 | Rapor taslakları (kısa + ayrıntılı), başlangıç rehberi | P10 | ✅ | ZIP içinde Raporlar/, BASLANGIC_REHBERI.pdf |
 | T20 | Teslim ZIP + temiz klasör testi | P10 | ✅ | TEST_REPORT §Teslim paketi |
 | T21 | Öğrenci katkısı, rapor bilgileri, öğretim elemanı şartları | — | ⛔ | Öğrenci/öğretim elemanı girdisi bekliyor (OI-01…03, OI-09…11) |
+| T22 | RC2: Excel veri çalışma kitabı + eşdeğerlik testleri (CSV'ler değişmedi) | P11 | ✅ | tests/unit/test_dataset_workbook.py, docs/audit/csv_sha256_baseline.txt |
+| T23 | RC2: diyagramlar ≥2600 px, SVG metin etiketli; vektörel diyagram kitapçığı | P11 | ✅ | tests/unit/test_diagrams.py, Teknik_Diyagramlar.pdf |
+| T24 | RC2: ayrıntılı rapor (yatay sayfalar, bölünmüş sequence, katkı tablosu) | P11 | ✅ | Ayrıntılı rapor PDF görsel denetimi |
+| T25 | RC2: PowerPoint sunumu (15 slayt, notlu) + demo rehberi | P11 | ✅ | Slayt görüntüleri denetimi, test_presentation_demo_flow_as_documented |
+| T26 | RC2: veri seti lisansı yeniden incelendi | P11 | ✅ (sonuç NOT VERIFIED) | docs/DATA_SOURCE.md |
+| T27 | RC2: ZIP + temiz klasör doğrulaması, rc.2 etiketi | P11 | 🔄 | TEST_REPORT §RC2 |

@@ -45,3 +45,11 @@ Her hata önce testle yeniden üretildi (başarısız test), sonra en küçük d
 - Tasarım dili, renkler ve gezinme değiştirilmedi (onaylı tasarım korundu).
 - Kullanıcı girişi, yeni modül veya framework eklenmedi.
 - Git geçmişi yeniden yazılmadı. Not: denetim sırasında commit'lenen bir test kanıtı dosyasının ilk sürümünde yerel yol (Windows kullanıcı adı) bulunuyordu; dosya sonraki commit'te temizlendi, geçmişteki sürüm private depoda kalmaktadır (kullanıcı adı zaten commit yazar bilgisinde mevcuttur).
+
+## RC2 eki (26.11.2026)
+| # | Bulgu | Önem | Yeniden üretim | Düzeltme | Regresyon testi |
+|---|---|---|---|---|---|
+| D-12 | Ctrl+K arama paneli saydam; arka plandaki panel metni sonuçların üzerine biniyordu (iç içe `backdrop-filter`) | Orta (okunabilirlik) | Sunum için alınan gerçek ekran görüntüsü; alfa 0,72 ölçüldü | `--c-glass-solid` opak zemin | `test_global_search_panel_is_opaque_enough` |
+| D-13 | Modül diyagramı `dashboard.py`'nin doğrulayıcıları kullandığını gösteriyordu (yanlış) | Düşük (belge doğruluğu) | Import satırlarıyla karşılaştırma | Kenarlar gerçek import'lardan | Görsel inceleme |
+| D-14 | Word PDF'inde diyagramlar 200 dpi'ye düşüyordu | Düşük (okunabilirlik) | PDF içi görsel boyutu ölçümü | Vektörel diyagram kitapçığı; DOCX tam çözünürlük | `test_png_is_high_resolution`, PDF ölçümü |
+| D-15 | Sunum ilk sürümünde 7 metin taşması/çakışması | Düşük | PowerPoint slayt görüntüleri | Yerleşim düzeltmeleri | Slayt görüntüleri yeniden denetlendi |

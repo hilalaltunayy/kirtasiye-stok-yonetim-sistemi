@@ -7,7 +7,7 @@ Adımlar:
     ham veri seti git dışında olduğundan pakete giremez) + üretilen raporlar
  4. ZIP + denetim: yasak yol, kişisel ad, gizli anahtar, iç içe ZIP taraması
 
-Kullanım: python scripts/build_release.py [--surum 1.0.0-rc.1] [--rapor-yok]
+Kullanım: python scripts/build_release.py [--surum 1.0.0-rc.2] [--rapor-yok]
 Ön koşul: docs/audit/junit.xml ve coverage.json güncel (pytest --junitxml … --cov-report=json:…)
 """
 from __future__ import annotations
@@ -67,6 +67,13 @@ def build_documents(stage: Path) -> None:
     for docx in reports.glob("*.docx"):
         scrub_docx(docx)
     run([sys.executable, "scripts/build_guide.py", str(stage / "BASLANGIC_REHBERI.pdf")])
+    run([sys.executable, "scripts/build_guide.py", str(reports / "Sunum_Anlatim_ve_Demo_Rehberi.pdf"),
+         str(ROOT / "docs/guide/sunum_anlatim_ve_demo_rehberi.html")])
+    run([sys.executable, "scripts/build_dataset_workbook.py",
+         str(reports / "Veri_Setleri" / "Ornek_Isletme_Verileri.xlsx")])
+    run([sys.executable, "scripts/build_presentation.py", str(reports / "Web_Proje_Sunumu.pptx")])
+    run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
+         "scripts/pptx_to_pdf.ps1", str(reports / "Web_Proje_Sunumu.pptx")])
 
     tests = reports / "Test_Sonuclari"
     tests.mkdir()
@@ -74,14 +81,18 @@ def build_documents(stage: Path) -> None:
         shutil.copy2(ROOT / "docs/audit" / name, tests / name)
     shutil.copy2(ROOT / "docs/TEST_REPORT.md", tests / "TEST_REPORT.md")
     diagrams = reports / "Diyagramlar"
-    diagrams.mkdir()
-    for png in (ROOT / "docs/diagrams/rendered").glob("*.png"):
-        shutil.copy2(png, diagrams / png.name)
+    for sub, pattern, source in (("PNG", "*.png", "docs/diagrams/rendered"), ("SVG", "*.svg", "docs/diagrams/rendered"),
+                                 ("Kaynak_Mermaid", "*.mmd", "docs/diagrams")):
+        (diagrams / sub).mkdir(parents=True)
+        for item in (ROOT / source).glob(pattern):
+            shutil.copy2(item, diagrams / sub / item.name)
+    run([sys.executable, "scripts/build_diagram_book.py", str(diagrams / "Teknik_Diyagramlar.pdf")])
     shots = reports / "Ekran_Goruntuleri"
     shots.mkdir()
     for jpg in sorted((ROOT / "docs/screenshots").glob("*.jpg")):
         if jpg.name.startswith(("1440x900-", "390x844-")):        # rapor için seçilmiş alt küme
             shutil.copy2(jpg, shots / jpg.name)
+    # Sunum ekran görüntüleri pakette docs/screenshots/sunum/ altındadır (kopya oluşturulmaz)
 
 
 def tracked_files() -> list[str]:
@@ -110,7 +121,9 @@ def assemble(version: str, with_documents: bool) -> Path:
 
 
 def make_zip(stage: Path, version: str) -> Path:
-    name = f"Kirtasiye_Stok_Yonetim_Sistemi_v{version.split('-')[0].rsplit('.', 1)[0]}_RC.zip"
+    base, _, pre = version.partition("-")                    # "1.0.0-rc.2" → v1.0_RC2
+    tag = pre.replace("rc.", "RC").replace(".", "") if pre else "FINAL"
+    name = f"Kirtasiye_Stok_Yonetim_Sistemi_v{base.rsplit('.', 1)[0]}_{tag}.zip"
     target = DIST / name
     target.unlink(missing_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -135,9 +148,12 @@ def audit(zip_path: Path) -> list[str]:
                 problems.append(f"yasak dosya: {name}")
             data = zf.read(name)
             blobs = [data]
-            if name.endswith(".docx"):
+            if name.endswith((".docx", ".pptx", ".xlsx")):
                 with zipfile.ZipFile(__import__("io").BytesIO(data)) as inner:
                     blobs = [inner.read(n) for n in inner.namelist() if n.endswith(".xml")]
+            if name.endswith(".pdf"):            # meta veri: düz metin veya UTF-16BE dizgeler
+                blobs = [data.decode("latin-1").encode("utf-8"),
+                         data.decode("utf-16-be", errors="ignore").encode("utf-8")]
             for blob in blobs:
                 text = blob.decode("utf-8", errors="ignore")
                 if _name_hits(text):
@@ -148,7 +164,13 @@ def audit(zip_path: Path) -> list[str]:
                     break
         required = ["ONCE_BENI_OKU.txt", "KURULUM.bat", "BASLAT.bat", "TEST_ET.bat", "requirements.txt",
                     "run.py", "manage.py", "app/schema.sql", "data/seed/urunler.csv",
-                    "app/static/fonts/manrope-latin-wght-normal.woff2"]
+                    "app/static/fonts/manrope-latin-wght-normal.woff2", "BASLANGIC_REHBERI.pdf",
+                    "Raporlar/Web_Proje_Nihai_Rapor_Kisa.docx", "Raporlar/Web_Proje_Nihai_Rapor_Kisa.pdf",
+                    "Raporlar/Web_Proje_Detayli_Teknik_Rapor.docx", "Raporlar/Web_Proje_Detayli_Teknik_Rapor.pdf",
+                    "Raporlar/Web_Proje_Sunumu.pptx", "Raporlar/Web_Proje_Sunumu.pdf",
+                    "Raporlar/Sunum_Anlatim_ve_Demo_Rehberi.pdf",
+                    "Raporlar/Veri_Setleri/Ornek_Isletme_Verileri.xlsx",
+                    "Raporlar/Diyagramlar/Teknik_Diyagramlar.pdf"]
         present = {n.split("/", 1)[1] for n in names if "/" in n}
         problems += [f"eksik: {r}" for r in required if r not in present]
     return problems
@@ -156,7 +178,7 @@ def audit(zip_path: Path) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--surum", default="1.0.0-rc.1")
+    parser.add_argument("--surum", default="1.0.0-rc.2")
     parser.add_argument("--rapor-yok", action="store_true", help="Raporları üretme (hızlı deneme)")
     args = parser.parse_args()
     stage = assemble(args.surum, not args.rapor_yok)

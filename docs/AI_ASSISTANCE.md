@@ -14,7 +14,7 @@ Anthropic **Claude** (Claude Code, Claude Opus modeli), 26.11.2026 oturumu. Kull
 | Veri | Superstore analizi, 48 ürünün seçimi, **Türkçe ürün adlarının çevirisi**, sentetik fiyat/stok/hareket üretim kuralları |
 | Tasarım | Renk/tipografi token'ları, bileşenler, duyarlı yerleşim |
 | Test | Unit, integration, E2E, erişilebilirlik ve kodlama testleri; test çalıştırma ve hata ayıklama |
-| Belgeler | Bu klasördeki tüm `.md` dosyaları, diyagramlar, rapor taslakları (DOCX/PDF) ve başlangıç rehberi |
+| Belgeler | Bu klasördeki tüm `.md` dosyaları, diyagramlar, rapor taslakları (DOCX/PDF), başlangıç rehberi, PowerPoint sunumu ve konuşmacı notları, demo rehberi, Excel veri çalışma kitabı |
 | Kurulum | BAT dosyaları, GitHub Actions iş akışı |
 
 ## Üçüncü taraf kaynaklar (yapay zekâ üretimi değil)
@@ -26,6 +26,10 @@ Anthropic **Claude** (Claude Code, Claude Opus modeli), 26.11.2026 oturumu. Kull
 | axe-core (yalnızca testlerde) | MPL 2.0 | `tests/e2e/vendor/` |
 | Mermaid 11 (yalnızca diyagram çizimi, repoda değil) | MIT | `scripts/render_diagrams.py` |
 | python-docx (rapor taslakları) | MIT | `scripts/build_reports.py` |
+| python-pptx (sunum) | MIT | `scripts/build_presentation.py` |
+| openpyxl (Excel çalışma kitabı) | MIT | `scripts/build_dataset_workbook.py` |
+| Microsoft PowerPoint (PPTX → PDF, yerel kurulu) | Ticari, kullanıcının lisansı | `scripts/pptx_to_pdf.ps1` |
+| İstanbul Esenyurt Üniversitesi logosu | Kurumun; teslim edilmiş öneri belgesinin kapağından | Rapor kapakları ve sunum kapağı (repoda değil, yalnızca üretilen belgelerde) |
 | Microsoft Word (DOCX → PDF, yerel kurulu) | Ticari, kullanıcının lisansı | `scripts/docx_to_pdf.ps1` |
 | Tableau Sample - Superstore | Açık lisans bulunamadı (OI-05) | Ham dosya repoda değil |
 

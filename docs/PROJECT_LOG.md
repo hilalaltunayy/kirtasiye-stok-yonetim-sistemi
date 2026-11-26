@@ -59,3 +59,11 @@ Kronolojik kayıt. Her girdi: tarih · aşama · yapılan · bulgu/hata · çöz
 **Bulgular.** D-01…D-11 (`docs/audit/AUDIT_REPORT.md`). Hepsi önce testle yeniden üretildi, sonra düzeltildi.
 **Çıktılar.** 6 diyagram (Mermaid → SVG/PNG), kısa rapor (kapak + 2 sayfa), ayrıntılı rapor (12 sayfa), başlangıç rehberi (4 sayfa), teslim ZIP'i.
 **Doğrulama.** 275/275 test; ZIP temiz klasörde Z1–Z10 adımlarının tamamı geçti.
+
+## 26.11.2026 — RC2 (`release/rc2`)
+**Başlangıç.** `main` 1ba074a, etiket v1.0.0-rc.1; RC1 ZIP korundu. Kullanıcı DB'si `[6, 49, 967]`, integrity ok. CSV SHA-256 değerleri `docs/audit/csv_sha256_baseline.txt`.
+**Excel.** Kullanıcının bildirdiği sorun (Excel'de bozuk Türkçe, tek sütun) Excel'in bölgesel yorumundan kaynaklanıyor; CSV'ler geçerli UTF-8. CSV'ler değiştirilmedi, `Ornek_Isletme_Verileri.xlsx` üretildi (ADR-021). Test yazarken öğrenilen: Excel boş metni `None`, `34.0`'ı `34` olarak saklar.
+**Diyagramlar.** `htmlLabels` kapatıldı (0 `foreignObject`), PNG ≥2600 px. Modül diyagramındaki küme kenarı yanlışlıkla `dashboard.py → validators` bağımlılığı gösteriyordu → kenarlar gerçek import satırlarından yeniden yazıldı. Sequence diyagramı ikiye bölündü (yazı ~2 kat büyük). Word PDF dışa aktarımının görselleri 200 dpi'ye indirdiği ölçüldü; `doNotAutoCompressPictures` ve "yüksek kalite" ayarı DOCX'i korudu ama PDF'yi değiştirmedi → diyagram kitapçığı Chromium ile vektörel (ADR-022).
+**Gerçek hata (D-12).** Sunum ekran görüntülerinde Ctrl+K arama panelinin arkasındaki sayfa metni sonuçların üzerinde okunuyordu: panel, `backdrop-filter` kullanan üst çubuğun içinde olduğu için bulanıklık uygulanmıyor, %72 saydam zemin kalıyordu. Regresyon testi (alfa ≥ 0,95) önce başarısız oldu, panel opak yapıldı, test geçti.
+**Sunum.** 15 slayt, 217 düzenlenebilir metin şekli, 5 ekran görüntüsü, tümünde konuşmacı notu. İlk görsel denetimde 7 taşma/çakışma bulundu ve düzeltildi. Demo rehberindeki adımlar `test_presentation_demo_flow_as_documented` ile otomatik doğrulandı (test beklentisindeki bir yazım hatası düzeltildi: doğru zincir 4 → 14).
+**Lisans.** Tableau Public örnek veri sayfası ve bağlı Salesforce site şartları uygulama içi tarayıcıyla okundu: açık lisans yok, izinsiz içerik kullanımı kısıtlı → NOT VERIFIED; public dağıtım yapılmamalı (DATA_SOURCE.md).

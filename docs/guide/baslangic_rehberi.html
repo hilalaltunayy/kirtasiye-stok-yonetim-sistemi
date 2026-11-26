@@ -28,48 +28,34 @@
 <h1>Kırtasiye Stok Yönetim Sistemi</h1>
 <p class="lead">Başlangıç Rehberi — kurulum, ilk kullanım ve sık karşılaşılan sorunlar. Uygulama yalnızca bu bilgisayarda çalışır; internet bağlantısı yalnızca ilk kurulumda gerekir.</p>
 
-<h2>1. ZIP dosyasını çıkarın</h2>
+<h2>1. İlk kurulum — adım adım</h2>
 <ol>
-  <li>ZIP dosyasına sağ tıklayın → <b>Tümünü ayıkla…</b> → bir klasör seçin (ör. <code>Belgeler</code>) → <b>Ayıkla</b>.</li>
-  <li>ZIP'in içinden doğrudan çalıştırmayın; mutlaka önce çıkarın.</li>
-  <li>Klasör adında boşluk veya Türkçe karakter olabilir.</li>
+  <li><b>ZIP dosyasını indirin</b> (ör. <code>Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC2.zip</code>).</li>
+  <li>ZIP'e sağ tıklayın → <b>Tümünü ayıkla…</b> → bir klasör seçin (ör. <code>Belgeler</code>) → <b>Ayıkla</b>. ZIP'in içinden doğrudan çalıştırmayın.</li>
+  <li>Ayıklanan <b>Kirtasiye_Stok_Yonetim_Sistemi</b> klasörüne girin. Klasör yolunda boşluk veya Türkçe karakter olabilir.</li>
+  <li><b>Python kurulu değilse</b> <code>https://www.python.org/downloads/</code> adresinden <b>Python 3.13</b> (veya 3.12 / 3.11) indirin.</li>
+  <li>Python kurulumunun ilk ekranında <b>"Add python.exe to PATH"</b> kutusunu işaretleyin, sonra <b>Install Now</b>.</li>
+  <li><b>İlk kurulum sırasında internet bağlantısı açık olsun</b> (bağımlılıklar indirilir; sonraki kullanımlarda internet gerekmez).</li>
+  <li><b>KURULUM.bat</b> dosyasına çift tıklayın. Windows "bilgisayarınızı korudu" uyarısı gösterirse <b>Ek bilgi → Yine de çalıştır</b>. Pencerede <code>[1/4] … [4/4]</code> adımları görünür (1–3 dk); <b>"Kurulum tamamlandı"</b> yazısından sonra bir tuşa basın.</li>
+  <li>Kurulum bitince <b>BASLAT.bat</b> dosyasına çift tıklayın. Siyah bir pencere açılır ve <b>açık kalmalıdır</b>.</li>
+  <li>Tarayıcınız kendiliğinden <code>http://127.0.0.1:5050</code> adresinde açılır. Açılmazsa pencerede yazan adresi tarayıcıya yazın ("Port kullanımda" mesajı varsa uygulama sıradaki boş adresi kullanır ve pencereye yazar).</li>
+  <li><b>Kapatma:</b> tarayıcı sekmesini kapatın, sonra siyah pencerede <kbd>Ctrl</kbd>+<kbd>C</kbd> (veya pencereyi kapatın). Her kayıt anında saklanır; veri kaybı olmaz.</li>
+  <li><b>Sonraki kullanımlarda yalnızca BASLAT.bat</b> çalıştırılır. KURULUM.bat'ı tekrar çalıştırmak da güvenlidir: kayıtlı veriler silinmez.</li>
 </ol>
-
-<h2>2. Python'u kurun (bir kez)</h2>
-<ol>
-  <li><code>https://www.python.org/downloads/</code> adresinden <b>Python 3.12</b> veya <b>3.13</b> indirin.</li>
-  <li>Kurulumun ilk ekranında <b>"Add python.exe to PATH"</b> kutusunu işaretleyin, sonra <b>Install Now</b>.</li>
-</ol>
-<div class="box">Python zaten kuruluysa (3.10 veya daha yeni) bu adımı atlayın. Kurulum dosyası uygun sürümü kendisi bulur.</div>
-
-<h2>3. KURULUM.bat — ilk kurulum</h2>
-<ol>
-  <li>Çıkardığınız klasörde <b>KURULUM.bat</b> dosyasına çift tıklayın.</li>
-  <li>Windows "bilgisayarınızı korudu" uyarısı gösterirse <b>Ek bilgi → Yine de çalıştır</b>.</li>
-  <li>Pencerede <code>[1/4] … [4/4]</code> adımları görünür; 1–3 dakika sürebilir.</li>
-  <li><b>"Kurulum tamamlandı"</b> yazısını görünce bir tuşa basarak pencereyi kapatın.</li>
-</ol>
-<div class="box">KURULUM.bat'ı tekrar çalıştırmak güvenlidir: <b>kayıtlı verileriniz silinmez</b>. Örnek veriler yalnızca veritabanı boşsa yüklenir.</div>
-
-<h2>4. BASLAT.bat — uygulamayı açın</h2>
-<ol>
-  <li><b>BASLAT.bat</b> dosyasına çift tıklayın. Siyah bir pencere açılır ve <b>açık kalmalıdır</b>.</li>
-  <li>Tarayıcınız kendiliğinden açılır. Açılmazsa pencerede yazan adresi (ör. <code>http://127.0.0.1:5050</code>) tarayıcıya yazın.</li>
-  <li>"Port kullanımda" mesajı görürseniz endişelenmeyin; uygulama sıradaki boş adresi kullanır ve adresi pencereye yazar.</li>
-</ol>
+<div class="box">Desteklenen Python sürümleri: <b>3.10 – 3.13</b> (3.11, 3.12, 3.13 ve 3.10 otomatik testlerle doğrulandı; önerilen 3.13). Python 3.14 kurulumu da algılanır; 3.14 ile yalnızca birim ve entegrasyon testleri çalıştırıldı.</div>
 
 <figure>
   <img src="../screenshots/1440x900-panel.jpg" alt="Gösterge paneli">
   <figcaption>Gösterge paneli: toplam stok değeri, kritik stok uyarıları, son 30 günün giriş/çıkışları (örnek verilerle).</figcaption>
 </figure>
 
-<h2>5. Kategori ekleme</h2>
+<h2>2. Kategori ekleme</h2>
 <ol>
   <li>Soldaki menüden <b>Kategoriler</b> → sağ üstte <b>Yeni kategori</b>.</li>
   <li>Kategori adını yazın (ör. <i>Yapıştırıcılar</i>) → <b>Kategoriyi ekle</b>.</li>
 </ol>
 
-<h2>6. Ürün ekleme</h2>
+<h2>3. Ürün ekleme</h2>
 <ol>
   <li><b>Ürünler</b> → <b>Yeni ürün</b>.</li>
   <li><b>Ürün kodu</b> (ör. <code>KLM-001</code>), <b>ad</b>, <b>kategori</b>, <b>birim fiyat</b> (ör. <code>12,50</code>), <b>kritik eşik</b> ve elinizdeki miktar olarak <b>açılış stoğu</b> girin.</li>
@@ -77,7 +63,7 @@
 </ol>
 <div class="box">Ürünün stoğu ürün formundan değiştirilemez; stok yalnızca <b>stok hareketleriyle</b> değişir. Böylece her değişikliğin kaydı tutulur.</div>
 
-<h2>7. Stok girişi ve çıkışı</h2>
+<h2>4. Stok girişi ve çıkışı</h2>
 <ol>
   <li>Sağ üstteki sarı <b>Stok hareketi</b> düğmesine basın.</li>
   <li><b>Stok girişi</b> (tedarikçiden gelen mal) veya <b>Stok çıkışı</b> (satış, kullanım) seçin.</li>
@@ -86,24 +72,24 @@
 </ol>
 <div class="box warn">Mevcut stoktan fazla çıkış yapılamaz. İşlem tarihi ürünün son hareketinden önce olamaz. Yanlış bir kaydı düzeltmek için ters hareket girin (ör. fazla girilen 5 adet için 5 adet çıkış, açıklama "Düzeltme").</div>
 
-<h2>8. Kritik stok uyarıları</h2>
+<h2>5. Kritik stok uyarıları</h2>
 <ul>
   <li>Stoğu <b>kritik eşiğe eşit veya altında</b> olan ürünler kritik sayılır; stoğu 0 olanlar <b>Tükendi</b> olarak gösterilir.</li>
   <li>Sol alttaki sarı kutu kaç ürünün kritik olduğunu her sayfada gösterir; tıklayınca listeye gidersiniz.</li>
   <li>Gösterge panelindeki listede <b>Stok gir</b> ile sayfadan ayrılmadan giriş yapabilirsiniz.</li>
 </ul>
 
-<h2>9. Arama</h2>
+<h2>6. Arama</h2>
 <p>Üstteki arama kutusuna (veya <kbd>Ctrl</kbd>+<kbd>K</kbd>) ürün adı, kodu, kategori, "kritik" ya da "tükendi" yazın. Türkçe karakter gerekmez: <i>kagit</i> yazmak <i>kâğıt</i>'ı bulur.</p>
 
-<h2>10. Programı güvenle kapatma</h2>
+<h2>7. Programı güvenle kapatma</h2>
 <ol>
   <li>Tarayıcı sekmesini kapatın.</li>
   <li>Siyah pencereye tıklayın ve <kbd>Ctrl</kbd>+<kbd>C</kbd> tuşlarına basın (veya pencereyi kapatın).</li>
 </ol>
 <div class="box">Her kayıt anında veritabanına yazılır; kapatırken veri kaybı olmaz. Yedek almak için uygulama kapalıyken <code>instance\stok.db</code> dosyasını kopyalayın.</div>
 
-<h2>11. Sık karşılaşılan sorunlar</h2>
+<h2>8. Sık karşılaşılan sorunlar</h2>
 <table>
   <tr><th>Sorun</th><th>Çözüm</th></tr>
   <tr><td>"Python 3.10 veya daha yeni bir sürüm bulunamadı"</td><td>Python'u kurun, "Add python.exe to PATH" kutusunu işaretleyin, bilgisayarı yeniden başlatıp KURULUM.bat'ı tekrar çalıştırın.</td></tr>
@@ -113,6 +99,28 @@
   <tr><td>"Oturum doğrulaması başarısız"</td><td>Sayfayı yenileyip (<kbd>F5</kbd>) işlemi tekrarlayın.</td></tr>
   <tr><td>Antivirüs .bat dosyasını engelledi</td><td>Dosyalar yalnızca proje klasöründe çalışır; güvenilir olarak işaretleyin veya komutları README'deki elle kurulum adımlarıyla çalıştırın.</td></tr>
 </table>
+<h2>9. Teslim paketindeki belgeler</h2>
+<table>
+  <tr><th>Dosya</th><th>Konum</th></tr>
+  <tr><td>Kısa nihai rapor (kapak + 2 sayfa)</td><td><code>Raporlar/Web_Proje_Nihai_Rapor_Kisa.docx</code> ve <code>.pdf</code></td></tr>
+  <tr><td>Ayrıntılı teknik rapor</td><td><code>Raporlar/Web_Proje_Detayli_Teknik_Rapor.docx</code> ve <code>.pdf</code></td></tr>
+  <tr><td>PowerPoint sunumu (konuşmacı notlu)</td><td><code>Raporlar/Web_Proje_Sunumu.pptx</code> ve <code>.pdf</code></td></tr>
+  <tr><td>Sunum anlatım ve canlı demo rehberi</td><td><code>Raporlar/Sunum_Anlatim_ve_Demo_Rehberi.pdf</code></td></tr>
+  <tr><td>Örnek işletme verileri (Excel)</td><td><code>Raporlar/Veri_Setleri/Ornek_Isletme_Verileri.xlsx</code></td></tr>
+  <tr><td>Teknik diyagramlar</td><td><code>Raporlar/Diyagramlar/Teknik_Diyagramlar.pdf</code> (+ PNG, SVG, Mermaid kaynakları)</td></tr>
+  <tr><td>Test sonuçları, ekran görüntüleri</td><td><code>Raporlar/Test_Sonuclari/</code>, <code>Raporlar/Ekran_Goruntuleri/</code></td></tr>
+</table>
+<div class="box warn"><b>Veri dosyalarını Excel'de açmak:</b> Uygulamanın kullandığı CSV dosyaları (<code>data/seed/*.csv</code>) UTF-8 ve virgülle ayrılmıştır; Excel'de çift tıklayınca Türkçe karakterler bozulabilir ve veriler tek sütunda görünebilir. İnceleme için <code>Ornek_Isletme_Verileri.xlsx</code> dosyasını açın. Ham CSV'yi açmak gerekirse: Excel → <b>Veri &gt; Metinden/CSV'den</b> → Dosya kaynağı: <b>65001: Unicode (UTF-8)</b> → Sınırlayıcı: <b>Virgül</b> → <b>Yükle</b>. CSV dosyalarını Excel'de değiştirip kaydetmeyin (uygulama bu biçime bağlıdır).</div>
+
+<h2>10. Öğrencinin doldurması gereken alanlar</h2>
+<table>
+  <tr><th>Dosya</th><th>Bölüm</th><th>Doldurulacak</th></tr>
+  <tr><td>Web_Proje_Nihai_Rapor_Kisa (.docx)</td><td>Kapak; 9- Kaynakça sonu</td><td>Ad soyad, TC/öğrenci no, bölüm, ders kodu, danışman, proje türü, tarih, imza; <span class="fill">öğrencinin kendi katkısı</span></td></tr>
+  <tr><td>Web_Proje_Detayli_Teknik_Rapor (.docx)</td><td>Kapak; 16. Yapay Zekâ ve Teknik Destek Beyanı</td><td>Kapak bilgileri; <span class="fill">öğrencinin katkısı</span>; varsa grup üyeleri, görevleri ve katkı oranları tablosu</td></tr>
+  <tr><td>Web_Proje_Sunumu (.pptx)</td><td>Slayt 1 (kapak); slayt 15 (beyan)</td><td>Ad soyad, öğrenci no, danışman, tarih; <span class="fill">öğrencinin katkısı</span></td></tr>
+</table>
+<p>Sarı/köşeli parantezli alanlara yalnızca <b>gerçekten yapılan</b> çalışmalar yazılmalıdır. Yapay zekâ beyanları silinmemelidir. Düzenledikten sonra PDF'leri Word/PowerPoint'te <b>Dosya &gt; Farklı Kaydet &gt; PDF</b> ile yeniden oluşturun.</p>
+
 <p class="small">Örnek ürün adları Tableau "Sample - Superstore" veri setinden türetilmiştir; fiyatlar, stoklar ve hareketler örnek (sentetik) verilerdir. Teknik ayrıntılar: README.md ve docs/ klasörü.</p>
 </body>
 </html>
