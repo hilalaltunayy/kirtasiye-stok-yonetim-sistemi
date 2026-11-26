@@ -14,7 +14,7 @@ Anthropic **Claude** (Claude Code, Claude Opus modeli), 26.11.2026 oturumu. Kull
 | Veri | Superstore analizi, 48 ürünün seçimi, **Türkçe ürün adlarının çevirisi**, sentetik fiyat/stok/hareket üretim kuralları |
 | Tasarım | Renk/tipografi token'ları, bileşenler, duyarlı yerleşim |
 | Test | Unit, integration, E2E, erişilebilirlik ve kodlama testleri; test çalıştırma ve hata ayıklama |
-| Belgeler | Bu klasördeki tüm `.md` dosyaları ve diyagramlar |
+| Belgeler | Bu klasördeki tüm `.md` dosyaları, diyagramlar, rapor taslakları (DOCX/PDF) ve başlangıç rehberi |
 | Kurulum | BAT dosyaları, GitHub Actions iş akışı |
 
 ## Üçüncü taraf kaynaklar (yapay zekâ üretimi değil)
@@ -24,12 +24,15 @@ Anthropic **Claude** (Claude Code, Claude Opus modeli), 26.11.2026 oturumu. Kull
 | Manrope, JetBrains Mono yazı tipleri (Fontsource paketleri) | SIL OFL 1.1 | `app/static/fonts/` |
 | Lucide ikonları (26 adet, SVG yolları) | ISC | `app/templates/_icons.svg`, `app/static/icons/LICENSE-Lucide-ISC.txt` |
 | axe-core (yalnızca testlerde) | MPL 2.0 | `tests/e2e/vendor/` |
+| Mermaid 11 (yalnızca diyagram çizimi, repoda değil) | MIT | `scripts/render_diagrams.py` |
+| python-docx (rapor taslakları) | MIT | `scripts/build_reports.py` |
+| Microsoft Word (DOCX → PDF, yerel kurulu) | Ticari, kullanıcının lisansı | `scripts/docx_to_pdf.ps1` |
 | Tableau Sample - Superstore | Açık lisans bulunamadı (OI-05) | Ham dosya repoda değil |
 
 Kod parçaları başka projelerden kopyalanmadı; kütüphaneler belgelendikleri şekilde kullanıldı.
 
 ## Öğrencinin yapması gerekenler (dürüstlük için)
-- Kodu satır satır okuyup açıklayabilecek düzeye gelmek (bkz. `docs/LEARNING_GUIDE.md`); sözlü savunmada sorulabilir.
+- Kodu satır satır okuyup açıklayabilecek düzeye gelmek (bkz. `docs/LEARNING_AND_PRESENTATION_GUIDE.md`); sözlü savunmada sorulabilir.
 - Türkçe ürün adlarını ve sentetik fiyat aralıklarını gözden geçirmek.
 - Rapor yazarken **kendi gerçekleştirdiği** çalışmaları ayrı belirtmek. Bu oturumda öğrenci tarafından yazılmış kod yoktur; ileride yapılan değişiklikler `docs/PROJECT_LOG.md`'ye eklenmelidir.
 - Yapay zekâ katkısını raporun kaynakça/beyan bölümünde bu dosyaya dayanarak belirtmek.

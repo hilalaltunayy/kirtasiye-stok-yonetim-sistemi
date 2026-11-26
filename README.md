@@ -44,7 +44,7 @@ Python 3.13 · Flask 3.1 · Jinja2 · SQLite (`sqlite3`) · Waitress · HTML5 ·
 | API | [docs/API.md](docs/API.md) |
 | Tasarım sistemi | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) |
 | Testler | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) |
-| Kullanım / öğrenme | [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/LEARNING_GUIDE.md](docs/LEARNING_GUIDE.md) |
+| Kullanım / öğrenme | [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/LEARNING_AND_PRESENTATION_GUIDE.md](docs/LEARNING_AND_PRESENTATION_GUIDE.md) |
 | Sınırlılıklar / açık konular | [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) |
 | Yapay zekâ katkısı | [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md) |
 

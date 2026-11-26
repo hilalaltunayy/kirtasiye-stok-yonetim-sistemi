@@ -1,0 +1,26 @@
+%% UML Activity diyagramı — stok giriş/çıkış akışı (app/routes/movements.py → stock_service.record_movement)
+flowchart TD
+    A([Başla]) --> B[Ürün, hareket tipi, miktar, tarih gir]
+    B --> C{İstemci doğrulaması<br/>forms.js}
+    C -- "hatalı" --> B
+    C -- "geçerli" --> D[Formu gönder<br/>düğmeler kilitlenir]
+    D --> E{CSRF ve form token<br/>geçerli mi?}
+    E -- "token kullanılmış" --> E2[Tekrar kaydetme<br/>bilgi mesajı] --> Z([Bitir])
+    E -- "geçerli" --> F{Sunucu doğrulaması<br/>validators/forms.py}
+    F -- "hatalı" --> F2[422: alan yanında hata] --> B
+    F -- "geçerli" --> G[BEGIN IMMEDIATE]
+    G --> H{Ürün var ve aktif mi?}
+    H -- "hayır" --> R[ROLLBACK] --> F3[Hata mesajı] --> B
+    H -- "evet" --> I{Tarih ≥ ürünün<br/>son hareket tarihi?}
+    I -- "hayır" --> R
+    I -- "evet" --> J{Hareket tipi}
+    J -- "GİRİŞ" --> K[stok = stok + miktar]
+    J -- "ÇIKIŞ" --> L[UPDATE … WHERE stok ≥ miktar]
+    L --> M{Satır güncellendi mi?}
+    M -- "hayır: yetersiz stok" --> R
+    M -- "evet" --> N
+    K --> N[Hareket kaydı ekle<br/>önceki/sonraki stok]
+    N --> O[COMMIT]
+    O --> P[Yönlendir + başarı bildirimi]
+    P --> Q[Kritik stok göstergesi<br/>JSON API ile güncellenir]
+    Q --> Z

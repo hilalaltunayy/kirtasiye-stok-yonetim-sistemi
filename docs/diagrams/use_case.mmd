@@ -1,0 +1,20 @@
+%% UML Use Case diyagramı (Mermaid'de yerleşik use case türü olmadığından flowchart ile çizilmiştir:
+%% aktör = kişi kutusu, kullanım durumu = oval, sistem sınırı = alt grup)
+flowchart LR
+    U(["Aktör: İşletme sahibi /<br/>stok sorumlusu"])
+    subgraph Sistem["Kırtasiye Stok Yönetim Sistemi"]
+        UC1(["Gösterge panelini görüntüle"])
+        UC2(["Ürün ekle / düzenle"])
+        UC3(["Ürün sil veya arşivle"])
+        UC4(["Arşivden geri al"])
+        UC5(["Kategori ekle / düzenle / sil"])
+        UC6(["Stok girişi kaydet"])
+        UC7(["Stok çıkışı kaydet"])
+        UC8(["Kritik stok uyarılarını izle"])
+        UC9(["Ürün / hareket ara"])
+        UC10(["Hareket geçmişini incele"])
+        UC11(["Yetersiz stoğu doğrula"])
+    end
+    U --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10
+    UC7 -. "«include»" .-> UC11
+    UC6 -. "«extend»<br/>kritik listeden hızlı giriş" .-> UC8

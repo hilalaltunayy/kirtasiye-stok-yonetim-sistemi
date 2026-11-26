@@ -1,0 +1,29 @@
+%% Sistem mimarisi — katmanlar ve gerçek dosyalar
+flowchart LR
+    subgraph Istemci["Tarayıcı (istemci)"]
+        HTML["Jinja2 ile üretilen HTML<br/>templates/*.html"]
+        CSS["CSS<br/>tokens.css · app.css"]
+        JS["JavaScript modülleri<br/>core · app · list · dashboard · forms"]
+    end
+
+    subgraph Sunucu["Flask uygulaması (127.0.0.1, Waitress)"]
+        SEC["security.py<br/>CSRF · güvenlik başlıkları · form token"]
+        R["routes/<br/>dashboard · products · categories · movements · api"]
+        V["validators/forms.py<br/>sunucu tarafı doğrulama"]
+        S["services/<br/>product · category · stock · dashboard · search"]
+        DB["database.py<br/>bağlantı · PRAGMA foreign_keys · transaction"]
+    end
+
+    SQL[("SQLite<br/>instance/stok.db<br/>kategoriler · urunler · stok_hareketleri")]
+    SEED["data/seed/*.csv<br/>manage.py seed"]
+
+    HTML -- "GET / POST form" --> SEC
+    JS -- "fetch JSON<br/>/api/kritik-stok · /api/panel · /api/arama · POST /api/stok-hareketleri" --> SEC
+    JS -- "fetch (X-Partial)<br/>tablo parçası" --> SEC
+    SEC --> R
+    R --> V
+    R --> S
+    S --> DB
+    DB --> SQL
+    SEED --> S
+    R -- "HTML / JSON yanıt" --> HTML

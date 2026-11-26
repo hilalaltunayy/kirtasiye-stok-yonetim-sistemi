@@ -1,12 +1,13 @@
 """Final denetim: tarayıcıda işletme senaryoları ve denetimde bulunan hataların regresyonları."""
 import re
 import sqlite3
+from contextlib import closing
 
 from playwright.sync_api import expect
 
 
 def movement_count(live_server, code):
-    with sqlite3.connect(live_server["db"]) as conn:
+    with closing(sqlite3.connect(live_server["db"])) as conn:   # with tek başına kapatmaz
         return conn.execute("SELECT COUNT(*) FROM stok_hareketleri h JOIN urunler u ON u.id = h.urun_id"
                             " WHERE u.urun_kodu = ?", (code,)).fetchone()[0]
 

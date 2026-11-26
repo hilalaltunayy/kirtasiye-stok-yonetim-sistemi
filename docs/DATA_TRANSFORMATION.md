@@ -26,7 +26,7 @@ data/seed/kategoriler.csv (elle)  ┘                         ─► data/seed/h
 | Etiket ve Zarflar | Labels + Envelopes | 8 |
 
 ## 3. Türkçeleştirme
-Ürün adları yapay zekâ asistanı tarafından elle çevrildi (otomatik çeviri servisi kullanılmadı). Kurallar: marka/model korunur; ürün türü Türkçe karşılığıyla yazılır; ABD ölçüleri (ör. `5 1/4"X8 1/2"`) çıkarılır; paket bilgisi Türkçe biçimde verilir ("12'li"). Örnek: `Crayola Anti Dust Chalk, 12/Pack` → `Crayola Tozsuz Tebeşir, 12'li`. Çeviriler öğrenci tarafından gözden geçirilmelidir (bkz. LEARNING_GUIDE).
+Ürün adları yapay zekâ asistanı tarafından elle çevrildi (otomatik çeviri servisi kullanılmadı). Kurallar: marka/model korunur; ürün türü Türkçe karşılığıyla yazılır; ABD ölçüleri (ör. `5 1/4"X8 1/2"`) çıkarılır; paket bilgisi Türkçe biçimde verilir ("12'li"). Örnek: `Crayola Anti Dust Chalk, 12/Pack` → `Crayola Tozsuz Tebeşir, 12'li`. Çeviriler öğrenci tarafından gözden geçirilmelidir (bkz. LEARNING_AND_PRESENTATION_GUIDE).
 
 ## 4. Türetilen alanlar
 | Alan | Kural |

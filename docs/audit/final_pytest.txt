@@ -1,0 +1,42 @@
+........................................................................ [ 26%]
+........................................................................ [ 52%]
+........................................................................ [ 78%]
+...........................................................              [100%]
+============================== warnings summary ===============================
+tests/e2e/test_audit_flows.py::test_backdated_entry_is_blocked_in_form
+  C:\Users\Hilal Yeþim\AppData\Local\Programs\Python\Python313\Lib\hmac.py:71: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000203A6F0EC50>
+    def _init_old(self, key, msg, digestmod):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.9-final-0 _______________
+
+Name                                Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------
+app\__init__.py                        68     10     16      2    83%   22-28, 44->46, 47, 75-76
+app\database.py                        40      0      4      0   100%
+app\formatting.py                      44      2     14      4    90%   14, 39->41, 46, 53->55
+app\routes\__init__.py                  0      0      0      0   100%
+app\routes\api.py                      50      0      6      1    98%   104->106
+app\routes\categories.py               53      5      6      1    90%   48-51, 65
+app\routes\dashboard.py                 7      0      0      0   100%
+app\routes\helpers.py                  25      4      2      0    85%   37-40
+app\routes\movements.py                47      1     12      0    98%   47
+app\routes\products.py                 76      8     10      1    90%   66-69, 73->75, 85-86, 102-103
+app\security.py                        51      1     16      2    96%   51, 57->exit
+app\services\__init__.py                0      0      0      0   100%
+app\services\category_service.py       43      0      8      0   100%
+app\services\common.py                 33      1      2      1    94%   44
+app\services\dashboard_service.py      15      0      0      0   100%
+app\services\errors.py                 16      0      0      0   100%
+app\services\product_service.py        96      6     24      4    92%   41, 65, 137-138, 168, 177
+app\services\search.py                101      0     48      0   100%
+app\services\stock_service.py          71      0     20      0   100%
+app\validators\__init__.py              0      0      0      0   100%
+app\validators\forms.py               134      0     50      0   100%
+-------------------------------------------------------------------------------
+TOTAL                                 970     38    238     16    95%
+Coverage JSON written to file docs/audit/coverage.json
+275 passed, 1 warning in 94.85s (0:01:34)

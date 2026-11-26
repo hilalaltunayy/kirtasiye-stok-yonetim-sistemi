@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Başlangıç Rehberi — Kırtasiye Stok Yönetim Sistemi</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1b2233; }
+  h1 { font-size: 20pt; margin: 0 0 2mm; color: #0e1930; }
+  h2 { font-size: 13pt; margin: 7mm 0 2mm; color: #0e1930; border-bottom: 2px solid #f5c84c; padding-bottom: 1mm; page-break-after: avoid; }
+  .lead { color: #475066; margin: 0 0 4mm; }
+  ol, ul { margin: 1mm 0 2mm; padding-left: 6mm; }
+  li { margin: 0.8mm 0; }
+  .box { border: 1px solid #d5dae4; border-left: 4px solid #6f9bff; border-radius: 6px; padding: 2.5mm 4mm; margin: 3mm 0; background: #f6f8fc; page-break-inside: avoid; }
+  .warn { border-left-color: #f5a524; background: #fff8ea; }
+  code, kbd { font-family: Consolas, monospace; font-size: 9.5pt; background: #eef1f6; padding: 0 1.5mm; border-radius: 3px; }
+  figure { margin: 3mm 0; text-align: center; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #d5dae4; border-radius: 4px; }
+  figcaption { font-size: 8.5pt; color: #5a6378; margin-top: 1mm; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d5dae4; padding: 1.5mm 2.5mm; text-align: left; vertical-align: top; }
+  th { background: #eef1f6; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .small { font-size: 8.5pt; color: #5a6378; }
+</style>
+</head>
+<body>
+<h1>Kırtasiye Stok Yönetim Sistemi</h1>
+<p class="lead">Başlangıç Rehberi — kurulum, ilk kullanım ve sık karşılaşılan sorunlar. Uygulama yalnızca bu bilgisayarda çalışır; internet bağlantısı yalnızca ilk kurulumda gerekir.</p>
+
+<h2>1. ZIP dosyasını çıkarın</h2>
+<ol>
+  <li>ZIP dosyasına sağ tıklayın → <b>Tümünü ayıkla…</b> → bir klasör seçin (ör. <code>Belgeler</code>) → <b>Ayıkla</b>.</li>
+  <li>ZIP'in içinden doğrudan çalıştırmayın; mutlaka önce çıkarın.</li>
+  <li>Klasör adında boşluk veya Türkçe karakter olabilir.</li>
+</ol>
+
+<h2>2. Python'u kurun (bir kez)</h2>
+<ol>
+  <li><code>https://www.python.org/downloads/</code> adresinden <b>Python 3.12</b> veya <b>3.13</b> indirin.</li>
+  <li>Kurulumun ilk ekranında <b>"Add python.exe to PATH"</b> kutusunu işaretleyin, sonra <b>Install Now</b>.</li>
+</ol>
+<div class="box">Python zaten kuruluysa (3.10 veya daha yeni) bu adımı atlayın. Kurulum dosyası uygun sürümü kendisi bulur.</div>
+
+<h2>3. KURULUM.bat — ilk kurulum</h2>
+<ol>
+  <li>Çıkardığınız klasörde <b>KURULUM.bat</b> dosyasına çift tıklayın.</li>
+  <li>Windows "bilgisayarınızı korudu" uyarısı gösterirse <b>Ek bilgi → Yine de çalıştır</b>.</li>
+  <li>Pencerede <code>[1/4] … [4/4]</code> adımları görünür; 1–3 dakika sürebilir.</li>
+  <li><b>"Kurulum tamamlandı"</b> yazısını görünce bir tuşa basarak pencereyi kapatın.</li>
+</ol>
+<div class="box">KURULUM.bat'ı tekrar çalıştırmak güvenlidir: <b>kayıtlı verileriniz silinmez</b>. Örnek veriler yalnızca veritabanı boşsa yüklenir.</div>
+
+<h2>4. BASLAT.bat — uygulamayı açın</h2>
+<ol>
+  <li><b>BASLAT.bat</b> dosyasına çift tıklayın. Siyah bir pencere açılır ve <b>açık kalmalıdır</b>.</li>
+  <li>Tarayıcınız kendiliğinden açılır. Açılmazsa pencerede yazan adresi (ör. <code>http://127.0.0.1:5050</code>) tarayıcıya yazın.</li>
+  <li>"Port kullanımda" mesajı görürseniz endişelenmeyin; uygulama sıradaki boş adresi kullanır ve adresi pencereye yazar.</li>
+</ol>
+
+<figure>
+  <img src="../screenshots/1440x900-panel.jpg" alt="Gösterge paneli">
+  <figcaption>Gösterge paneli: toplam stok değeri, kritik stok uyarıları, son 30 günün giriş/çıkışları (örnek verilerle).</figcaption>
+</figure>
+
+<h2>5. Kategori ekleme</h2>
+<ol>
+  <li>Soldaki menüden <b>Kategoriler</b> → sağ üstte <b>Yeni kategori</b>.</li>
+  <li>Kategori adını yazın (ör. <i>Yapıştırıcılar</i>) → <b>Kategoriyi ekle</b>.</li>
+</ol>
+
+<h2>6. Ürün ekleme</h2>
+<ol>
+  <li><b>Ürünler</b> → <b>Yeni ürün</b>.</li>
+  <li><b>Ürün kodu</b> (ör. <code>KLM-001</code>), <b>ad</b>, <b>kategori</b>, <b>birim fiyat</b> (ör. <code>12,50</code>), <b>kritik eşik</b> ve elinizdeki miktar olarak <b>açılış stoğu</b> girin.</li>
+  <li><b>Ürünü ekle</b>. Hatalı bir alan olursa kırmızı mesaj ilgili kutunun altında görünür.</li>
+</ol>
+<div class="box">Ürünün stoğu ürün formundan değiştirilemez; stok yalnızca <b>stok hareketleriyle</b> değişir. Böylece her değişikliğin kaydı tutulur.</div>
+
+<h2>7. Stok girişi ve çıkışı</h2>
+<ol>
+  <li>Sağ üstteki sarı <b>Stok hareketi</b> düğmesine basın.</li>
+  <li><b>Stok girişi</b> (tedarikçiden gelen mal) veya <b>Stok çıkışı</b> (satış, kullanım) seçin.</li>
+  <li>Ürünü seçin: mevcut stok, kritik eşik ve işlem sonrası stok hemen gösterilir.</li>
+  <li>Miktarı yazın → <b>Hareketi kaydet</b>. Art arda kayıt için <b>Kaydet ve yeni ekle</b>.</li>
+</ol>
+<div class="box warn">Mevcut stoktan fazla çıkış yapılamaz. İşlem tarihi ürünün son hareketinden önce olamaz. Yanlış bir kaydı düzeltmek için ters hareket girin (ör. fazla girilen 5 adet için 5 adet çıkış, açıklama "Düzeltme").</div>
+
+<h2>8. Kritik stok uyarıları</h2>
+<ul>
+  <li>Stoğu <b>kritik eşiğe eşit veya altında</b> olan ürünler kritik sayılır; stoğu 0 olanlar <b>Tükendi</b> olarak gösterilir.</li>
+  <li>Sol alttaki sarı kutu kaç ürünün kritik olduğunu her sayfada gösterir; tıklayınca listeye gidersiniz.</li>
+  <li>Gösterge panelindeki listede <b>Stok gir</b> ile sayfadan ayrılmadan giriş yapabilirsiniz.</li>
+</ul>
+
+<h2>9. Arama</h2>
+<p>Üstteki arama kutusuna (veya <kbd>Ctrl</kbd>+<kbd>K</kbd>) ürün adı, kodu, kategori, "kritik" ya da "tükendi" yazın. Türkçe karakter gerekmez: <i>kagit</i> yazmak <i>kâğıt</i>'ı bulur.</p>
+
+<h2>10. Programı güvenle kapatma</h2>
+<ol>
+  <li>Tarayıcı sekmesini kapatın.</li>
+  <li>Siyah pencereye tıklayın ve <kbd>Ctrl</kbd>+<kbd>C</kbd> tuşlarına basın (veya pencereyi kapatın).</li>
+</ol>
+<div class="box">Her kayıt anında veritabanına yazılır; kapatırken veri kaybı olmaz. Yedek almak için uygulama kapalıyken <code>instance\stok.db</code> dosyasını kopyalayın.</div>
+
+<h2>11. Sık karşılaşılan sorunlar</h2>
+<table>
+  <tr><th>Sorun</th><th>Çözüm</th></tr>
+  <tr><td>"Python 3.10 veya daha yeni bir sürüm bulunamadı"</td><td>Python'u kurun, "Add python.exe to PATH" kutusunu işaretleyin, bilgisayarı yeniden başlatıp KURULUM.bat'ı tekrar çalıştırın.</td></tr>
+  <tr><td>"Bağımlılıklar kurulamadı"</td><td>İnternet bağlantısını kontrol edin, KURULUM.bat'ı tekrar çalıştırın.</td></tr>
+  <tr><td>Tarayıcı açılmadı</td><td>Siyah penceredeki adresi tarayıcıya elle yazın.</td></tr>
+  <tr><td>Sayfa açılmıyor</td><td>Siyah pencere kapanmış olabilir; BASLAT.bat'ı yeniden çalıştırın.</td></tr>
+  <tr><td>"Oturum doğrulaması başarısız"</td><td>Sayfayı yenileyip (<kbd>F5</kbd>) işlemi tekrarlayın.</td></tr>
+  <tr><td>Antivirüs .bat dosyasını engelledi</td><td>Dosyalar yalnızca proje klasöründe çalışır; güvenilir olarak işaretleyin veya komutları README'deki elle kurulum adımlarıyla çalıştırın.</td></tr>
+</table>
+<p class="small">Örnek ürün adları Tableau "Sample - Superstore" veri setinden türetilmiştir; fiyatlar, stoklar ve hareketler örnek (sentetik) verilerdir. Teknik ayrıntılar: README.md ve docs/ klasörü.</p>
+</body>
+</html>
