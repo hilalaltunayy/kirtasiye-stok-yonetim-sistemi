@@ -6,14 +6,15 @@ Tüm sonuçlar gerçekten çalıştırılmış komutların çıktısıdır.
 ## Özet (RC2)
 | Katman | Test | Sonuç |
 |---|---|---|
-| Unit (önceki + veri çalışma kitabı, diyagram, kurulum sürümü tutarlılığı) | 136 | Geçti |
+| Unit (önceki + veri çalışma kitabı, diyagram, kurulum sürümü tutarlılığı) | 137 | Geçti |
 | Integration | 133 | Geçti |
 | E2E (Chromium; + arama paneli opaklığı, demo akışı, SVG görüntüleme) | 38 | Geçti |
-| **Toplam** | **307** | **307 geçti, 0 başarısız, 0 uyarı** |
+| **Toplam** | **308** | **308 geçti, 0 başarısız, 0 uyarı** |
 
-Komut: `pytest --cov --junitxml=docs/audit/junit.xml` → `307 passed in 122.08s`; kapsam **%95** (970 ifade, 38 kapsanmayan). Ham çıktılar `docs/audit/final_pytest.txt`, `junit.xml`, `coverage.json`.
+Komut: `pytest --cov --junitxml=docs/audit/junit.xml` → `308 passed in 121.97s`; kapsam **%95** (970 ifade, 38 kapsanmayan). Ham çıktılar `docs/audit/final_pytest.txt`, `junit.xml`, `coverage.json`.
 Kullanıcı veritabanı (`instance/stok.db`) test öncesi ve sonrası `[6, 49, 967]`, bütünlük `ok`, SHA-256 değişmedi. `data/seed/*.csv` SHA-256 değerleri taban çizgisiyle aynı (`sha256sum -c docs/audit/csv_sha256_baseline.txt` → 4/4 OK).
-RC2 sırasında bir tam koşuda `test_global_search_turkish_and_keyboard` bir kez başarısız oldu: gezinme sonrası URL değişir değişmez yazı yazılıyor, `defer` betiği henüz dinleyiciyi bağlamamış oluyordu (testteki zamanlama yarışı, D-17). Test sayfa yüklenmesini bekleyecek şekilde düzeltildi; tek başına 6 ardışık koşu ve ardından tam koşu geçti.
+RC2 sırasında iki tam koşuda `test_global_search_turkish_and_keyboard` birer kez başarısız oldu (testteki zamanlama varsayımları, D-17): (1) gezinme sonrası URL değişir değişmez yazı yazılıyor, `defer` betiği dinleyiciyi henüz bağlamamış oluyordu; (2) sonuçlar yerleşime bağlı `innerText` ile ve sonuçların gelmesi beklenmeden okunuyordu. Uygulama kodu incelendi: sonuçlar tek adımda çiziliyor, panel gizlenmiyor (ürün hatası yok). Test sayfa yüklenmesini, sonuçların gelmesini bekleyip `textContent` karşılaştıracak şekilde düzeltildi; 8 ardışık tekil koşu ve tam koşu geçti.
+Teslim paketinde (`.github` klasörü yok) `TEST_ET.bat`, yeni `test_installer_minimum_python_matches_ci` testinin iş akışı dosyasını okumaya çalışması yüzünden başarısız oldu (D-18). CI denetimi ayrı teste alındı ve iş akışı dosyası yoksa gerekçeyle atlanır; pakette 307 geçer + 1 atlanır.
 
 ## Özet (RC1 final denetimi)
 | Katman | Dosyalar | Test | Sonuç |

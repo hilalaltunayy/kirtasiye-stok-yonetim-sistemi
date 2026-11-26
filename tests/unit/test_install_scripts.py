@@ -7,7 +7,10 @@ Python ≥ 3.11 gerektirdiği için TEST_ET.bat 3.10'da bağımlılık kurulumun
 import re
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
+WORKFLOW = ROOT / ".github" / "workflows" / "tests.yml"
 MIN_SUPPORTED = (3, 11)
 
 
@@ -17,7 +20,12 @@ def test_installer_minimum_python_matches_ci():
     assert all(tuple(map(int, v.split("."))) >= MIN_SUPPORTED for v in versions), versions
     gate = re.search(r"sys\.version_info >= \((\d+), (\d+)\)", bat)
     assert (int(gate.group(1)), int(gate.group(2))) == MIN_SUPPORTED
-    workflow = (ROOT / ".github/workflows/tests.yml").read_text(encoding="utf-8")
+
+
+# Teslim paketinde .github klasörü yoktur (yalnızca depoda) — paketteki TEST_ET.bat bu yüzden atlar.
+@pytest.mark.skipif(not WORKFLOW.exists(), reason="CI iş akışı yalnızca depoda bulunur")
+def test_ci_matrix_includes_minimum_python():
+    workflow = WORKFLOW.read_text(encoding="utf-8")
     matrix = re.search(r'python: \[([^\]]+)\]', workflow).group(1)
     tested = {tuple(map(int, v.strip(' "').split("."))) for v in matrix.split(",")}
     assert MIN_SUPPORTED in tested, "en küçük desteklenen sürüm CI'da test edilmeli"

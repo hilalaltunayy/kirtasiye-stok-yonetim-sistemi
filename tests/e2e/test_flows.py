@@ -183,12 +183,12 @@ def test_global_search_turkish_and_keyboard(page):
     expect(search).to_be_focused()
     search.fill("kâğıt")
     panel = page.locator("#genel-arama-sonuc")
-    expect(panel).to_be_visible()
-    accented = panel.locator("[role=option]").all_inner_texts()
+    options = panel.locator("[role=option]")
+    expect(options.first).to_contain_text("adet")           # ürün sonuçları geldi
+    accented = options.all_text_contents()                  # innerText yerleşime bağlı; textContent değil
+    assert len(accented) > 1
     search.fill("KAGIT")
-    expect(panel.locator("[role=option]").first).to_be_visible()
-    page.wait_for_timeout(400)
-    assert panel.locator("[role=option]").all_inner_texts() == accented
+    expect(options).to_have_text(accented)                  # aynı sonuç listesi (yeniden denemeli)
     search.press("ArrowDown")
     expect(panel.locator("[role=option]").first).to_have_attribute("aria-selected", "true")
     search.press("Enter")
