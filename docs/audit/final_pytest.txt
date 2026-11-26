@@ -4,7 +4,7 @@
 ...........................................................              [100%]
 ============================== warnings summary ===============================
 tests/e2e/test_audit_flows.py::test_backdated_entry_is_blocked_in_form
-  C:\Users\Hilal Yeþim\AppData\Local\Programs\Python\Python313\Lib\hmac.py:71: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000203A6F0EC50>
+  C:\Users\Hilal YeÅŸim\AppData\Local\Programs\Python\Python313\Lib\hmac.py:71: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000203A6F0EC50>
     def _init_old(self, key, msg, digestmod):
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
