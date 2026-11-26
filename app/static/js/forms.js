@@ -3,6 +3,8 @@
 // hatayı göndermeden önce, ilgili alanın yanında gösterir.
 import { formatNumber, icon } from "./core.js";
 
+const trDate = (iso) => iso.split("-").reverse().join(".");
+
 const PRICE_RE = /^(\d{1,3}(\.\d{3})+|\d+)([.,]\d{1,2})?$/;
 
 function messageFor(input) {
@@ -49,9 +51,27 @@ function initValidation(form) {
       if (message && !firstInvalid) firstInvalid = input;
     }
     if (form.dataset.movementForm !== undefined && !firstInvalid) firstInvalid = movementStockProblem(form);
-    if (firstInvalid) { e.preventDefault(); firstInvalid.focus(); }
+    if (firstInvalid) { e.preventDefault(); firstInvalid.focus(); return; }
+    lockSubmit(form, e.submitter);
   });
   form.querySelector("[data-form-alert]")?.focus();   // sunucu hatası varsa okunur
+}
+
+/** Çift tıklamayla aynı formun iki kez gönderilmesini önler (sunucu ayrıca form_token ile korur).
+ *  Tıklanan düğmenin adı/değeri (ör. "Kaydet ve yeni ekle") devre dışı kalınca gönderilmeyeceği
+ *  için gizli alan olarak eklenir. */
+function lockSubmit(form, submitter) {
+  if (submitter && submitter.name) {
+    const hidden = document.createElement("input");
+    hidden.type = "hidden";
+    hidden.name = submitter.name;
+    hidden.value = submitter.value;
+    form.append(hidden);
+  }
+  form.querySelectorAll("button[type=submit]").forEach((b) => {
+    b.disabled = true;
+    b.setAttribute("aria-busy", "true");
+  });
 }
 
 /* --- Stok hareketi formu: seçilen ürünün stoğu ve işlem sonrası değer --- */
@@ -60,6 +80,11 @@ function movementStockProblem(form) {
   if (state && state.type === "CIKIS" && state.qty > state.current) {
     showError(form.elements.miktar, `Yetersiz stok: mevcut ${formatNumber(state.current)} adet.`);
     return form.elements.miktar;
+  }
+  const date = form.elements.islem_tarihi;
+  if (state && state.lastDate && date.value && date.value < state.lastDate) {
+    showError(date, `İşlem tarihi bu ürünün son hareket tarihinden (${trDate(state.lastDate)}) önce olamaz.`);
+    return date;
   }
   return null;
 }
@@ -72,6 +97,7 @@ function movementState(form) {
     threshold: Number(option.dataset.threshold),
     qty: /^\d+$/.test(form.elements.miktar.value) ? Number(form.elements.miktar.value) : 0,
     type: form.elements.hareket_tipi.value,
+    lastDate: option.dataset.lastDate || "",
   };
 }
 
@@ -80,6 +106,8 @@ function initMovementPreview(form) {
   const warning = form.querySelector("[data-stock-warning]");
   const update = () => {
     const state = movementState(form);
+    // Tarih seçici, ürünün son hareket tarihinden önceki günleri sunmaz
+    form.elements.islem_tarihi.min = (state && state.lastDate) || "2000-01-01";
     preview.hidden = !state;
     if (!state) { warning.hidden = true; return; }
     const after = state.type === "CIKIS" ? state.current - state.qty : state.current + state.qty;

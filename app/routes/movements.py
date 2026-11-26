@@ -4,6 +4,7 @@ from datetime import date
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 
 from ..database import get_db
+from ..security import consume_form_token, new_form_token, release_form_token
 from ..services import product_service, stock_service
 from ..services.errors import ServiceError
 from ..validators.forms import ValidationError, validate_movement_form
@@ -34,7 +35,11 @@ def index():
 def create():
     conn = get_db()
     errors, form = {}, request.form
+    token = form.get("form_token") or new_form_token()
     if request.method == "POST":
+        if not consume_form_token(form.get("form_token")):
+            flash("Bu form zaten gönderildi; hareket zaten kaydedildi (ikinci kez eklenmedi).", "info")
+            return redirect(url_for("hareketler.index"))
         try:
             data = validate_movement_form(form)
             movement = stock_service.record_movement(conn, data)
@@ -51,6 +56,8 @@ def create():
         tip = (request.args.get("tip") or "GIRIS").upper()
         form = {"urun_id": str(int_arg("urun") or ""),
                 "hareket_tipi": tip if tip in ("GIRIS", "CIKIS") else "GIRIS"}
-    return render_template("movements/form.html", form=form, errors=errors,
+    if errors:
+        release_form_token(token)       # düzeltilmiş form aynı token ile gönderilebilir
+    return render_template("movements/form.html", form=form, errors=errors, form_token=token,
                            urunler=product_service.choices(conn),
                            bugun=date.today().isoformat()), (422 if errors else 200)

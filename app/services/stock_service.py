@@ -43,6 +43,16 @@ def insert_movement(conn: sqlite3.Connection, product_id: int, kind: str, quanti
     if not product["aktif"]:
         raise ConflictError("Arşivdeki ürün için stok hareketi kaydedilemez.", field="urun_id")
 
+    # Hareket geçmişi tarih sırasıyla da tutarlı kalsın: önceki/sonraki stok anlık görüntüsü
+    # kayıt sırasına göre tutulduğundan, ürünün son hareketinden daha eski tarihli kayıt
+    # zinciri tarih sıralamasında bozar (bkz. ADR-018).
+    last = conn.execute("SELECT MAX(islem_tarihi) FROM stok_hareketleri WHERE urun_id = ?",
+                        (product_id,)).fetchone()[0]
+    if last and movement_date < last:
+        raise ConflictError(
+            f"İşlem tarihi bu ürünün son hareket tarihinden ({tr_date(last)}) önce olamaz. "
+            "Geçmişe dönük düzeltme için bugünün tarihiyle ters hareket girin.", field="islem_tarihi")
+
     before = product["stok_miktari"]
     if kind == "CIKIS":
         # Koşullu UPDATE: stok yetmiyorsa hiçbir satır değişmez (eş zamanlı isteklerde de güvenli)

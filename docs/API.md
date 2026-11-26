@@ -48,14 +48,14 @@ Hızlı stok hareketi. Gövde:
 ```json
 { "urun_id": 12, "hareket_tipi": "GIRIS", "miktar": 10, "islem_tarihi": "2026-11-26", "aciklama": "Tedarikçi teslimatı" }
 ```
-`hareket_tipi`: `GIRIS` | `CIKIS` · `islem_tarihi` isteğe bağlı (varsayılan bugün, gelecek tarih olamaz).
+`hareket_tipi`: `GIRIS` | `CIKIS` · `islem_tarihi` isteğe bağlı (varsayılan bugün; gelecek tarih ve ürünün son hareket tarihinden eski tarih olamaz — ADR-018).
 
 | Durum | Ne zaman | Gövde |
 |---|---|---|
 | 201 | Kaydedildi | `{"mesaj", "hareket": {…}, "urun": {…güncel ürün…}}` |
 | 400 | JSON değil / nesne değil / CSRF eksik | `{"hata"}` |
 | 404 | Ürün yok | `{"hata", "alanlar": {"urun_id"}}` |
-| 409 | Yetersiz stok veya arşivdeki ürün | `{"hata", "alanlar": {"miktar"}}` |
+| 409 | Yetersiz stok, arşivdeki ürün veya son hareketten eski tarih | `{"hata", "alanlar": {"miktar" \| "urun_id" \| "islem_tarihi"}}` |
 | 422 | Alan doğrulama hatası | `{"hata", "alanlar": {...}}` |
 | 405 | Yanlış HTTP yöntemi | `{"hata"}` |
 

@@ -418,8 +418,8 @@ dialog.modal::backdrop { background: var(--c-overlay); backdrop-filter: blur(3px
   .topbar__menu.btn { display: inline-flex; }
   .content { padding: var(--sp-5) var(--sp-4) var(--sp-10); }
 }
-/* Tablet: ikincil sütunlar gizlenir, tablo yatay kaydırma gerektirmez */
-@media (max-width: 1100px) and (min-width: 721px) {
+/* Tablet ve küçük dizüstü (≤1320 px): ikincil sütunlar gizlenir, tablo yatay kaydırma gerektirmez */
+@media (max-width: 1320px) and (min-width: 721px) {
   .table .col-opt { display: none; }
   .table th, .table td { padding-left: var(--sp-3); padding-right: var(--sp-3); }
   .table td.cell-primary { min-width: 170px; }

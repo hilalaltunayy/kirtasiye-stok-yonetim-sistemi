@@ -12,6 +12,7 @@
 
 <form class="card form-card" method="post" novalidate data-validate data-movement-form>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
   <div class="card__body stack">
     {% if errors %}
     <div class="form-alert" role="alert" tabindex="-1" data-form-alert>
@@ -36,7 +37,7 @@
         <select class="select" id="urun_id" name="urun_id" required data-label="Ürün" {{ ui.invalid(errors, "urun_id") }}>
           <option value="">Ürün seçin</option>
           {% for u in urunler %}
-          <option value="{{ u.id }}" data-stock="{{ u.stok_miktari }}" data-threshold="{{ u.kritik_esik }}"{% if form.get('urun_id') | string == u.id | string %} selected{% endif %}>{{ u.urun_kodu }} — {{ u.ad }}</option>
+          <option value="{{ u.id }}" data-stock="{{ u.stok_miktari }}" data-threshold="{{ u.kritik_esik }}" data-last-date="{{ u.son_hareket_tarihi or '' }}"{% if form.get('urun_id') | string == u.id | string %} selected{% endif %}>{{ u.urun_kodu }} — {{ u.ad }}</option>
           {% endfor %}
         </select>
         {{ ui.field_error(errors, "urun_id") }}

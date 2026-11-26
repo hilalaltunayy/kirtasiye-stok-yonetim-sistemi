@@ -35,6 +35,8 @@ def _fields(row: dict):
     """Arama yapılacak alanlar ve ağırlıkları."""
     price = money_input(row["birim_fiyat_kurus"])          # "1234,50"
     status = STATUS_LABELS[row["stok_durumu"]]
+    if row["stok_durumu"] == "TUKENDI":
+        status += " kritik"        # tükenen ürün kritik stok sayımına dahildir (tek tanım)
     if not row["aktif"]:
         status += " arşiv arşivlenmiş"
     return [
@@ -75,8 +77,11 @@ def search_products(conn: sqlite3.Connection, query: str, limit: int = 6) -> lis
 
 def choices(conn: sqlite3.Connection) -> list[dict]:
     """Stok hareketi formundaki ürün listesi (yalnızca aktif ürünler)."""
+    last_dates = dict(conn.execute(
+        "SELECT urun_id, MAX(islem_tarihi) FROM stok_hareketleri GROUP BY urun_id").fetchall())
     return [{"id": r["id"], "ad": r["ad"], "urun_kodu": r["urun_kodu"],
-             "stok_miktari": r["stok_miktari"], "kritik_esik": r["kritik_esik"]}
+             "stok_miktari": r["stok_miktari"], "kritik_esik": r["kritik_esik"],
+             "son_hareket_tarihi": last_dates.get(r["id"])}
             for r in _all(conn)]
 
 

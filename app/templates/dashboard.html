@@ -41,7 +41,7 @@
       {% for p in ozet.kritik_urunler %}
       <li class="critical__item">
         <div>
-          <a class="critical__name" href="{{ url_for('urunler.edit', product_id=p.id) }}">{{ p.ad }}</a>
+          <a class="critical__name" href="{{ url_for('urunler.edit', product_id=p.id) }}" title="{{ p.ad }}">{{ p.ad }}</a>
           <span class="critical__meta"><span class="mono">{{ p.urun_kodu }}</span>{{ ui.status_badge(p.stok_durumu) }}<span class="critical__level">{{ p.stok_miktari }} / eşik {{ p.kritik_esik }}</span></span>
         </div>
         <button type="button" class="btn btn--sm" data-quick-move data-id="{{ p.id }}" data-name="{{ p.ad }}" data-type="GIRIS">{{ ui.icon("plus", "icon--sm") }}Stok gir</button>

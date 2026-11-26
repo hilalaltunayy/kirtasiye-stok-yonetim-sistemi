@@ -53,11 +53,11 @@ Düğme (birincil/ikincil/hayalet/tehlike/ikon), kart, rozet (Yeterli/Kritik/Tü
 |---|---|
 | > 1280 | Kenar çubuğu sabit; panel 12 sütun (değer 7 + kritik 5, …) |
 | ≤ 1280 | Panel kartları tam genişlik / 6+6 |
-| ≤ 1100 ve > 720 | Tablolarda ikincil sütunlar (`col-opt`: eşik, stok değeri, açıklama) gizlenir |
+| ≤ 1320 ve > 720 | Tablolarda ikincil sütunlar (`col-opt`: eşik, stok değeri, açıklama) gizlenir |
 | ≤ 1024 | Kenar çubuğu çekmece menüye dönüşür (☰) |
 | ≤ 720 | Tablolar etiketli kartlara dönüşür; düğme metinleri ikona iner |
 
-Doğrulama: 1920×1080, 1440×900, 1366×768, 768×1024, 390×844 — yatay taşma ve tablo kaydırması yok (otomatik test). Görüntüler: `docs/screenshots/`.
+Doğrulama: 1920×1080, 1440×900, 1366×768, 1280×720, 768×1024, 390×844 — yatay taşma ve tablo kaydırması yok (otomatik test). Görüntüler: `docs/screenshots/`.
 
 ## Mikro metin
 İşlev odaklı, kısa: "Stok gir", "Kaydet ve yeni ekle", "Yetersiz stok: mevcut 8 adet". Slogan ve dekoratif açıklama kullanılmaz.

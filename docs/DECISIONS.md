@@ -52,3 +52,12 @@ Manrope (OFL-1.1) ve JetBrains Mono (OFL-1.1) woff2 dosyaları `app/static/fonts
 
 ### ADR-017 — E2E testleri pytest + Playwright senkron API, eklentisiz
 `pytest-playwright` eklentisi yerine kendi fixture'larımız: canlı sunucu ayrı thread'de, geçici DB ile. Daha az bağımlılık, açık akış.
+
+### ADR-018 — Ürünün son hareketinden eski tarihli hareket kabul edilmez (denetim düzeltmesi)
+Önceki sürümde geri tarihli hareket kaydedilebiliyordu. `onceki_stok/sonraki_stok` kayıt anındaki stoğu tuttuğu için, tarih sırasıyla listelenen geçmişte zincir kopuyor ve rapor mantıksız görünüyordu (denetimde 50 gün geri tarihli kayıtla yeniden üretildi). Karar: aynı gün ve sonrası serbest; daha eski tarih `409/422` ile reddedilir, form tarih seçicisi `min` değerini ürünün son hareket tarihine ayarlar. Böylece kayıt sırası = tarih sırası ve zincir her iki sıralamada tutarlı. Geçmiş düzeltmesi bugünün tarihli ters hareketle yapılır.
+
+### ADR-019 — Stok hareketi formunda tek kullanımlık form token'ı
+Çift tıklama/yeniden gönderimde aynı hareket iki kez kaydediliyordu. İstemci tarafında gönder düğmeleri kilitlenir; sunucu tarafında her form bir `form_token` taşır ve kullanılmış token'lar bellekte (thread-güvenli, en fazla 5000) tutulur. Çerez tabanlı oturum aynı anda gelen iki istekte yetersiz kalacağı için sunucu belleği seçildi. Doğrulama hatasında token serbest bırakılır. Token göndermeyen istemciler (JSON API) bu kapsamda değildir; API'de düğme kilidi korur.
+
+### ADR-020 — Tek "kritik stok" tanımı
+Kritik = aktif ürün ve `stok_miktari <= kritik_esik` (tükenenler dahil). Panel, kenar çubuğu, kategori sayımı, durum filtresi, JSON API ve **arama** aynı tanımı kullanır. Denetimde arama ("kritik") tükenenleri dışarıda bırakıyordu; düzeltildi ve tüm göstergelerin eşitliği testle güvenceye alındı. Arşivdeki ürünler hiçbir metriğe girmez.

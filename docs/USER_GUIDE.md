@@ -30,6 +30,8 @@ Ekleme, düzenleme, silme. İçinde ürün (arşivdekiler dahil) olan kategori s
 ### Stok Hareketleri
 - **Stok girişi / Stok çıkışı:** ürünü seçin; mevcut stok, kritik eşik ve işlem sonrası stok anında gösterilir. Çıkış miktarı stoğu aşarsa kayıt yapılmaz ve uyarı görünür.
 - **Kaydet ve yeni ekle:** art arda giriş için formu açık tutar.
+- İşlem tarihi, ürünün son hareket tarihinden önce olamaz (tarih seçici bu günleri göstermez). Unutulan eski bir kaydı bugünün tarihiyle, açıklamaya not düşerek girin.
+- Kaydet düğmesine iki kez basılsa bile hareket yalnızca bir kez kaydedilir.
 - Geçmişte arama: ürün, kod, tarih (`26.11.2026`), "giriş"/"çıkış".
 - Hareketler silinemez/düzenlenemez. Hatalı kaydı düzeltmek için ters hareket girin (ör. fazladan girilen 5 adet için 5 adet çıkış, açıklama "Düzeltme").
 

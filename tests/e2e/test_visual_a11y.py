@@ -15,7 +15,7 @@ from scripts.check_encoding import MOJIBAKE, REPLACEMENT_CHAR
 from .conftest import AXE_PATH, ROOT
 
 VIEWPORTS = {
-    "1920x1080": (1920, 1080), "1440x900": (1440, 900), "1366x768": (1366, 768),
+    "1920x1080": (1920, 1080), "1440x900": (1440, 900), "1366x768": (1366, 768), "1280x720": (1280, 720),
     "768x1024": (768, 1024), "390x844": (390, 844),
 }
 PAGES = {

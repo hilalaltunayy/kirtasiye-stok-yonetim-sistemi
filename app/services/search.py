@@ -83,9 +83,14 @@ def _token_quality(token: str, field: str, words: Sequence[str]) -> float:
     soft = _soft_stem(token)
     if soft and any(w.startswith(soft) for w in words):
         return WORD_PREFIX
-    if token in field:
+    if token in field and not _is_number(token):
+        # "8" araması "181,00" içinde eşleşmesin: sayılar yalnızca tam/önek eşleşir
         return SUBSTRING
     return 0.0
+
+
+def _is_number(token: str) -> bool:
+    return token.replace(",", "").replace(".", "").isdigit()
 
 
 def _fuzzy_quality(token: str, words: Sequence[str]) -> float:

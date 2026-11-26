@@ -1,0 +1,32 @@
+........................................................................ [ 32%]
+........................................................................ [ 64%]
+........................................................................ [ 96%]
+.........                                                                [100%]
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.9-final-0 _______________
+Name                                Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------
+app\__init__.py                        68     10     16      2    83%   22-28, 44->46, 47, 75-76
+app\database.py                        40      0      4      0   100%
+app\formatting.py                      44      2     14      4    90%   14, 39->41, 46, 53->55
+app\routes\__init__.py                  0      0      0      0   100%
+app\routes\api.py                      50      0      6      1    98%   104->106
+app\routes\categories.py               53      6      6      1    88%   29, 48-51, 65
+app\routes\dashboard.py                 7      0      0      0   100%
+app\routes\helpers.py                  25      4      2      0    85%   37-40
+app\routes\movements.py                40      1      8      0    98%   42
+app\routes\products.py                 76      8     10      1    90%   66-69, 73->75, 85-86, 102-103
+app\security.py                        30      0      8      0   100%
+app\services\__init__.py                0      0      0      0   100%
+app\services\category_service.py       43      0      8      0   100%
+app\services\common.py                 33      1      2      1    94%   44
+app\services\dashboard_service.py      15      0      0      0   100%
+app\services\errors.py                 16      0      0      0   100%
+app\services\product_service.py        93      6     22      4    91%   39, 63, 132-133, 163, 172
+app\services\search.py                 99      0     48      0   100%
+app\services\stock_service.py          68      2     18      2    95%   95, 109
+app\validators\__init__.py              0      0      0      0   100%
+app\validators\forms.py               134      2     50      0    99%   206-207
+-------------------------------------------------------------------------------
+TOTAL                                 934     42    222     16    95%
+225 passed in 74.82s (0:01:14)

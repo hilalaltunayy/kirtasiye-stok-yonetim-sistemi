@@ -28,8 +28,9 @@ def pytest_collection_modifyitems(items):
             item.add_marker(pytest.mark.e2e)
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture(scope="module")
 def live_server(tmp_path_factory):
+    """Her test dosyası kendi örnek veritabanıyla çalışır (dosyalar arası veri sızıntısı yok)."""
     from manage import load_seed
 
     db_path = tmp_path_factory.mktemp("e2e") / "e2e.db"

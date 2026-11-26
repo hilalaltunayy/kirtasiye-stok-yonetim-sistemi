@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hmac
 import secrets
+import threading
+from collections import OrderedDict
 
 from flask import Flask, abort, request, session
 
@@ -19,6 +21,42 @@ CONTENT_SECURITY_POLICY = (
     "font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; "
     "form-action 'self'; object-src 'none'"
 )
+
+
+# --- Tek kullanımlık form token'ı (çift gönderim koruması) ---------------------
+# Çift tıklama veya yenileme ile aynı stok hareketi formu iki kez gönderilirse ikinci
+# gönderim kaydedilmez. Kullanılmış token'lar sunucu belleğinde tutulur: çerez tabanlı
+# oturum, aynı anda gelen iki isteğin ikisinde de "kullanılmamış" görüneceği için yetmez.
+_USED_FORM_TOKENS: "OrderedDict[str, None]" = OrderedDict()
+_USED_LIMIT = 5000
+_LOCK = threading.Lock()
+
+
+def new_form_token() -> str:
+    return secrets.token_urlsafe(16)
+
+
+def consume_form_token(token: str | None) -> bool:
+    """Token ilk kez kullanılıyorsa True döner ve kullanılmış olarak işaretler.
+
+    Token gönderilmemişse (ör. betik/istemci) True döner; koruma tarayıcı formları içindir.
+    """
+    if not token:
+        return True
+    with _LOCK:
+        if token in _USED_FORM_TOKENS:
+            return False
+        _USED_FORM_TOKENS[token] = None
+        while len(_USED_FORM_TOKENS) > _USED_LIMIT:
+            _USED_FORM_TOKENS.popitem(last=False)
+        return True
+
+
+def release_form_token(token: str | None) -> None:
+    """İşlem başarısız olduysa token'ı geri bırakır; kullanıcı formu düzeltip tekrar gönderebilir."""
+    if token:
+        with _LOCK:
+            _USED_FORM_TOKENS.pop(token, None)
 
 
 def csrf_token() -> str:

@@ -89,7 +89,7 @@ function renderCriticalList(data) {
   list.replaceChildren(...data.urunler.map((p, i) => {
     const item = el("li", { class: "critical__item" },
       el("div", {},
-        el("a", { class: "critical__name", href: p.url }, p.ad),
+        el("a", { class: "critical__name", href: p.url, title: p.ad }, p.ad),
         el("span", { class: "critical__meta" },
           el("span", { class: "mono" }, p.urun_kodu),
           el("span", { class: `badge badge--${p.stok_durumu}` }, p.stok_durumu_etiket),
