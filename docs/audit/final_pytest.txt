@@ -2,14 +2,6 @@
 ........................................................................ [ 52%]
 ........................................................................ [ 78%]
 ...........................................................              [100%]
-============================== warnings summary ===============================
-tests/e2e/test_audit_flows.py::test_backdated_entry_is_blocked_in_form
-  C:\Users\Hilal Yeşim\AppData\Local\Programs\Python\Python313\Lib\hmac.py:71: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x00000203A6F0EC50>
-    def _init_old(self, key, msg, digestmod):
-  Enable tracemalloc to get traceback where the object was allocated.
-  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.13.9-final-0 _______________
 
@@ -39,4 +31,4 @@ app\validators\forms.py               134      0     50      0   100%
 -------------------------------------------------------------------------------
 TOTAL                                 970     38    238     16    95%
 Coverage JSON written to file docs/audit/coverage.json
-275 passed, 1 warning in 94.85s (0:01:34)
+275 passed in 96.80s (0:01:36)

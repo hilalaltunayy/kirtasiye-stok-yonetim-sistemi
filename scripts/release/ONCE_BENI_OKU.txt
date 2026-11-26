@@ -1,0 +1,28 @@
+KIRTASİYE STOK YÖNETİM SİSTEMİ — Küçük İşletmeler İçin Stok Yönetim Sistemi
+Web Programlama dönem projesi · Sürüm {VERSION} (teslim adayı)
+
+HIZLI BAŞLANGIÇ (Windows)
+ 1. Bu klasörü ZIP'ten çıkarın (ZIP içinden çalıştırmayın).
+ 2. Python 3.10 veya daha yeni bir sürüm kurulu olmalı (önerilen 3.12 / 3.13).
+    https://www.python.org/downloads/  — kurulumda "Add python.exe to PATH" işaretleyin.
+ 3. KURULUM.bat dosyasına çift tıklayın (ilk seferde internet gerekir, 1–3 dk).
+ 4. BASLAT.bat dosyasına çift tıklayın. Tarayıcı http://127.0.0.1:5050 adresinde açılır.
+ 5. Kapatmak için siyah pencerede Ctrl+C.
+
+Ayrıntılı ve resimli anlatım: BASLANGIC_REHBERI.pdf
+
+KLASÖRLER
+ Raporlar/                Kısa nihai rapor ve ayrıntılı teknik rapor TASLAKLARI (DOCX + PDF),
+                          test sonuçları, diyagramlar, ekran görüntüleri
+ app/                     Uygulama kaynak kodu (Flask, Jinja2 şablonları, CSS, JavaScript)
+ data/seed/               Örnek veri (Superstore'dan türetilmiş ürün adları + sentetik stok verisi)
+ docs/                    Teknik belgeler (gereksinimler, veritabanı, API, testler, tasarım)
+ tests/                   Otomatik testler (TEST_ET.bat ile çalışır)
+
+ÖNEMLİ NOTLAR
+ - Verileriniz instance\stok.db dosyasında saklanır. KURULUM.bat ve BASLAT.bat veriyi SİLMEZ.
+ - Fiyatlar, stok miktarları ve stok hareketleri örnek (sentetik) verilerdir.
+ - Raporlar TASLAKTIR: öğrenci bilgileri, kendi katkınız ve grup bilgileri sarı işaretli
+   alanlarda doldurulmalıdır. Web Programlama dersine ait resmî rapor şablonu ve sayfa
+   sınırı proje belgelerinde bulunmadığından öğretim elemanıyla doğrulanmalıdır.
+ - Yapay zekâ kullanım beyanı: docs/AI_ASSISTANCE.md
