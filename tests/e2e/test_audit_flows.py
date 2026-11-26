@@ -115,7 +115,7 @@ def test_global_search_panel_is_opaque_enough(page):
     page.keyboard.press("Control+k")
     page.fill("#genel-arama", "zarf")
     page.wait_for_selector("#genel-arama-sonuc [role=option]")
-    alpha = page.evaluate("""() => {
+    alpha = page.evaluate(r"""() => {
         const bg = getComputedStyle(document.querySelector('.gsearch__panel')).backgroundColor;
         const m = bg.match(/rgba?\(([^)]+)\)/)[1].split(',').map(Number);
         return m.length === 4 ? m[3] : 1;

@@ -5,8 +5,8 @@ Biçim: Bağlam → Karar → Gerekçe → Sonuç.
 ### ADR-001 — Teknoloji yığını Web önerisine sabitlendi
 Öneri HTML5, CSS, JS, Flask, Jinja2, SQLite taahhüt ediyor (WÖ §1). React/ORM/CSS framework eklenmedi. Tasarım, öğrencinin anlatabileceği vanilla CSS/JS ile yapılır.
 
-### ADR-002 — Python 3.13 ile geliştirme, ≥3.10 destek
-Sistemde 3.14 varsayılan; 3.13 hem kararlı hem tüm bağımlılıklarla uyumlu. Kod 3.10 sözdizimini (`X | None`) aşmaz. CI 3.11 ve 3.13 ile test eder.
+### ADR-002 — Python 3.13 ile geliştirme, ≥3.11 destek (RC2'de 3.10'dan yükseltildi)
+RC2 CI matrisi Python 3.10'da sabitlenmiş `coverage==7.17.5`'in kurulamadığını gösterdi (≥3.11 gerekir); kurulum betiğinin alt sınırı 3.11'e çekildi ve tutarlılık `tests/unit/test_install_scripts.py` ile denetlenir. Sistemde 3.14 varsayılan; 3.13 hem kararlı hem tüm bağımlılıklarla uyumlu. CI 3.11, 3.12 ve 3.13 ile test eder.
 
 ### ADR-003 — ORM yerine `sqlite3` + parametreli SQL
 Öneri "Parametreli SQL ile CRUD" diyor (WÖ §6.3). ORM, öğrencinin SQL'i göstermesini engeller.

@@ -21,7 +21,7 @@ Kaynak belgeleri her oturumda baştan okuma; doğrulanmış gereksinimler `REQUI
 Belirsiz akademik şart **uydurulmaz**; `docs/OPEN_ISSUES.md`'ye yazılır. `Dosyalar/` içeriği **asla değiştirilmez ve commit edilmez**.
 
 ## 3. Teknoloji yığını (sabit)
-Python 3.10+ (geliştirme: 3.13) · Flask 3.1 · Jinja2 · SQLite (`sqlite3`, ORM yok) · HTML5 · CSS3 (Flexbox/Grid) · Vanilla JS · Waitress (teslim sunucusu) · Pytest · Playwright.
+Python 3.11+ (geliştirme: 3.13; CI 3.11–3.13) · Flask 3.1 · Jinja2 · SQLite (`sqlite3`, ORM yok) · HTML5 · CSS3 (Flexbox/Grid) · Vanilla JS · Waitress (teslim sunucusu) · Pytest · Playwright.
 React/Docker/ORM/CSS framework/CDN **eklenmez**. Font, ikon ve tüm statik dosyalar yereldir.
 
 ## 4. Mimari kurallar (ayrıntı: `ARCHITECTURE.md`)

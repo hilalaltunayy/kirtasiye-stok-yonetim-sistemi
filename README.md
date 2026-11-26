@@ -15,7 +15,7 @@ Küçük bir kırtasiye işletmesinin ürün, kategori ve stok hareketlerini tek
 - **JSON API:** kritik stok uyarısı, panel verisi, global arama, hızlı stok hareketi (`docs/API.md`).
 
 ## Kurulum (Windows)
-**Ön koşul:** Python 3.10 veya üstü (önerilen 3.12/3.13) — [python.org](https://www.python.org/downloads/). Kurarken "Add python.exe to PATH" seçeneğini işaretleyin. İlk kurulumda bağımlılıkları indirmek için internet gerekir.
+**Ön koşul:** Python 3.11 veya üstü (önerilen 3.13; 3.11–3.13 CI'da test edilir) — [python.org](https://www.python.org/downloads/). Kurarken "Add python.exe to PATH" seçeneğini işaretleyin. İlk kurulumda bağımlılıkları indirmek için internet gerekir.
 
 1. `KURULUM.bat` — sanal ortamı oluşturur, bağımlılıkları kurar, veritabanını hazırlar ve (yalnızca boşsa) örnek veriyi yükler. Tekrar çalıştırmak veriyi silmez.
 2. `BASLAT.bat` — uygulamayı `http://127.0.0.1:5050` adresinde başlatır ve tarayıcıyı açar. Port doluysa sıradakini seçer. Durdurmak için pencerede `Ctrl+C`.

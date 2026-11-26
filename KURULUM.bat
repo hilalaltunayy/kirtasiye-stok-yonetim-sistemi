@@ -3,7 +3,7 @@ setlocal EnableExtensions
 chcp 65001 >nul
 rem ---------------------------------------------------------------------------
 rem  Kırtasiye Stok Yönetim Sistemi - KURULUM
-rem  - Python 3.10+ bulur, proje klasöründe .venv sanal ortamı oluşturur
+rem  - Python 3.11+ bulur, proje klasöründe .venv sanal ortamı oluşturur
 rem  - Sabitlenmiş bağımlılıkları kurar (ilk kurulumda internet gerekir)
 rem  - Veritabanı şemasını hazırlar; örnek veriyi YALNIZCA veritabanı boşsa yükler
 rem  - Tekrar çalıştırılabilir: mevcut veriler SİLİNMEZ
@@ -22,16 +22,16 @@ echo.
 
 rem --- 1) Uyumlu Python'u bul (önce py başlatıcısı, sonra PATH) -------------
 set "PY="
-for %%V in (3.13 3.12 3.11 3.10 3.14) do (
+for %%V in (3.13 3.12 3.11 3.14) do (
     if not defined PY (
         py -%%V -c "import sys" >nul 2>&1 && set "PY=py -%%V"
     )
 )
 if not defined PY (
-    python -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >nul 2>&1 && set "PY=python"
+    python -c "import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)" >nul 2>&1 && set "PY=python"
 )
 if not defined PY (
-    echo  [HATA] Python 3.10 veya daha yeni bir sürüm bulunamadı.
+    echo  [HATA] Python 3.11 veya daha yeni bir sürüm bulunamadı.
     echo         https://www.python.org/downloads/ adresinden Python 3.12 veya 3.13 kurun.
     echo         Kurulumda "Add python.exe to PATH" seçeneğini işaretleyin.
     goto :hata

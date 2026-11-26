@@ -1,7 +1,7 @@
 # Kullanım Kılavuzu
 
 ## 1. Kurulum ve başlatma
-1. Python 3.10+ kurulu olmalı (python.org; "Add python.exe to PATH" işaretli). İlk kurulumda internet gerekir.
+1. Python 3.11+ kurulu olmalı (3.11–3.13 test edildi) (python.org; "Add python.exe to PATH" işaretli). İlk kurulumda internet gerekir.
 2. Proje klasöründe **KURULUM.bat** dosyasına çift tıklayın. Bitince "Kurulum tamamlandı" yazar.
 3. **BASLAT.bat** ile uygulamayı açın. Tarayıcı kendiliğinden açılır (açılmazsa pencerede yazan adrese gidin, ör. `http://127.0.0.1:5050`).
 4. Kapatmak için siyah pencerede `Ctrl+C`. Verileriniz `instance\stok.db` dosyasında saklanır; kurulum veya başlatma bu dosyayı silmez.
