@@ -1,9 +1,21 @@
 # Test Raporu
 
-Son güncelleme: 26.11.2026 (final kalite denetimi) · Ortam: Windows 11, Python 3.13.9, Chromium Headless Shell 159 (Playwright 1.65.2).
+Son güncelleme: 26.11.2026 (RC2) · Ortam: Windows 11, Python 3.13.9, Chromium Headless Shell 159 (Playwright 1.65.2).
 Tüm sonuçlar gerçekten çalıştırılmış komutların çıktısıdır.
 
-## Özet (final denetim sonrası)
+## Özet (RC2)
+| Katman | Test | Sonuç |
+|---|---|---|
+| Unit (önceki + veri çalışma kitabı, diyagram, kurulum sürümü tutarlılığı) | 136 | Geçti |
+| Integration | 133 | Geçti |
+| E2E (Chromium; + arama paneli opaklığı, demo akışı, SVG görüntüleme) | 38 | Geçti |
+| **Toplam** | **307** | **307 geçti, 0 başarısız, 0 uyarı** |
+
+Komut: `pytest --cov --junitxml=docs/audit/junit.xml` → `307 passed in 122.08s`; kapsam **%95** (970 ifade, 38 kapsanmayan). Ham çıktılar `docs/audit/final_pytest.txt`, `junit.xml`, `coverage.json`.
+Kullanıcı veritabanı (`instance/stok.db`) test öncesi ve sonrası `[6, 49, 967]`, bütünlük `ok`, SHA-256 değişmedi. `data/seed/*.csv` SHA-256 değerleri taban çizgisiyle aynı (`sha256sum -c docs/audit/csv_sha256_baseline.txt` → 4/4 OK).
+RC2 sırasında bir tam koşuda `test_global_search_turkish_and_keyboard` bir kez başarısız oldu: gezinme sonrası URL değişir değişmez yazı yazılıyor, `defer` betiği henüz dinleyiciyi bağlamamış oluyordu (testteki zamanlama yarışı, D-17). Test sayfa yüklenmesini bekleyecek şekilde düzeltildi; tek başına 6 ardışık koşu ve ardından tam koşu geçti.
+
+## Özet (RC1 final denetimi)
 | Katman | Dosyalar | Test | Sonuç |
 |---|---|---|---|
 | Unit | validators, search, formatting, encoding, run (sunucu) | 107 | Geçti |
@@ -16,9 +28,10 @@ Ham çıktılar: `docs/audit/final_pytest.txt`, `junit.xml`, `coverage.json` (ye
 Denetimde bulunan hatalar ve regresyon testleri: `docs/audit/AUDIT_REPORT.md`.
 
 ## Sürekli entegrasyon (GitHub Actions)
-Çalışma 45720451545 (`.github/workflows/tests.yml`, ubuntu-latest): Unit + Integration Python 3.11 ✅, Python 3.13 ✅, E2E Playwright Chromium ✅. Uygulama Windows dışında (Linux) da testleri geçti.
+RC2: Çalışma 45831276518'de Python 3.10 işi bağımlılık kurulumunda başarısız oldu (`coverage==7.17.5` Python ≥ 3.11 ister, D-16). En küçük desteklenen sürüm 3.11 yapıldı; çalışma 45831967893: Python 3.11 ✅, 3.12 ✅, 3.13 ✅, E2E Playwright Chromium ✅.
+RC1: Çalışma 45720451545 (`.github/workflows/tests.yml`, ubuntu-latest): Unit + Integration Python 3.11 ✅, Python 3.13 ✅, E2E Playwright Chromium ✅. Uygulama Windows dışında (Linux) da testleri geçti.
 
-## Teslim paketi (ZIP) gerçek kurulum testi — final
+## Teslim paketi (ZIP) gerçek kurulum testi — RC1
 `dist/Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC.zip` boşluk ve Türkçe karakter içeren yeni bir klasöre (`…\Son Teslim Testi Ğüşİ\`) çıkarıldı:
 | # | Adım | Beklenen | Gerçekleşen | Durum |
 |---|---|---|---|---|

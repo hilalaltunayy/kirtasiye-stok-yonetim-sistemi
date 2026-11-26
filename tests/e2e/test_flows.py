@@ -193,6 +193,8 @@ def test_global_search_turkish_and_keyboard(page):
     expect(panel.locator("[role=option]").first).to_have_attribute("aria-selected", "true")
     search.press("Enter")
     expect(page).to_have_url(re.compile(r"/urunler/\d+/duzenle"))
+    # URL değişimi betik yüklenmeden görünür; dinleyici bağlanmadan yazılırsa olay kaybolur.
+    page.wait_for_load_state("load")
 
     page.locator("#genel-arama").fill("qwxzy")
     expect(page.locator(".gsearch__empty")).to_contain_text("sonuç bulunamadı")
