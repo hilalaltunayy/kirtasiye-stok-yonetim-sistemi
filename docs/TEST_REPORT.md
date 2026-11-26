@@ -1,31 +1,41 @@
 # Test Raporu
 
-Tarih: 26.11.2026 · Ortam: Windows 11, Python 3.13.9, Chromium Headless Shell 159 (Playwright 1.65.2).
+Son güncelleme: 26.11.2026 (final kalite denetimi) · Ortam: Windows 11, Python 3.13.9, Chromium Headless Shell 159 (Playwright 1.65.2).
 Tüm sonuçlar gerçekten çalıştırılmış komutların çıktısıdır.
 
-## Özet
-| Katman | Dosya | Test | Sonuç |
+## Özet (final denetim sonrası)
+| Katman | Dosyalar | Test | Sonuç |
 |---|---|---|---|
-| Unit | `tests/unit/test_validators.py` | 65 | Geçti |
-| Unit | `tests/unit/test_search.py` | 23 | Geçti |
-| Unit | `tests/unit/test_formatting.py` | 9 | Geçti |
-| Unit | `tests/unit/test_encoding.py` | 5 | Geçti |
-| Integration | `tests/integration/test_schema.py` | 25 | Geçti |
-| Integration | `tests/integration/test_services.py` | 24 | Geçti |
-| Integration | `tests/integration/test_routes.py` | 34 | Geçti |
-| Integration | `tests/integration/test_api.py` | 12 | Geçti |
-| E2E | `tests/e2e/test_flows.py` | 14 | Geçti |
-| E2E | `tests/e2e/test_visual_a11y.py` | 14 | Geçti |
-| **Toplam** | | **225** | **225 geçti, 0 başarısız** |
+| Unit | validators, search, formatting, encoding, run (sunucu) | 107 | Geçti |
+| Integration | schema, services, routes, api, audit_regressions (senaryolar A–E) | 133 | Geçti |
+| E2E (Chromium) | flows, visual_a11y (6 viewport), audit_flows | 35 | Geçti |
+| **Toplam** | | **275** | **275 geçti, 0 başarısız, 0 uyarı** |
 
-Komut: `.venv\Scripts\python -m pytest --cov` → `225 passed in 67.95s`; ikinci çalıştırma `225 passed in 66.77s`.
-Kod kapsamı (`app/`, dal dahil): **%95** (934 ifade, 42 kapsanmayan). İş mantığı modülleri: `search.py` %100, `category_service.py` %100, `database.py` %100, `security.py` %100, `validators/forms.py` %99, `stock_service.py` %95, `product_service.py` %91.
-HTML rapor: `htmlcov/index.html` (git dışı, `TEST_ET.bat` ile yeniden üretilir).
+Komut: `pytest --cov --junitxml=docs/audit/junit.xml` → `275 passed in 96.80s`. Kapsam (`app/`, dal dahil): **%95** (970 ifade, 38 kapsanmayan; `search.py`, `database.py`, `security.py`, `category_service.py` %100).
+Ham çıktılar: `docs/audit/final_pytest.txt`, `junit.xml`, `coverage.json` (yerel yollar temizlenmiş). Başlangıç (denetim öncesi): 225 test, `docs/audit/baseline_pytest.txt`.
+Denetimde bulunan hatalar ve regresyon testleri: `docs/audit/AUDIT_REPORT.md`.
 
 ## Sürekli entegrasyon (GitHub Actions)
 Çalışma 45720451545 (`.github/workflows/tests.yml`, ubuntu-latest): Unit + Integration Python 3.11 ✅, Python 3.13 ✅, E2E Playwright Chromium ✅. Uygulama Windows dışında (Linux) da testleri geçti.
 
-## Temiz klasörde kurulum doğrulaması
+## Teslim paketi (ZIP) gerçek kurulum testi — final
+`dist/Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC.zip` boşluk ve Türkçe karakter içeren yeni bir klasöre (`…\Son Teslim Testi Ğüşİ\`) çıkarıldı:
+| # | Adım | Beklenen | Gerçekleşen | Durum |
+|---|---|---|---|---|
+| Z1 | PATH'te Python yokken `KURULUM.bat` | Anlaşılır yönlendirme, `.venv` oluşmaz | "[HATA] Python 3.10 veya daha yeni bir sürüm bulunamadı…", EXIT 1, `.venv` yok | PASS |
+| Z2 | `KURULUM.bat` (ilk) | Kurulum + örnek veri | EXIT 0, ~21 sn, 6/48/916, bütünlük başarılı | PASS |
+| Z3 | `BASLAT.bat` + tarayıcı akışı | 8 sayfa 200; kategori, ürün, 3 hareket; Kritik geçişi | Tümü beklendiği gibi; konsol/5xx hatası yok | PASS |
+| Z4 | Kapat → yeniden başlat | Veri korunur | Ürün ve 4 hareket korunmuş | PASS |
+| Z5 | `KURULUM.bat` tekrar | Veri silinmez | `[7, 49, 968]` önce = sonra | PASS |
+| Z6 | `waitress` kaldırılıp `BASLAT.bat`, 5070 dolu | Otomatik onarım + sıradaki port | Kurulum tamamlandı, 5071'de 5 sn'de yanıt | PASS |
+| Z7 | Kurulu klasör başka yola taşındı | Çalışmaya devam | Yeni yoldan başladı; kod ve DB taşınan klasörden | PASS |
+| Z8 | Paketteki `TEST_ET.bat` (tam) | Tüm testler | 275 geçti, %95; kullanıcı DB kayıt sayıları değişmedi | PASS |
+| Z9 | Raporlar ve rehber açılıyor | PDF/DOCX geçerli | 3 + 12 + 4 sayfa PDF açıldı; DOCX sağlam, "son değiştiren" boş | PASS |
+| Z10 | ZIP testten etkilenmedi | Hash aynı | SHA-256 test öncesi = sonrası | PASS |
+
+İlk paket denemesinde bulunan hata: `ONCE_BENI_OKU.txt` BOM'u paketteki `TEST_ET.bat`'ı başarısız kıldı (D-09) — düzeltilip adımlar yeni paketle baştan tekrarlandı. Z6–Z7 ilk paketle yapıldı (BOM düzeltmesi bu adımları etkilemez).
+
+## Temiz klasörde kurulum doğrulaması (ön sürüm)
 Depo, adı boşluk ve Türkçe karakter içeren yeni bir klasöre (`…\Kurulum Testi Ğüşİ\stok yonetim`) klonlandı:
 | Adım | Beklenen | Gerçekleşen |
 |---|---|---|
@@ -70,5 +80,6 @@ CSRF token'sız POST → 400 · XSS (`<script>` ürün adı) kaçışlanır · S
 
 ## Bilinen test sınırları
 - E2E yalnızca Chromium ile çalıştı (Firefox/WebKit kurulmadı).
-- Gerçek "başka bilgisayar" yerine aynı makinede temiz klon kullanıldı; Python kurulu olmayan makine senaryosu elle denenmedi (BAT dosyası bu durumda yönlendirme mesajı verir).
+- Gerçek "başka bilgisayar" yerine aynı makinede temiz klasör kullanıldı; Python kurulu olmayan makine PATH kısıtlanarak benzetildi (NOT VERIFIED: gerçek Python'suz makine).
+- Tarayıcının otomatik açılması birim testiyle doğrulandı; gerçek masaüstünde görsel olarak doğrulanmadı.
 - `<input type="date">` biçimi tarayıcı/işletim sistemi diline bağlı; test tarayıcısı ABD biçimi gösterdi (KNOWN_LIMITATIONS).

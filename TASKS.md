@@ -19,3 +19,9 @@ Durum: ✅ tamamlandı (doğrulandı) · 🔄 sürüyor · ⏳ bekliyor · ⛔ e
 | T13 | BAT dosyaları + temiz klasör kurulum testi | P8 | ✅ | TEST_REPORT.md kurulum bölümü |
 | T14 | Kullanıcı/öğrenme/AI belgeleri | P8 | ✅ | docs/*.md |
 | T15 | GitHub private repo + CI | P9 | ✅ | Actions yeşil |
+| T16 | Final denetim: başlangıç kaydı, akademik uyum matrisi | P10 | ✅ | docs/audit/BASELINE_REPORT.md, docs/ACADEMIC_COMPLIANCE.md |
+| T17 | Denetim bulguları D-01…D-11 düzelt + regresyon testleri | P10 | ✅ | docs/audit/AUDIT_REPORT.md, 275 test |
+| T18 | UML/mimari diyagramlar (SVG/PNG) | P10 | ✅ | docs/diagrams/rendered |
+| T19 | Rapor taslakları (kısa + ayrıntılı), başlangıç rehberi | P10 | ✅ | ZIP içinde Raporlar/, BASLANGIC_REHBERI.pdf |
+| T20 | Teslim ZIP + temiz klasör testi | P10 | ✅ | TEST_REPORT §Teslim paketi |
+| T21 | Öğrenci katkısı, rapor bilgileri, öğretim elemanı şartları | — | ⛔ | Öğrenci/öğretim elemanı girdisi bekliyor (OI-01…03, OI-09…11) |

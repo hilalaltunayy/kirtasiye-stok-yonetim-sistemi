@@ -43,8 +43,8 @@ Python 3.13 · Flask 3.1 · Jinja2 · SQLite (`sqlite3`) · Waitress · HTML5 ·
 | Veri kaynağı | [docs/DATA_SOURCE.md](docs/DATA_SOURCE.md), [docs/DATA_TRANSFORMATION.md](docs/DATA_TRANSFORMATION.md), [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) |
 | API | [docs/API.md](docs/API.md) |
 | Tasarım sistemi | [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) |
-| Testler | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) |
-| Kullanım / öğrenme | [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/LEARNING_AND_PRESENTATION_GUIDE.md](docs/LEARNING_AND_PRESENTATION_GUIDE.md) |
+| Testler ve denetim | [docs/TEST_REPORT.md](docs/TEST_REPORT.md), [docs/audit/AUDIT_REPORT.md](docs/audit/AUDIT_REPORT.md), [docs/ACADEMIC_COMPLIANCE.md](docs/ACADEMIC_COMPLIANCE.md) |
+| Kullanım / öğrenme / sunum | [docs/USER_GUIDE.md](docs/USER_GUIDE.md), [docs/LEARNING_AND_PRESENTATION_GUIDE.md](docs/LEARNING_AND_PRESENTATION_GUIDE.md), [docs/guide/baslangic_rehberi.html](docs/guide/baslangic_rehberi.html) |
 | Sınırlılıklar / açık konular | [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md), [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) |
 | Yapay zekâ katkısı | [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md) |
 
@@ -53,3 +53,11 @@ Python 3.13 · Flask 3.1 · Jinja2 · SQLite (`sqlite3`) · Waitress · HTML5 ·
 
 ## Yapay zekâ kullanımı
 Bu proje yapay zekâ destekli geliştirilmiştir; kapsamı ve öğrencinin yapması gerekenler [docs/AI_ASSISTANCE.md](docs/AI_ASSISTANCE.md) dosyasında açıkça belirtilmiştir.
+
+## Teslim paketi ve raporlar
+```bash
+python -m pytest --junitxml=docs/audit/junit.xml --cov --cov-report=json:docs/audit/coverage.json
+python scripts/render_diagrams.py <mermaid.min.js>   # diyagramlar (docs/diagrams/rendered)
+python scripts/build_release.py                      # dist/Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC.zip
+```
+`build_release.py` rapor taslaklarını (DOCX; Word ile PDF) ve başlangıç rehberini üretir, paketi kişisel bilgi ve yasak dosya açısından denetler. Raporlar **taslaktır**: öğrenci bilgileri ve katkısı doldurulmalı, Web dersi şablonu öğretim elemanıyla doğrulanmalıdır.

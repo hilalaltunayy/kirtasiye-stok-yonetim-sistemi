@@ -100,9 +100,10 @@ def assemble(version: str, with_documents: bool) -> Path:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / rel, target)
     readme = (ROOT / "scripts/release/ONCE_BENI_OKU.txt").read_text(encoding="utf-8")
-    # Windows Not Defteri'nde Türkçe karakterler için UTF-8 BOM + CRLF
+    # UTF-8 (BOM'suz) + CRLF: Windows 10+ Not Defteri doğru açar. BOM, paketteki kodlama
+    # denetimini (TEST_ET.bat) başarısız kılıyordu — final denetimde bulundu.
     (stage / "ONCE_BENI_OKU.txt").write_bytes(
-        b"\xef\xbb\xbf" + readme.replace("{VERSION}", version).replace("\n", "\r\n").encode("utf-8"))
+        readme.replace("{VERSION}", version).replace("\n", "\r\n").encode("utf-8"))
     if with_documents:
         build_documents(stage)
     return stage
@@ -161,6 +162,12 @@ def main() -> int:
     stage = assemble(args.surum, not args.rapor_yok)
     zip_path = make_zip(stage, args.surum)
     problems = audit(zip_path)
+    # Paket klasöründe (git yok) kodlama denetimi: teslim edilen TEST_ET.bat bununla başlar
+    check = subprocess.run([sys.executable, str(stage / "scripts" / "check_encoding.py")], cwd=stage,
+                           capture_output=True, text=True, encoding="utf-8",
+                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
+    if check.returncode != 0:
+        problems.append("paket kodlama denetimi: " + check.stdout.strip().replace("\n", " | "))
     with zipfile.ZipFile(zip_path) as zf:
         count = len(zf.namelist())
     size = zip_path.stat().st_size

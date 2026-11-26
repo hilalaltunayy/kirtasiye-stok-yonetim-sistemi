@@ -52,3 +52,10 @@ Kronolojik kayıt. Her girdi: tarih · aşama · yapılan · bulgu/hata · çöz
 **Gizlilik.** İlk commit'lerde kaynak klasör adı (kişi adı içeriyor) ve Windows kullanıcı adı belgelerde geçiyordu. Uzak depoya hiçbir şey gönderilmeden önce dosyalar düzeltildi ve yerel geçmiş `git filter-branch` ile yeniden yazıldı (push öncesi, tek seferlik).
 
 **P9 — GitHub.** Private depo `kirtasiye-stok-yonetim-sistemi` oluşturuldu, `main` gönderildi. GitHub Actions çalışması 45720451545: Unit+Integration (Python 3.11) başarılı, (Python 3.13) başarılı, E2E (Playwright Chromium, Ubuntu) başarılı. Depo public yapılmadı (OPEN_ISSUES kontrol listesi).
+
+## 26.11.2026 — Final kalite denetimi (`release/final-quality-audit`)
+**Başlangıç.** `main` 2a5dc4c, 225 test geçiyor. Kullanıcı DB'si salt-okunur denetlendi ve SQLite backup API ile yedeklendi (`instance/yedekler/`). Ayrıntı: `docs/audit/BASELINE_REPORT.md`.
+**Kaynak belgeler.** Web önerisinin `.doc`, `.docx`, `.pdf` sürümleri karşılaştırıldı: içerik aynı. Web dersine ait yönerge/şablon/rubrik yok → `docs/ACADEMIC_COMPLIANCE.md` bunları NOT VERIFIED olarak kaydetti.
+**Bulgular.** D-01…D-11 (`docs/audit/AUDIT_REPORT.md`). Hepsi önce testle yeniden üretildi, sonra düzeltildi.
+**Çıktılar.** 6 diyagram (Mermaid → SVG/PNG), kısa rapor (kapak + 2 sayfa), ayrıntılı rapor (12 sayfa), başlangıç rehberi (4 sayfa), teslim ZIP'i.
+**Doğrulama.** 275/275 test; ZIP temiz klasörde Z1–Z10 adımlarının tamamı geçti.

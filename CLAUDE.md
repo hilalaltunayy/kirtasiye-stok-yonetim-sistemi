@@ -67,6 +67,13 @@ Belgeler tekrar etmez; birbirine referans verir. Yapay zekâ katkısı `docs/AI_
 Hedefli okuma (Grep, satır aralığı). Büyük veri setini context'e yükleme; script ile analiz et. Uzun çıktıyı filtrele.
 Context sıkıştırmadan önce `TASKS.md` ve `docs/PROJECT_LOG.md` güncellenir.
 
+## 11a. Sürüm ve teslim
+- Teslim paketi yalnızca `scripts/build_release.py` ile üretilir (git'te izlenen dosyalar + raporlar). Paket kişisel ad, yasak yol ve paket içi kodlama denetiminden geçmeden teslim edilmez.
+- Raporlar `scripts/build_reports.py` ile test çıktılarından (`docs/audit/junit.xml`, `coverage.json`) üretilir; sayılar elle yazılmaz. Word'ün yazdığı meta veri temizlenir.
+- Test kanıtı dosyaları `PYTHONIOENCODING=utf-8` ile yazılır ve `scripts/sanitize_logs.py` ile yerel yollardan arındırılır.
+- Teslim klasörüne giden metin dosyalarında BOM kullanılmaz (paketteki `check_encoding.py` reddeder).
+- Araç notu: araç girdilerinde ters eğik çizgi-u kaçışları gerçek karaktere dönüşebilir; kodda `chr(0xFFFD)` gibi biçimler kullanılır.
+
 ## 12. Tamamlanma kriterleri
 Bir görev: kod + ilgili testler geçti + belge güncel + commit atıldı. Ön sürüm DoD: `PLAN.md` §4.
 
