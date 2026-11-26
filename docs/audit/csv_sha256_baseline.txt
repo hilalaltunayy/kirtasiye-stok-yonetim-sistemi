@@ -1,0 +1,4 @@
+8eae6097c4ece02cee00224fc50400abe9333b390b109d5894d7bb7552b03efc *data/seed/hareketler.csv
+81fa79c80e1acb121e4fd43a95c7dd3c1366066773b8e41828a9e2f95457b769 *data/seed/kategoriler.csv
+64d83d2624656025ebe1abd60871ac351390453ac922b77e437e30fc9278be1f *data/seed/urun_secimi.csv
+57f96859c2dd9d65f4db54eb34c3c786fc4d680b7828b51b0b7998c3d026b034 *data/seed/urunler.csv

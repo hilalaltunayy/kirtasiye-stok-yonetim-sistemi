@@ -106,3 +106,18 @@ def test_long_names_are_truncated_with_tooltip(page):
     name = page.locator(".critical__name").first
     assert name.get_attribute("title") == name.inner_text()
     assert name.evaluate("e => getComputedStyle(e).textOverflow") == "ellipsis"
+
+
+def test_global_search_panel_is_opaque_enough(page):
+    """RC2 denetimi (D-12): panel, backdrop-filter kullanan üst çubuğun içinde olduğu için arka plan
+    bulanıklığı alttaki sayfaya uygulanmıyor; saydam zemin arkadaki metni sonuçların üzerine bindiriyordu."""
+    page.goto("/")
+    page.keyboard.press("Control+k")
+    page.fill("#genel-arama", "zarf")
+    page.wait_for_selector("#genel-arama-sonuc [role=option]")
+    alpha = page.evaluate("""() => {
+        const bg = getComputedStyle(document.querySelector('.gsearch__panel')).backgroundColor;
+        const m = bg.match(/rgba?\(([^)]+)\)/)[1].split(',').map(Number);
+        return m.length === 4 ? m[3] : 1;
+    }""")
+    assert alpha >= 0.95, alpha

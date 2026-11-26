@@ -60,5 +60,5 @@ tests/                 unit/, integration/, e2e/
 
 ## 6. Diyagramlar
 - ERD: `docs/diagrams/ERD.mmd` (veritabanı — varlık/ilişki)
-- UML sınıf/modül diyagramı: `docs/diagrams/UML_modules.mmd` (kod yapısı — ERD ile karıştırılmamalı)
+- UML modül bağımlılıkları: `docs/diagrams/UML_moduller.mmd`; UML sınıf diyagramı (gerçek sınıflar: hata hiyerarşisi, `Page`): `docs/diagrams/UML_siniflar.mmd`; mimari: `architecture.mmd`; kullanım durumu: `use_case.mmd`; etkinlik: `activity_stok_hareketi.mmd` (kod yapısı — ERD ile karıştırılmamalı). Çizimler: `docs/diagrams/rendered/` (SVG + PNG)
 - Sequence: `docs/diagrams/sequence_stok_cikisi.mmd`

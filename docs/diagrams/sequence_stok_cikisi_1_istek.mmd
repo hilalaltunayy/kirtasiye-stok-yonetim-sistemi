@@ -1,0 +1,23 @@
+%% Sequence diyagramı — stok çıkışı, BÖLÜM 1: istek ve doğrulama
+%% (tam akış: sequence_stok_cikisi.mmd; devamı: sequence_stok_cikisi_2_transaction.mmd)
+sequenceDiagram
+    actor K as Kullanıcı
+    participant T as Tarayıcı (forms.js)
+    participant R as routes/movements.py
+    participant V as validators/forms.py
+
+    K->>T: Ürün seç, "Çıkış", miktar gir
+    T->>T: Önizleme: mevcut − miktar
+    Note over T: Yetersizse uyarı gösterilir,<br/>form gönderilmez
+    K->>T: "Hareketi kaydet"
+    T->>R: POST /stok-hareketleri/yeni
+    R->>R: CSRF doğrula, form_token tüket
+    R->>V: validate_movement_form(form)
+    alt Alan hatası
+        V-->>R: ValidationError {alan: mesaj}
+        R-->>T: 422 + form (alan yanında hata)
+    else Geçerli
+        V-->>R: {urun_id, CIKIS, miktar, tarih}
+        Note over R: stock_service.record_movement(data)<br/>→ Bölüm 2 (transaction)
+        R-->>T: 302 yönlendirme + başarı bildirimi
+    end

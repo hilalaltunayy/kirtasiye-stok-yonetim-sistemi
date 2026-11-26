@@ -18,4 +18,4 @@ Bir ürünün birden çok kategoriye ait olması iş senaryosunda gerekmedi (WÖ
 
 ## ERD ve UML ayrımı
 - **ERD** (`docs/diagrams/ERD.mmd`) veri modelini gösterir: varlıklar, öznitelikler, PK/FK, kardinalite.
-- **UML** (`docs/diagrams/UML_modules.mmd`) kod yapısını gösterir: modüller/sınıflar ve bağımlılıklar. Tablolar sınıf değildir; uygulamada ORM yoktur.
+- **UML** (`docs/diagrams/UML_moduller.mmd`, `UML_siniflar.mmd`) kod yapısını gösterir: modül bağımlılıkları ve koddaki gerçek sınıflar. Tablolar sınıf değildir; uygulamada ORM yoktur.

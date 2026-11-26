@@ -1,0 +1,50 @@
+%% UML paket/modül bağımlılık diyagramı — KOD yapısı (veri modeli için ERD.mmd).
+%% Kenarlar app/ içindeki gerçek import satırlarından türetilmiştir. Ok: "kullanır".
+%% Tüm route'lar ayrıca database.get_db() kullanır (okunabilirlik için tek not olarak gösterildi).
+flowchart LR
+    subgraph R["routes/ — HTTP katmanı (hepsi get_db() kullanır)"]
+        direction TB
+        RD["dashboard.py"]
+        RP["products.py"]
+        RC["categories.py"]
+        RM["movements.py"]
+        RA["api.py (JSON)"]
+    end
+    VF["validators/forms.py<br/>validate_*_form · parse_*"]
+    SEC["security.py<br/>form token"]
+    subgraph S["services/ — iş kuralları + SQL"]
+        direction TB
+        SD["dashboard_service.py<br/>metrics · summary"]
+        SC["category_service.py"]
+        SP["product_service.py<br/>critical_products · reconcile"]
+        SS["stock_service.py<br/>record_movement"]
+        SR["search.py<br/>normalize · rank"]
+    end
+    DB["database.py<br/>transaction()"]
+
+    RP --> VF
+    RC --> VF
+    RM --> VF
+    RA --> VF
+    RM --> SEC
+    RD --> SD
+    RP --> SP
+    RP --> SC
+    RC --> SC
+    RM --> SP
+    RM --> SS
+    RA --> SD
+    RA --> SP
+    RA --> SC
+    RA --> SS
+    RA --> SR
+    SD --> SP
+    SD --> SS
+    SD --> SC
+    SP -- "açılış hareketi" --> SS
+    SP --> SR
+    SS --> SR
+    SC --> SR
+    SP --> DB
+    SS --> DB
+    SC --> DB

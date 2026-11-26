@@ -58,6 +58,7 @@
   --c-surface-2: #13223f;          /* girdiler, tablo başlığı */
   --c-surface-3: #1a2c50;          /* hover */
   --c-glass: rgba(16, 29, 56, 0.72);
+  --c-glass-solid: rgb(14, 25, 48);         /* üst çubuk içindeki açılır panel: iç içe backdrop-filter arkayı bulanıklaştırmaz */
   --c-overlay: rgba(4, 8, 18, 0.66);
   --c-border: rgba(150, 180, 235, 0.10);
   --c-border-strong: rgba(150, 180, 235, 0.20);

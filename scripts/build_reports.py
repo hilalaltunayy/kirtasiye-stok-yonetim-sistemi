@@ -24,6 +24,7 @@ from datetime import date
 from pathlib import Path
 
 from docx import Document
+from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX
 from docx.oxml import OxmlElement
@@ -92,6 +93,25 @@ def find_template() -> Path:
     if not found:
         raise SystemExit("Web proje önerisi (Web_Proje_Onerisi.docx) Dosyalar/ altında bulunamadı.")
     return found[0]
+
+
+W14 = "http://schemas.microsoft.com/office/word/2010/wordml"
+
+
+def no_compress(doc) -> None:
+    """Word: "Dosyadaki resimleri sıkıştırma" + varsayılan çözünürlük "Yüksek kalite".
+
+    Bu ayarlar olmadan Word, kayıtta ve PDF dışa aktarımında görselleri ~200 ppi'ye düşürür
+    (denetimde PDF içinde ölçüldü)."""
+    settings = doc.settings.element
+    if settings.find(qn("w:doNotAutoCompressPictures")) is None:
+        settings.append(OxmlElement("w:doNotAutoCompressPictures"))
+    tag = f"{{{W14}}}defaultImageDpi"
+    el = settings.find(tag)
+    if el is None:
+        from lxml import etree
+        el = etree.SubElement(settings, tag)
+    el.set(f"{{{W14}}}val", "32767")
 
 
 class Report:
@@ -221,6 +241,9 @@ class Report:
             for i, value in enumerate(row):
                 cells[i].text = ""
                 text = str(value)
+                if text.startswith("[[") and text.endswith("]]"):      # öğrencinin dolduracağı hücre
+                    self._run(cells[i].paragraphs[0], f"[{text[2:-2]}]", size=size, highlight=True)
+                    continue
                 bold = text.startswith("**")
                 self._run(cells[i].paragraphs[0], text.strip("*"), bold=bold, size=size,
                           color={"PASS": "1F7A3E", "FAIL": "B42318"}.get(text))
@@ -246,6 +269,22 @@ class Report:
 
     def page_break(self):
         self.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+
+    def orientation(self, landscape: bool):
+        """Yeni bölüm (yeni sayfa) başlatır: geniş diyagramlar için yatay A4."""
+        first = self.doc.sections[0]
+        sec = self.doc.add_section(WD_SECTION.NEW_PAGE)
+        sec.orientation = WD_ORIENT.LANDSCAPE if landscape else WD_ORIENT.PORTRAIT
+        short, long_ = sorted((first.page_width, first.page_height))
+        sec.page_width, sec.page_height = (long_, short) if landscape else (short, long_)
+        for side in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+            setattr(sec, side, getattr(first, side))
+        sec.different_first_page_header_footer = False
+        return sec
+
+    def keep_full_resolution(self):
+        """Word'ün kayıt/PDF sırasında görselleri 220 ppi'ye sıkıştırmasını kapatır."""
+        no_compress(self.doc)
 
     def toc(self):
         title = self.para("**İçindekiler**", size=11, align="left", after=4)   # başlık stili değil: TOC'ye girmez
@@ -356,8 +395,7 @@ def detailed_report(f: dict) -> Report:
     diagrams = ROOT / "docs/diagrams/rendered"
     m, meta, L = f["metrics"], f["meta"], f["layers"]
     r = Report("DÖNEM PROJESİ AYRINTILI TEKNİK RAPORU", "AYRINTILI TEKNİK RAPOR VE EKLER (TASLAK)")
-    r.para("Bu belge kısa nihai raporu destekleyen teknik ektir; öğretim elemanı onaylamadıkça sayfa sınırını aşan "
-           "bir alternatif teslim olarak sunulmamalıdır.", size=9, align="center", italic=True, after=4)
+    r.keep_full_resolution()
     r.toc()
     r.page_break()
 
@@ -400,7 +438,9 @@ def detailed_report(f: dict) -> Report:
         ["Veri", "SQLite 3, sqlite3 modülü", "Üç ilişkili tablo, görünüm, trigger, parametreli SQL"],
         ["Test", "Pytest, Playwright, axe-core", "Unit, integration, uçtan uca, erişilebilirlik"],
     ], [2.6, 4.6, 8.0])
-    r.image(diagrams / "architecture.png", 15.5, "Şekil 1. Sistem mimarisi (kaynak: docs/diagrams/architecture.mmd)")
+    r.orientation(landscape=True)
+    r.image(diagrams / "architecture.png", 25.5, "Şekil 1. Sistem mimarisi: istemci, Flask katmanları ve SQLite (kaynak: docs/diagrams/architecture.mmd)")
+    r.orientation(landscape=False)
 
     r.heading("4. Veri Kaynağı, Seçim ve Dönüştürme")
     r.para(f"Kaynak: Tableau \"Sample - Superstore\" (Tableau Public örnek veri sayfası, erişim 26.11.2026; dosya SHA-256 "
@@ -423,7 +463,8 @@ def detailed_report(f: dict) -> Report:
     r.para("Model üçüncü normal forma uygundur: kategori adı ürün satırında, ürün adı hareket satırında tekrarlanmaz; stok "
            "değeri ve stok durumu saklanmaz, v_urun_durum görünümünde hesaplanır. urunler.stok_miktari bilinçli bir "
            "tekrar (performans) olup hareketlerle tutarlılığı transaction, CHECK ve mutabakat sorgusu ile korunur.")
-    r.image(diagrams / "ERD.png", 7.0, "Şekil 2. Varlık-ilişki diyagramı (kardinalite: kategori 1—N ürün 1—N hareket)")
+    r.orientation(landscape=True)
+    r.image(diagrams / "ERD.png", 25.5, "Şekil 2. Varlık-ilişki diyagramı (kardinalite: kategori 1—N ürün 1—N hareket)")
     r.table(["İş kuralı", "Uygulama (Python)", "Veritabanı"], [
         ["Negatif fiyat/stok yok", "parse_price, parse_int", "CHECK (… >= 0)"],
         ["Çıkış stoğu aşamaz", "Koşullu UPDATE, InsufficientStockError", "CHECK (stok_miktari >= 0)"],
@@ -434,10 +475,24 @@ def detailed_report(f: dict) -> Report:
         ["Geçmişi olan ürün silinmez", "Arşivleme (aktif = 0)", "ON DELETE RESTRICT"],
     ], [4.4, 5.4, 5.4])
 
+    r.orientation(landscape=False)
     r.heading("6. UML Diyagramları")
-    r.image(diagrams / "use_case.png", 13.5, "Şekil 3. Kullanım durumu diyagramı")
-    r.image(diagrams / "sequence_stok_cikisi.png", 17.2, "Şekil 4. Stok çıkışı sıralama (sequence) diyagramı")
-    r.image(diagrams / "activity_stok_hareketi.png", 8.4, "Şekil 5. Stok giriş/çıkış etkinlik (activity) diyagramı")
+    r.para("Diyagramlar koddaki gerçek modül, fonksiyon ve sınıf adlarıyla çizilmiştir; düzenlenebilir Mermaid "
+           "kaynakları docs/diagrams/ altındadır. Tüm diyagramlar ayrıca Raporlar/Diyagramlar/Teknik_Diyagramlar.pdf "
+           "dosyasında tam sayfa olarak yer alır.")
+    r.image(diagrams / "use_case.png", 11.5, "Şekil 3. Kullanım durumu diyagramı")
+    r.image(diagrams / "UML_siniflar.png", 13.0, "Şekil 4. Sınıf diyagramı: koddaki gerçek sınıflar (hata hiyerarşisi ve Page)")
+    r.page_break()
+    r.image(diagrams / "activity_stok_hareketi.png", 7.6, "Şekil 5. Stok giriş/çıkış etkinlik (activity) diyagramı")
+    r.page_break()
+    r.image(diagrams / "sequence_stok_cikisi_1_istek.png", 16.5,
+            "Şekil 6a. Stok çıkışı sıralama (sequence) diyagramı — Bölüm 1: istek ve doğrulama")
+    r.page_break()
+    r.image(diagrams / "sequence_stok_cikisi_2_transaction.png", 14.0,
+            "Şekil 6b. Stok çıkışı sıralama (sequence) diyagramı — Bölüm 2: transaction ve veritabanı")
+    r.orientation(landscape=True)
+    r.image(diagrams / "UML_moduller.png", 25.0, "Şekil 7. Modül bağımlılıkları (kenarlar gerçek import satırlarından türetilmiştir)")
+    r.orientation(landscape=False)
 
     r.heading("7. Uygulamanın Çalışma Mantığı")
     r.heading("7.1. Backend", 2)
@@ -471,11 +526,11 @@ def detailed_report(f: dict) -> Report:
     r.para("Koyu lacivert katmanlı yüzeyler, tek kontrollü sarı vurgu ve yalnızca durum bildiren anlamlı renkler "
            "(yeşil yeterli, amber kritik, kırmızı tükendi) kullanılmıştır. Tüm renk çiftleri WCAG AA (≥ 4,5:1) kontrastı "
            "sağlar. Görüntüler örnek (sentetik) veriyle çalışan sistemden otomatik alınmıştır.")
-    for name, cap in (("1440x900-panel.jpg", "Şekil 6. Gösterge paneli (1440×900)"),
-                      ("1440x900-urunler.jpg", "Şekil 7. Ürünler listesi"),
-                      ("1440x900-hareket-formu.jpg", "Şekil 8. Stok çıkışı formu ve stok önizlemesi")):
+    for name, cap in (("1440x900-panel.jpg", "Şekil 8. Gösterge paneli (1440×900)"),
+                      ("1440x900-urunler.jpg", "Şekil 9. Ürünler listesi"),
+                      ("1440x900-hareket-formu.jpg", "Şekil 10. Stok çıkışı formu ve stok önizlemesi")):
         r.image(shots / name, 15.0, cap)
-    r.image(shots / "390x844-urunler.jpg", 5.0, "Şekil 9. Mobil görünüm (390×844): tablolar etiketli kartlara dönüşür")
+    r.image(shots / "390x844-urunler.jpg", 5.0, "Şekil 11. Mobil görünüm (390×844): tablolar etiketli kartlara dönüşür")
 
     r.heading("9. Güvenlik ve Veri Doğrulama")
     r.bullets([
@@ -556,7 +611,12 @@ def detailed_report(f: dict) -> Report:
 
     r.heading("16. Yapay Zekâ ve Teknik Destek Beyanı")
     r.para(AI_STATEMENT)
-    r.para("Grup üyeleri ve katkı oranları: [[grup projesi ise öğrenci tarafından doldurulacak]].")
+    r.para("**Grup üyeleri ve katkıları** (bireysel projede yalnızca ilk satır doldurulur; yalnızca gerçekten "
+           "yapılan çalışmalar yazılmalıdır):")
+    r.table(["Ad Soyad", "Gerçekleştirdiği görevler", "Katkı oranı (%)"],
+            [["[[doldurulacak]]", "[[doldurulacak]]", "[[ ]]"],
+             ["[[varsa doldurulacak]]", "[[varsa doldurulacak]]", "[[ ]]"],
+             ["**TOPLAM**", "", "100"]], [4.5, 8.7, 2.5])
     return r
 
 

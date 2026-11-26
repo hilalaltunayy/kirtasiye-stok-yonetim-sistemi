@@ -1,0 +1,38 @@
+%% UML sınıf diyagramı — yalnızca kodda GERÇEKTEN bulunan sınıflar
+%% app/services/errors.py, app/validators/forms.py, app/services/common.py
+classDiagram
+    direction LR
+    class Exception
+    class ServiceError {
+        +message: str
+        +field: str
+        +status_code = 400
+    }
+    class NotFoundError {
+        +status_code = 404
+    }
+    class ConflictError {
+        +status_code = 409
+    }
+    class InsufficientStockError {
+        +available: int
+        +requested: int
+    }
+    class ValidationError {
+        +errors: dict
+    }
+    class Page {
+        <<dataclass>>
+        +items: list
+        +total: int
+        +page: int
+        +per_page: int
+        +pages() int
+        +first_index() int
+        +last_index() int
+    }
+    Exception <|-- ServiceError
+    Exception <|-- ValidationError
+    ServiceError <|-- NotFoundError
+    ServiceError <|-- ConflictError
+    ConflictError <|-- InsufficientStockError

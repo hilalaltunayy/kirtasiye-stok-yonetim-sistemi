@@ -1,0 +1,24 @@
+%% Sequence diyagramı — stok çıkışı, BÖLÜM 2: transaction (app/services/stock_service.py)
+sequenceDiagram
+    participant R as routes/movements.py
+    participant S as stock_service
+    participant DB as SQLite
+
+    R->>S: record_movement(data)
+    S->>DB: BEGIN IMMEDIATE (yazma kilidi)
+    S->>DB: SELECT ürün: aktif mi, mevcut stok
+    S->>DB: SELECT MAX(islem_tarihi)
+    alt Ürün arşivde veya tarih son hareketten eski
+        S->>DB: ROLLBACK
+        S-->>R: ConflictError (409)
+    else Kontroller geçti
+        S->>DB: UPDATE urunler SET stok = stok − ?<br/>WHERE id = ? AND stok >= ?
+        alt Etkilenen satır = 0
+            S->>DB: ROLLBACK
+            S-->>R: InsufficientStockError
+        else Etkilenen satır = 1
+            S->>DB: INSERT stok_hareketleri<br/>(önceki, sonraki stok)
+            S->>DB: COMMIT
+            S-->>R: hareket
+        end
+    end
