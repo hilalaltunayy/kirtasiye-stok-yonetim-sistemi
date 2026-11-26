@@ -32,6 +32,21 @@ Denetimde bulunan hatalar ve regresyon testleri: `docs/audit/AUDIT_REPORT.md`.
 RC2: Çalışma 45831276518'de Python 3.10 işi bağımlılık kurulumunda başarısız oldu (`coverage==7.17.5` Python ≥ 3.11 ister, D-16). En küçük desteklenen sürüm 3.11 yapıldı; çalışma 45831967893: Python 3.11 ✅, 3.12 ✅, 3.13 ✅, E2E Playwright Chromium ✅.
 RC1: Çalışma 45720451545 (`.github/workflows/tests.yml`, ubuntu-latest): Unit + Integration Python 3.11 ✅, Python 3.13 ✅, E2E Playwright Chromium ✅. Uygulama Windows dışında (Linux) da testleri geçti.
 
+## Teslim paketi (ZIP) gerçek kurulum testi — RC2
+`dist/Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC2.zip` (269 dosya, 18.974.176 bayt, SHA-256 `045baef6ee94ead3093e4fcc6c81012012894dcc86774cee6fceba5a0b4ceaad`) `Expand-Archive` ile boşluk ve Türkçe karakter içeren yeni bir klasöre (`…\RC2 Teslim Doğrulama Ğüşİ\`) çıkarıldı. RC1 ZIP'i korundu.
+| # | Adım | Beklenen | Gerçekleşen | Durum |
+|---|---|---|---|---|
+| Z1 | PATH'te Python yokken `KURULUM.bat` | Anlaşılır yönlendirme, `.venv` oluşmaz | "[HATA] Python 3.11 veya daha yeni bir sürüm bulunamadı.", çıkış 1, `.venv` yok | PASS |
+| Z2 | `KURULUM.bat` (ilk) | Kurulum + örnek veri | Çıkış 0, 41 sn, Python 3.13.9; 6/48/964; bütünlük başarılı | PASS |
+| Z3 | `BASLAT.bat --port 5091 --no-browser` + tarayıcı akışı | 8 sayfa 200; kategori, ürün, 3 hareket; Kritik geçişi; yalnızca 127.0.0.1 | Tümü beklendiği gibi; konsol/5xx hatası yok; dinleyen adres 127.0.0.1 | PASS |
+| Z4 | Kapat → yeniden başlat | Veri korunur | Ürün ve 4 hareket korunmuş, durum Kritik | PASS |
+| Z5 | `KURULUM.bat` tekrar | Veri silinmez | `[7, 49, 968]` önce = sonra; ardından tarayıcı denetimi geçti | PASS |
+| Z8 | Paketteki `TEST_ET.bat` (tam) | Tüm testler | 307 geçti, 1 atlandı (CI iş akışı yalnızca depoda), %95; kodlama denetimi 168 dosya 0 sorun; kullanıcı DB hash'i değişmedi | PASS |
+| Z9 | Office ile açma (salt okunur, COM) | Dosyalar sağlam | Excel: 5 sayfa, Türkçe doğru, Hareketler 916 satır + başlık; PowerPoint: 15 slayt 16:9, 15'inde konuşmacı notu, 217 düzenlenebilir metin şekli; Word: kısa rapor 3, ayrıntılı rapor 16 sayfa. PDF'ler yapısal olarak ayrıştırıldı (3/16/15/10/5/4 sayfa); ayrı bir PDF görüntüleyicide açılmadı | PASS (PDF: yapısal) |
+| Z10 | ZIP testten etkilenmedi | Hash aynı | SHA-256 test öncesi = sonrası | PASS |
+
+Bu paketin ilk sürümünde Z8 başarısız oldu (D-18: test, pakette olmayan `.github` iş akışını okuyordu) — düzeltilip ZIP yeniden üretildi ve tüm adımlar yeni paketle baştan tekrarlandı. Z8'in 7.938 sn sürmesinin nedeni bilgisayarın test sırasında Modern Standby'a girmesidir (Windows olay günlüğü: Kernel-Power 506 17:16:52, 507 19:24:06); etkin çalışma süresi yaklaşık 5 dakikadır. Test sürücüsü, yalnızca bu ajan ortamında tanımlı olan `NoDefaultCurrentDirectoryInExePath` değişkenini temizleyerek normal bir Windows kabuğunu taklit etti.
+
 ## Teslim paketi (ZIP) gerçek kurulum testi — RC1
 `dist/Kirtasiye_Stok_Yonetim_Sistemi_v1.0_RC.zip` boşluk ve Türkçe karakter içeren yeni bir klasöre (`…\Son Teslim Testi Ğüşİ\`) çıkarıldı:
 | # | Adım | Beklenen | Gerçekleşen | Durum |

@@ -30,4 +30,4 @@ Durum: ✅ tamamlandı (doğrulandı) · 🔄 sürüyor · ⏳ bekliyor · ⛔ e
 | T24 | RC2: ayrıntılı rapor (yatay sayfalar, bölünmüş sequence, katkı tablosu) | P11 | ✅ | Ayrıntılı rapor PDF görsel denetimi |
 | T25 | RC2: PowerPoint sunumu (15 slayt, notlu) + demo rehberi | P11 | ✅ | Slayt görüntüleri denetimi, test_presentation_demo_flow_as_documented |
 | T26 | RC2: veri seti lisansı yeniden incelendi | P11 | ✅ (sonuç NOT VERIFIED) | docs/DATA_SOURCE.md |
-| T27 | RC2: ZIP + temiz klasör doğrulaması, rc.2 etiketi | P11 | 🔄 | TEST_REPORT §RC2 |
+| T27 | RC2: ZIP + temiz klasör doğrulaması, rc.2 etiketi | P11 | ✅ | TEST_REPORT §Teslim paketi — RC2 (Z1–Z10) |
